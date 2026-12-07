@@ -4,7 +4,7 @@ import { startTransition, useActionState, useEffect, useMemo, useState } from 'r
 import { submitKeepingValues } from './useKeepValues'
 import Link from 'next/link'
 import { RichEditor } from './RichEditor'
-import { saveArticleAction, deleteArticleAction } from '@/lib/admin-actions'
+import { saveArticleAction, deleteArticleAction, resetArticleVotesAction } from '@/lib/admin-actions'
 import { slugify } from '@/lib/slug'
 
 type Opt = { id: number; name: string; slug?: string }
@@ -21,9 +21,14 @@ export type ArticleInput = {
   featured: number
   sort: number
   updated_at?: string
+  views?: number
+  helpful_yes?: number
+  helpful_no?: number
 }
 
-export function ArticleForm({ article, products, categories, savedMsg }: { article: ArticleInput; products: Opt[]; categories: Cat[]; savedMsg?: string }) {
+export type FeedbackSummary = { views: number; yes: number; no: number; comments: number; open: number }
+
+export function ArticleForm({ article, products, categories, savedMsg, feedback }: { article: ArticleInput; products: Opt[]; categories: Cat[]; savedMsg?: string; feedback?: FeedbackSummary }) {
   const [state, action, pending] = useActionState(saveArticleAction, undefined)
   const [title, setTitle] = useState(article.title)
   const [slug, setSlug] = useState(article.slug)
@@ -141,6 +146,45 @@ export function ArticleForm({ article, products, categories, savedMsg }: { artic
             </div>
             <label className="check"><input type="checkbox" name="featured" defaultChecked={Boolean(article.featured)} /> Feature on the home and product pages</label>
           </div>
+          {article.id && feedback && (
+            <div className="panel panel-pad">
+              <p className="label" style={{ margin: '0 0 8px' }}>Reader feedback</p>
+              {feedback.yes + feedback.no === 0 ? (
+                <p className="muted small" style={{ margin: 0 }}>No votes yet · {feedback.views} views</p>
+              ) : (
+                <>
+                  <p style={{ margin: '0 0 6px' }}>
+                    <b>{Math.round((feedback.yes / (feedback.yes + feedback.no)) * 100)}% found it helpful</b>
+                  </p>
+                  <div className="bar" aria-hidden="true"><span style={{ width: `${(feedback.yes / (feedback.yes + feedback.no)) * 100}%` }} /></div>
+                  <p className="muted small" style={{ margin: '6px 0 0' }}>{feedback.yes} yes · {feedback.no} no · {feedback.views} views</p>
+                </>
+              )}
+              {feedback.comments > 0 && (
+                <p className="small" style={{ margin: '10px 0 0' }}>
+                  <Link href={`/admin/feedback?article=${article.id}&status=all`}>
+                    {feedback.comments} comment{feedback.comments === 1 ? '' : 's'}{feedback.open ? ` (${feedback.open} new)` : ''}
+                  </Link>
+                </p>
+              )}
+              {feedback.yes + feedback.no > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ marginTop: 10 }}
+                  onClick={() => {
+                    if (!confirm('Reset this article’s helpful votes to zero? Useful after a big rewrite. Comments are kept.')) return
+                    setDirty(false)
+                    const fd = new FormData()
+                    fd.set('id', String(article.id))
+                    startTransition(() => resetArticleVotesAction(fd))
+                  }}
+                >
+                  Reset votes
+                </button>
+              )}
+            </div>
+          )}
           {article.id && (
             <div className="panel panel-pad">
               <button

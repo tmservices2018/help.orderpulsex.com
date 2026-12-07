@@ -1,6 +1,7 @@
 'use server'
 
 import { headers } from 'next/headers'
+import { clientIp } from './client-ip'
 import { redirect } from 'next/navigation'
 import bcrypt from 'bcryptjs'
 import { exec, isDuplicate, one, q, transaction } from './db'
@@ -10,10 +11,13 @@ import {
 import { cleanArticleHtml, htmlToText, slugify } from './html'
 import { RESERVED_SLUGS } from './site'
 import { ICON_NAMES } from '@/components/Icon'
+import { syncContent } from './seed'
 
 export type FormState = { error?: string; ok?: string } | undefined
 
 const str = (f: FormData, k: string, max = 500) => String(f.get(k) ?? '').trim().slice(0, max)
+/** An image address: one of our own uploads, or a full https address. Anything else is dropped. */
+const imageUrl = (v: string) => (/^\/uploads\/[\w/.-]+$/.test(v) || /^https:\/\/[^\s"'<>]+$/.test(v) ? v : '')
 const int = (f: FormData, k: string) => {
   const n = parseInt(String(f.get(k) ?? ''), 10)
   return Number.isFinite(n) ? n : 0
@@ -23,7 +27,7 @@ const int = (f: FormData, k: string) => {
 
 export async function loginAction(_prev: FormState, form: FormData): Promise<FormState> {
   const h = await headers()
-  const ip = h.get('cf-connecting-ip') || h.get('x-real-ip') || (h.get('x-forwarded-for') || '').split(',')[0].trim() || 'local'
+  const ip = clientIp(h)
   if (!loginAllowed(ip)) return { error: 'Too many attempts. Please wait 15 minutes and try again.' }
   const user = await verifyLogin(str(form, 'email', 200), String(form.get('password') ?? ''))
   if (!user) {
@@ -69,6 +73,9 @@ export async function saveArticleAction(_prev: FormState, form: FormData): Promi
   const sort = int(form, 'sort')
   const slug = slugify(str(form, 'slug', 120) || title)
   const html = cleanArticleHtml(String(form.get('body_html') ?? ''))
+  const metaTitle = str(form, 'meta_title', 200)
+  const metaDescription = str(form, 'meta_description', 300)
+  const ogImage = imageUrl(str(form, 'og_image', 300))
 
   if (!title) return { error: 'Give the article a title.' }
   if (!slug) return { error: 'The URL slug can only contain letters, numbers and dashes.' }
@@ -87,16 +94,21 @@ export async function saveArticleAction(_prev: FormState, form: FormData): Promi
       const existing = await one('SELECT id FROM articles WHERE id = ?', [id])
       if (!existing) return { error: 'This article no longer exists.' }
       await exec(
-        `UPDATE articles SET title=?, slug=?, product_id=?, category_id=?, excerpt=?, body_html=?, body_text=?, status=?, featured=?, sort=?,
+        // edited_in_admin is set first, while title, excerpt and text still hold their old values. An article whose text
+        // was changed here is then left alone by "Update built-in articles".
+        `UPDATE articles SET edited_in_admin = (edited_in_admin OR title <> ? OR excerpt <> ? OR body_text <> ?),
+         title=?, slug=?, product_id=?, category_id=?, excerpt=?, body_html=?, body_text=?, status=?, featured=?, sort=?,
+         meta_title=?, meta_description=?, og_image=?,
          updated_at=UTC_TIMESTAMP(), published_at=COALESCE(published_at, CASE WHEN ?='published' THEN UTC_TIMESTAMP() END) WHERE id=?`,
-        [title, slug, productId, categoryId, excerpt, html, text, status, featured, sort, status, id],
+        [title, excerpt, text, title, slug, productId, categoryId, excerpt, html, text, status, featured, sort, metaTitle, metaDescription, ogImage, status, id],
       )
     } else {
       articleId = (
         await exec(
-          `INSERT INTO articles (title, slug, product_id, category_id, excerpt, body_html, body_text, status, featured, sort, author_id, published_at)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?, CASE WHEN ?='published' THEN UTC_TIMESTAMP() END)`,
-          [title, slug, productId, categoryId, excerpt, html, text, status, featured, sort, user.id, status],
+          `INSERT INTO articles (title, slug, product_id, category_id, excerpt, body_html, body_text, status, featured, sort, author_id,
+             meta_title, meta_description, og_image, edited_in_admin, published_at)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,1, CASE WHEN ?='published' THEN UTC_TIMESTAMP() END)`,
+          [title, slug, productId, categoryId, excerpt, html, text, status, featured, sort, user.id, metaTitle, metaDescription, ogImage, status],
         )
       ).insertId
     }
@@ -129,6 +141,7 @@ function productFields(form: FormData) {
     accent,
     status,
     website_url: /^https?:\/\//.test(website) ? website : '',
+    og_image: imageUrl(str(form, 'og_image', 300)),
     sort: int(form, 'sort'),
   }
 }
@@ -143,14 +156,15 @@ export async function saveProductAction(_prev: FormState, form: FormData): Promi
   try {
     if (id) {
       await exec(
-        'UPDATE products SET name=?, slug=?, tagline=?, description=?, platform=?, accent=?, status=?, website_url=?, sort=? WHERE id=?',
-        [p.name, p.slug, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, p.sort, id],
+        `UPDATE products SET edited_in_admin = (edited_in_admin OR name <> ? OR tagline <> ? OR description <> ? OR status <> ?),
+         name=?, slug=?, tagline=?, description=?, platform=?, accent=?, status=?, website_url=?, og_image=?, sort=? WHERE id=?`,
+        [p.name, p.tagline, p.description, p.status, p.name, p.slug, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, p.og_image, p.sort, id],
       )
     } else {
       productId = (
         await exec(
-          'INSERT INTO products (name, slug, tagline, description, platform, accent, status, website_url, sort) VALUES (?,?,?,?,?,?,?,?,?)',
-          [p.name, p.slug, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, p.sort],
+          'INSERT INTO products (name, slug, tagline, description, platform, accent, status, website_url, og_image, sort, edited_in_admin) VALUES (?,?,?,?,?,?,?,?,?,?,1)',
+          [p.name, p.slug, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, p.og_image, p.sort],
         )
       ).insertId
     }
@@ -184,10 +198,13 @@ export async function saveCategoryAction(form: FormData) {
   if (!name || !slug) redirect(`/admin/products/${productId}?error=category-name`)
   try {
     if (id) {
-      await exec('UPDATE categories SET name=?, slug=?, icon=?, description=?, sort=? WHERE id=? AND product_id=?', [name, slug, icon, description, sort, id, productId])
+      await exec(
+        'UPDATE categories SET edited_in_admin = (edited_in_admin OR name <> ? OR description <> ?), name=?, slug=?, icon=?, description=?, sort=? WHERE id=? AND product_id=?',
+        [name, description, name, slug, icon, description, sort, id, productId],
+      )
     } else {
       const max = await one<{ n: number }>('SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM categories WHERE product_id = ?', [productId])
-      await exec('INSERT INTO categories (product_id, name, slug, icon, description, sort) VALUES (?,?,?,?,?,?)', [productId, name, slug, icon, description, sort || max?.n || 0])
+      await exec('INSERT INTO categories (product_id, name, slug, icon, description, sort, edited_in_admin) VALUES (?,?,?,?,?,?,1)', [productId, name, slug, icon, description, sort || max?.n || 0])
     }
   } catch (e) {
     if (isDuplicate(e)) redirect(`/admin/products/${productId}?error=category-slug`)
@@ -246,4 +263,48 @@ export async function deleteUserAction(form: FormData) {
   if (id === me.id) redirect('/admin/users?error=self')
   await exec('DELETE FROM users WHERE id = ?', [id])
   redirect('/admin/users?msg=deleted')
+}
+
+/* ---------- Reader feedback ---------- */
+
+function backToFeedback(form: FormData): string {
+  const back = str(form, 'back', 300)
+  return back.startsWith('/admin/feedback') ? back : '/admin/feedback'
+}
+
+export async function setFeedbackStatusAction(form: FormData) {
+  await requireUser()
+  const status = str(form, 'status') === 'done' ? 'done' : 'new'
+  await exec('UPDATE feedback SET status = ? WHERE id = ?', [status, int(form, 'id')])
+  redirect(backToFeedback(form))
+}
+
+export async function deleteFeedbackAction(form: FormData) {
+  await requireUser()
+  await exec('DELETE FROM feedback WHERE id = ?', [int(form, 'id')])
+  redirect(backToFeedback(form))
+}
+
+export async function resetArticleVotesAction(form: FormData) {
+  await requireUser()
+  const id = int(form, 'id')
+  await exec('UPDATE articles SET helpful_yes = 0, helpful_no = 0 WHERE id = ?', [id])
+  redirect(`/admin/articles/${id}?saved=votes-reset`)
+}
+
+/* ---------- Built-in articles ---------- */
+
+export async function syncBuiltInAction(form: FormData) {
+  await requireUser('admin')
+  const force = form.get('force') === 'on'
+  const r = await transaction((conn) => syncContent(conn, { force }))
+  const qs = new URLSearchParams({
+    done: '1',
+    added: String(r.added),
+    updated: String(r.updated),
+    unchanged: String(r.unchanged),
+    skipped: String(r.skipped.length),
+    retired: String(r.retired),
+  })
+  redirect(`/admin/built-in?${qs}`)
 }

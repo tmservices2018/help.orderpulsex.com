@@ -1,150 +1,127 @@
 import type { SeedProduct } from '../seed'
 
 const P = '/orderpulsex'
+const FORUM = 'https://wordpress.org/support/plugin/orderpulsex/'
 
+/**
+ * Written from the OrderPulseX plugin readme (version 1.0.85), which is the source of truth.
+ * Menu names and settings paths match the plugin exactly.
+ */
 export const orderpulsex: SeedProduct = {
   slug: 'orderpulsex',
   name: 'OrderPulseX',
   tagline: 'Failed payment and order recovery for WooCommerce',
   description:
-    'Set up OrderPulseX, understand why payments fail, win orders back with recovery emails, and keep an eye on your checkout.',
+    'Catch failed WooCommerce payments, see the exact reason, and win the sale back with a recovery email that refills the cart. Free, no sign-up.',
   platform: 'WooCommerce plugin',
   accent: '#0a9b83',
   status: 'live',
   website_url: 'https://orderpulsex.com/plugins/orderpulsex',
+  retired: ['automatic-recovery-emails'],
   categories: [
     {
       slug: 'getting-started',
       name: 'Getting started',
-      description: 'Install the plugin and find your way around in a few minutes.',
+      description: 'Install the plugin, set it up and find your way around.',
       icon: 'rocket',
       articles: [
         {
           slug: 'what-is-orderpulsex',
           title: 'What is OrderPulseX?',
-          excerpt: 'A free WooCommerce plugin that finds failed payments, explains them and helps you win the sale back.',
+          excerpt: 'A free WooCommerce plugin that catches failed payments, shows the exact reason and helps you win the sale back.',
           featured: true,
           html: `
-<p>When a customer’s payment fails, WooCommerce marks the order as <strong>Failed</strong> and moves on. Nobody is told, nobody follows up, and the customer usually buys somewhere else. OrderPulseX closes that gap.</p>
-<p>It is a free plugin that runs inside your WordPress dashboard. It collects every failed payment in one list, explains in plain words why it failed, and gives you a one-click way to send the customer a link to pay for the same order.</p>
+<p>OrderPulseX watches the money path of your WooCommerce store. When orders start failing, or sales stop for longer than you expect during business hours, it shows you why and tells you, so a broken checkout does not cost you a whole day of sales.</p>
+<p>Everything in the free plugin runs on your own site. It does not connect to any outside service unless you turn on the optional <a href="${P}/error-reports">OrderPulseX error reports</a>.</p>
 <h2>What it does for your store</h2>
 <ul>
-<li><strong>Shows every failed payment</strong> with the customer, amount, payment gateway, time and reason. See <a href="${P}/failed-orders-list">The failed orders list</a>.</li>
-<li><strong>Explains why it failed</strong>: codes like “Do not honour (05)” become a clear reason and a suggested next step. See <a href="${P}/why-payments-fail">Why payments fail</a>.</li>
-<li><strong>Recovers the sale</strong> with one email containing a secure link to pay for the same order. See <a href="${P}/send-a-recovery-email">Send a recovery email</a>.</li>
-<li><strong>Keeps the cart</strong>: if the customer comes back within 7 days, their items are already in the cart.</li>
-<li><strong>Watches your checkout</strong>: a sales alarm when orders suddenly stop, payment gateway health, and an error log that names the plugin or theme at fault.</li>
-<li><strong>Proves the value</strong> with reports on sales, failed payments and recovered revenue.</li>
+<li><strong>Failed orders</strong>: every order that failed to pay, with the reason, amount, time, payment gateway and customer ID. See <a href="${P}/failed-orders-list">The Failed orders list</a>.</li>
+<li><strong>Payments not completed</strong>: orders where the customer closed the payment window without paying. See <a href="${P}/not-completed-payments">Payments not completed</a>.</li>
+<li><strong>The exact reason</strong>: a plain-language reason next to the payment gateway’s own words. See <a href="${P}/why-payments-fail">Why payments fail</a>.</li>
+<li><strong>Recovery email</strong>: one email per failed order with a “Complete my order” button. See <a href="${P}/send-a-recovery-email">Send a recovery email</a>.</li>
+<li><strong>Saved cart</strong>: a returning customer finds the same products already in their cart. See <a href="${P}/saved-cart">Saved cart for returning customers</a>.</li>
+<li><strong>Alerts</strong>: payment-failed alerts, a sales alarm and recovered-order notices for the store owner.</li>
+<li><strong>Error log, reports and store health</strong>, plus an OrderPulseX box on every WooCommerce order page and a <a href="${P}/cash-on-delivery-report">Cash on delivery</a> summary.</li>
 </ul>
 <h2>What it does not do</h2>
-<p>OrderPulseX does not process payments and does not replace your payment gateway. It works with the orders WooCommerce already creates, so it fits alongside any gateway that uses WooCommerce’s normal order statuses.</p>
-<aside data-callout="tip"><p>Ready to start? Follow <a href="${P}/install-and-activate">Install and activate OrderPulseX</a>. Your failed orders from the last 30 days appear straight away.</p></aside>
+<p>OrderPulseX does not process payments, does not replace your payment gateway and never changes an order’s status. It works with the orders WooCommerce already creates.</p>
+<aside data-callout="tip"><p>Ready to start? Follow <a href="${P}/install-and-activate">Install and set up OrderPulseX</a>, then take <a href="${P}/summary-dashboard">a tour of the Dashboard</a>.</p></aside>
 `,
         },
         {
           slug: 'system-requirements',
           title: 'System requirements',
-          excerpt: 'The WordPress, WooCommerce and PHP versions OrderPulseX supports.',
+          excerpt: 'The WordPress and PHP versions OrderPulseX needs, and what else helps it run well.',
           html: `
-<p>OrderPulseX runs on any standard WooCommerce store that meets these minimum versions.</p>
-<table><thead><tr><th>Software</th><th>Minimum version</th></tr></thead><tbody>
-<tr><td>WordPress</td><td>6.2 or newer</td></tr>
-<tr><td>WooCommerce</td><td>8.0 or newer (tested up to 11.3)</td></tr>
+<table><thead><tr><th>Software</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>WordPress</td><td>6.2 or newer (tested up to 7.1)</td></tr>
 <tr><td>PHP</td><td>7.4 or newer</td></tr>
+<tr><td>WooCommerce</td><td>Must be installed and active. Both WooCommerce order storage types work, including HPOS.</td></tr>
 </tbody></table>
 <h2>Other things that help</h2>
 <ul>
-<li><strong>Working email sending.</strong> Recovery emails and alerts are sent from your store. WordPress mail works, but an SMTP service is more reliable. See <a href="${P}/set-up-email-sending">Set up email sending</a>.</li>
-<li><strong>WordPress scheduled tasks (cron).</strong> Automatic recovery emails and the sales alarm run in the background, so scheduled tasks must be running. The <a href="${P}/store-health-check">store health check</a> tells you if they are not.</li>
+<li><strong>Your own SMTP server.</strong> Recovery emails and alerts are sent from your store. An SMTP server set under <strong>Settings → Email</strong> is what gets them into the inbox. See <a href="${P}/set-up-email-sending">Set up email sending</a>.</li>
+<li><strong>WordPress background jobs.</strong> The sales alarm and other checks run as WordPress background jobs. On quiet sites they can run late. See <a href="${P}/background-jobs-run-late">Background jobs or alarms run late</a>.</li>
 </ul>
-<aside data-callout="note"><p>OrderPulseX adds no scripts or styles to your shop pages and makes no outside calls, so it does not affect your store’s speed.</p></aside>
+<aside data-callout="note"><p>Local development on localhost or 127.0.0.1 is free and has no limits.</p></aside>
 `,
         },
         {
           slug: 'install-and-activate',
-          title: 'Install and activate OrderPulseX',
-          excerpt: 'Add the plugin from your WordPress dashboard and see your failed orders in about a minute.',
+          title: 'Install and set up OrderPulseX',
+          excerpt: 'Install the plugin from Plugins → Add New, then set up email, the sales alarm and the error log.',
           featured: true,
           html: `
-<p>Installing OrderPulseX takes about a minute. There is no account to create, no card and no sign-up.</p>
-<aside data-callout="note"><p>OrderPulseX is coming soon to the WordPress.org plugin directory. Until it is listed there, install it from the zip file.</p></aside>
-<h2>Install from WordPress</h2>
-<ol>
-<li>In your WordPress dashboard, go to <strong>Plugins › Add New</strong>.</li>
-<li>Search for <strong>OrderPulseX</strong>.</li>
-<li>On “OrderPulseX – Failed-payment alerts &amp; recovery for WooCommerce” by Kelvora Enterprises, click <strong>Install Now</strong>.</li>
-<li>When installation finishes, click <strong>Activate</strong>.</li>
-</ol>
-<p>A new <strong>OrderPulseX</strong> menu appears in your dashboard. Open it to see the Summary, with your failed orders from the last 30 days already listed.</p>
-<h2>Install from a zip file</h2>
-<ol>
-<li>Go to <strong>Plugins › Add New › Upload Plugin</strong>.</li>
-<li>Choose the <code>orderpulsex.zip</code> file and click <strong>Install Now</strong>.</li>
-<li>Click <strong>Activate</strong>.</li>
-</ol>
-<h2>Your next three steps</h2>
-<ol>
-<li><a href="${P}/set-up-email-sending">Set up email sending</a> and send yourself a test, so recovery emails reach customers.</li>
-<li>Run the <a href="${P}/store-health-check">store health check</a> and fix anything it flags.</li>
-<li>Open <a href="${P}/failed-orders-list">Failed orders</a> and send your first recovery email.</li>
-</ol>
-<aside data-callout="note"><p>OrderPulseX needs WooCommerce to be installed and active. If it is not, the plugin shows a notice instead of its dashboard.</p></aside>
+<p>Setup takes a few minutes and needs no account or sign-up.</p>
+<h2>1. Install and activate</h2>
+<p>In WordPress, go to <strong>Plugins → Add New</strong>, search for “OrderPulseX”, then choose <strong>Install Now</strong> and <strong>Activate</strong>.</p>
+<p>You can also upload the zip file under <strong>Plugins → Add New → Upload Plugin</strong>.</p>
+<h2>2. Make sure WooCommerce is active</h2>
+<p>OrderPulseX works with WooCommerce orders, so WooCommerce must be active.</p>
+<h2>3. Open the Dashboard</h2>
+<p>Open <strong>OrderPulseX</strong> in the admin menu. The Dashboard shows the <a href="${P}/store-health-check">store health check</a>, so you can see straight away if anything needs fixing.</p>
+<h2>4. Set up email</h2>
+<p>Under <strong>Settings → Email</strong>, choose <strong>WordPress mail</strong> or your own <strong>SMTP server</strong>, and send a test email to your own address or any other. See <a href="${P}/set-up-email-sending">Set up email sending</a>.</p>
+<h2>5. Set the sales alarm</h2>
+<p>Under <strong>Settings → Sales alarm</strong>, set your trading hours and the gap with no completed order that should trigger an alert. See <a href="${P}/sales-alarm">Set up the sales alarm</a>.</p>
+<h2>6. Turn on the error log (optional)</h2>
+<p>Under <strong>Errors</strong>, tick <strong>Save every error on this site</strong> if you want an error log. See <a href="${P}/error-log">The error log</a>.</p>
+<aside data-callout="note"><p>After activation OrderPulseX asks once whether you want to help improve it by sending its own error reports. Nothing is sent unless you click <strong>Allow</strong>. See <a href="${P}/error-reports">OrderPulseX error reports</a>.</p></aside>
 `,
         },
         {
           slug: 'summary-dashboard',
-          title: 'A tour of the Summary dashboard',
-          excerpt: 'What each number on the OrderPulseX Summary means and where to go next.',
+          title: 'A tour of the Dashboard',
+          excerpt: 'Money at risk this month, why payments failed, payment gateway health and site upkeep on one screen.',
           html: `
-<p>The <strong>Summary</strong> is the first screen you see when you open OrderPulseX. It answers three questions at a glance: how many payments failed, how much you have won back, and whether checkout is healthy.</p>
+<p>Open <strong>OrderPulseX</strong> in the WordPress admin menu to see the Dashboard. Every screen has plain-language explanations, so you don’t need to know payment codes to use it.</p>
 <h2>What you see</h2>
-<table><thead><tr><th>Tile</th><th>What it tells you</th></tr></thead><tbody>
-<tr><td><strong>Failed today</strong></td><td>Payments that failed today. Click through to the failed orders list.</td></tr>
-<tr><td><strong>Recovered</strong></td><td>The value of failed orders that customers have since paid.</td></tr>
-<tr><td><strong>Checkout</strong></td><td>“Healthy” when your gateways, email sending and background jobs are working. A warning links to what needs attention.</td></tr>
-</tbody></table>
-<p>Below the tiles you’ll see the most recent failed payments, each with its reason and a ready-to-send recovery email.</p>
-<h2>Where to go from here</h2>
 <ul>
-<li><a href="${P}/failed-orders-list">Failed orders</a>: the full list, filtered by date.</li>
-<li><a href="${P}/revenue-at-risk">Revenue at risk</a>: how much is still recoverable.</li>
-<li><a href="${P}/reports">Reports</a>: sales, failed and recovered over time.</li>
+<li><strong>Money at risk this month</strong>: the value of payments that failed or were not completed. See <a href="${P}/revenue-at-risk">Money at risk this month</a>.</li>
+<li><strong>Why payments failed</strong>: the most common reasons, so you can tell a customer problem from a store problem. See <a href="${P}/why-payments-fail">Why payments fail</a>.</li>
+<li><strong>Payment gateway health</strong>: how each payment method is doing. See <a href="${P}/payment-gateway-health">Payment gateway health</a>.</li>
+<li><strong>Site upkeep</strong> and the <strong>store health check</strong>: WordPress, WooCommerce, PHP and background-job status. See <a href="${P}/store-health-check">Run the store health check</a>.</li>
+</ul>
+<h2>Other screens in the menu</h2>
+<ul>
+<li><strong>Failed orders</strong>, including the <strong>Not completed</strong> list</li>
+<li><strong>Recovered</strong>: sales won back after a recovery email</li>
+<li><strong>Errors</strong>: the error log and error reports</li>
+<li><strong>Reports</strong></li>
+<li><strong>Settings</strong> (administrators only)</li>
+<li><strong>Help &amp; support</strong>: checks and system info for support requests</li>
 </ul>
 `,
         },
         {
           slug: 'free-and-pro',
-          title: 'OrderPulseX Free and Pro compared',
-          excerpt: 'Everything in the free plugin, and what OrderPulseX Pro will add.',
+          title: 'Is the free version limited?',
+          excerpt: 'Every feature in the free plugin works in full. Pro is a separate plugin with extra features.',
           html: `
-<p>The free plugin is free forever, with no time limit and no cap on failed orders or recovery emails. Pro adds instant alerts and more automation on top of it, without reinstalling.</p>
-<h2>Included in Free</h2>
-<ul>
-<li>Failed orders list (last 30 days)</li>
-<li>Failure reasons in plain words</li>
-<li>Revenue at risk</li>
-<li>Recovery email, one per order, sent manually or automatically 1 hour after the failure</li>
-<li>Saved cart for returning customers</li>
-<li>Customer lookup and create order</li>
-<li>Payment gateway health</li>
-<li>Sales alarm by email</li>
-<li>Error log with the cause</li>
-<li>Reports for today, the last 7 days or a custom range</li>
-<li>Store health check</li>
-<li>Recovered-order notice and log</li>
-</ul>
-<h2>Added in Pro</h2>
-<ul>
-<li>Email, WhatsApp and SMS alerts</li>
-<li>Choose when recovery emails are sent</li>
-<li>Your own email wording, plus a follow-up email</li>
-<li>A help box for customers whose payment failed</li>
-<li>An instant failed-payment alert in WordPress admin</li>
-<li>Longer reports: month, quarter and year</li>
-<li>Email support</li>
-</ul>
-<p>An Agency plan adds one dashboard for all client stores and priority support.</p>
-<aside data-callout="note"><p>Pro is coming soon. See current plans and join the waiting list on the <a href="https://orderpulsex.com/pricing">pricing page</a>. When it launches, stores in India can pay in rupees by UPI or card.</p></aside>
+<p>No. Every feature in the free OrderPulseX plugin works in full, with no monthly cap, no trial period, no quotas and no sign-up.</p>
+<h2>What OrderPulseX Pro adds</h2>
+<p>OrderPulseX Pro is a <strong>separate plugin</strong> with extra features, such as WhatsApp and SMS alerts and follow-up emails. You don’t need it to use anything described in these help articles.</p>
+<aside data-callout="tip"><p>For Pro pricing and details, see <a href="https://orderpulsex.com/pricing">orderpulsex.com/pricing</a>.</p></aside>
 `,
         },
       ],
@@ -152,72 +129,99 @@ export const orderpulsex: SeedProduct = {
     {
       slug: 'failed-payments',
       name: 'Failed payments',
-      description: 'See every failed payment, understand the reason and what it is worth.',
+      description: 'See every failed or unfinished payment, the exact reason and the money at risk.',
       icon: 'alert',
       articles: [
         {
           slug: 'failed-orders-list',
-          title: 'The failed orders list',
-          excerpt: 'Find every failed payment with the customer, amount, gateway, time and reason.',
+          title: 'The Failed orders list',
+          excerpt: 'Every order that failed to pay, with the order number, reason, amount, time, gateway and customer ID.',
           featured: true,
           html: `
-<p>Go to <strong>OrderPulseX › Failed orders</strong> to see every payment that failed on your store, in one place.</p>
+<p>Go to <strong>OrderPulseX → Failed orders</strong> to see every order that failed to pay, in one place.</p>
 <h2>What each row shows</h2>
 <ul>
-<li><strong>Order number and customer</strong></li>
-<li><strong>Amount</strong> in the order’s currency</li>
-<li><strong>Payment gateway</strong>, for example Razorpay, Stripe or PayPal</li>
-<li><strong>Time</strong> the payment failed</li>
-<li><strong>Reason</strong> in plain words, for example “Card declined by the bank” or “Bank timeout”</li>
-<li><strong>Status</strong>: Payment failed, Email sent or Recovered</li>
+<li><strong>Order number</strong></li>
+<li><strong>Failure reason</strong>: a plain-language reason and the payment gateway’s exact message. See <a href="${P}/why-payments-fail">Why payments fail</a>.</li>
+<li><strong>Amount</strong></li>
+<li><strong>Time</strong></li>
+<li><strong>Payment gateway</strong></li>
+<li><strong>Customer ID</strong></li>
 </ul>
-<p>Next to each order is the <strong>Send recovery email</strong> button.</p>
-<h2>Choose a date range</h2>
-<p>Switch between <strong>Today</strong>, <strong>Last 7 days</strong> and <strong>Last 30 days</strong>. The totals at the top (failed this month, recovered, value recovered) update with your selection.</p>
-<h2>What the statuses mean</h2>
-<table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Payment failed</td><td>No recovery email has been sent yet.</td></tr>
-<tr><td>Email sent</td><td>The customer has a recovery link and has not paid yet.</td></tr>
-<tr><td>Recovered</td><td>The customer paid for the order after it failed.</td></tr>
-</tbody></table>
-<aside data-callout="tip"><p>Work from the top of the list. A customer who failed in the last hour is far more likely to pay than one who failed last week.</p></aside>
+<p>Each failed payment comes with one clear recovery step, such as sending a <a href="${P}/send-a-recovery-email">recovery email</a>.</p>
+<aside data-callout="note"><p>Customer contact details are shown only to administrators. Store managers see the customer ID. See <a href="${P}/team-roles">Who can do what</a>.</p></aside>
+<h2>Not completed</h2>
+<p>Orders where the customer closed the payment window without paying are listed under <strong>Failed orders → Not completed</strong>. See <a href="${P}/not-completed-payments">Payments not completed</a>.</p>
+<h2>Recovered</h2>
+<p>When a failed order is paid, it moves to <strong>Recovered</strong>, which lists the sales won back after a recovery email.</p>
+`,
+        },
+        {
+          slug: 'not-completed-payments',
+          title: 'Payments not completed',
+          excerpt: 'Orders where the customer closed the payment window without paying are listed under Failed orders → Not completed.',
+          featured: true,
+          html: `
+<p>Sometimes a customer places an order, then closes the payment window or leaves the site without paying. No payment gateway reports a failure, and the order just stays <strong>Pending payment</strong>. OrderPulseX catches these too.</p>
+<h2>When an order is listed</h2>
+<p>After <strong>30 minutes</strong>, or as soon as WooCommerce cancels the order as unpaid, it is listed under <strong>Failed orders → Not completed</strong>. From then on it gets the same <a href="${P}/payment-failed-alerts">owner alerts</a> and <a href="${P}/send-a-recovery-email">recovery email</a> as a failed payment.</p>
+<h2>Which orders count</h2>
+<ul>
+<li>Only <strong>online payments placed at checkout</strong>.</li>
+<li>Never <strong>Cash on delivery</strong>, <strong>bank transfer</strong> or <strong>cheque</strong> orders.</li>
+<li>Never orders created by an admin.</li>
+</ul>
+<aside data-callout="note"><p>OrderPulseX never changes the order’s status. It only lists the order and tells you about it.</p></aside>
 `,
         },
         {
           slug: 'why-payments-fail',
-          title: 'Why payments fail, and what to do about each reason',
-          excerpt: 'The common failure reasons OrderPulseX shows, explained, with the best next step for each.',
+          title: 'Why payments fail: the reason and the gateway’s exact message',
+          excerpt: 'Each failed order shows a plain-language reason next to the payment gateway’s own words.',
           featured: true,
           html: `
-<p>Payment gateways report failures in codes that mean little to most sellers. OrderPulseX reads the gateway’s reason and shows it in plain words, with a suggested next step.</p>
-<h2>Common reasons</h2>
-<table><thead><tr><th>Reason</th><th>What happened</th><th>Best next step</th></tr></thead><tbody>
-<tr><td><strong>Card declined by the bank</strong> (for example “Do not honour (05)”)</td><td>The customer’s bank refused the payment. The store and gateway are fine.</td><td>Send a recovery email and suggest another card or UPI.</td></tr>
-<tr><td><strong>Insufficient funds</strong></td><td>There wasn’t enough balance or credit limit.</td><td>Send a recovery email. Customers often pay later the same day.</td></tr>
-<tr><td><strong>Bank timeout</strong></td><td>The bank or payment network didn’t answer in time.</td><td>Send a recovery email and ask the customer to try again.</td></tr>
-<tr><td><strong>Gateway error</strong></td><td>The payment gateway itself had a problem.</td><td>Check <a href="${P}/payment-gateway-health">gateway health</a>. If several orders fail the same way, contact your gateway.</td></tr>
-<tr><td><strong>Signature mismatch on callback</strong></td><td>The gateway’s confirmation couldn’t be verified, often because of wrong API keys or a webhook secret.</td><td>Check your gateway settings and the <a href="${P}/error-log">error log</a>. The customer may have been charged, so check the gateway dashboard before emailing.</td></tr>
-</tbody></table>
+<p>Every failed order shows two things side by side:</p>
+<ul>
+<li><strong>A plain-language reason</strong>, so you know what happened without reading payment codes.</li>
+<li><strong>The payment gateway’s exact message</strong>, in its own words, for example “Payment failed due to insufficient balance”.</li>
+</ul>
+<p>The <a href="${P}/payment-failed-alerts">owner alert email</a> includes the gateway’s message too. The Dashboard’s <strong>Why payments failed</strong> section shows which reasons come up most often.</p>
 <h2>Customer problem or store problem?</h2>
-<p>Most failures are on the customer’s side (declines, low balance, timeouts), and a recovery email is the right response. When many orders fail with a <em>gateway</em> or <em>signature</em> reason, the problem is probably on your side. Fix it first, then email the affected customers.</p>
-<aside data-callout="warning"><p>If a reason suggests the customer may have been charged, confirm in your gateway dashboard before you ask them to pay again.</p></aside>
+<p>Most failures are on the customer’s side, such as a declined card or a low balance. A <a href="${P}/send-a-recovery-email">recovery email</a> is the right next step.</p>
+<p>When many orders start failing with the same gateway error, the problem is probably on your side. Check <a href="${P}/payment-gateway-health">payment gateway health</a> and the <a href="${P}/error-log">error log</a>, fix the cause, then email the affected customers.</p>
+<aside data-callout="tip"><p>Some gateways, Razorpay among them, leave an order as “Pending payment” instead of “Failed” when the customer closes the payment window. See <a href="${P}/pending-payment-not-failed">Why an order shows “Pending payment”</a>.</p></aside>
 `,
         },
         {
           slug: 'revenue-at-risk',
-          title: 'Revenue at risk: recoverable, likely lost and paid later',
-          excerpt: 'How OrderPulseX splits failed revenue so you know how much money is still waiting.',
+          title: 'Money at risk this month',
+          excerpt: 'The Dashboard total of payments that failed or were not completed this month.',
           html: `
-<p>OrderPulseX doesn’t just count failed orders. It shows what they are worth and how much of that you can still realistically win back.</p>
-<h2>The three numbers</h2>
-<ul>
-<li><strong>Recoverable</strong>: failed orders you can still realistically win back.</li>
-<li><strong>Likely lost</strong>: failures where the chance of recovery is now low.</li>
-<li><strong>Paid later</strong>: customers who completed a payment after the failure, with or without a recovery email.</li>
-</ul>
-<p>These are real numbers from your own orders. Nothing is estimated or inflated.</p>
+<p>The <strong>Money at risk this month</strong> figure on the <a href="${P}/summary-dashboard">Dashboard</a> is the value of this month’s orders that failed to pay or were <a href="${P}/not-completed-payments">not completed</a>. It is money customers wanted to spend with you and didn’t.</p>
+<p>It comes from your own orders. Nothing is estimated.</p>
 <h2>Using it day to day</h2>
-<p>Start your day with the recoverable total. If it is high, send recovery emails to the most recent failures first, or turn on <a href="${P}/automatic-recovery-emails">automatic sending</a> so it happens without you.</p>
+<ul>
+<li>Open <strong>Failed orders</strong> and send a <a href="${P}/send-a-recovery-email">recovery email</a> to the most recent failures first.</li>
+<li>If the total jumps suddenly, check <a href="${P}/payment-gateway-health">payment gateway health</a>. Many failures at once usually mean a store or gateway problem.</li>
+<li>Track what you win back under <strong>Recovered</strong> and in <a href="${P}/reports">Reports</a>.</li>
+</ul>
+`,
+        },
+        {
+          slug: 'payment-failed-alerts',
+          title: 'Payment-failed alerts',
+          excerpt: 'An email and an admin pop-up for the store owner when a payment fails, with what to do next.',
+          html: `
+<p>When a payment fails, OrderPulseX tells the store owner in two ways:</p>
+<ul>
+<li><strong>An email</strong>, at most one every 10 minutes. If more payments fail in that time, the next email includes a count of the others, so your inbox isn’t flooded.</li>
+<li><strong>A pop-up in WordPress admin</strong>.</li>
+</ul>
+<p>Each alert shows the <strong>order</strong>, the <strong>amount</strong>, the <strong>payment method</strong>, the <strong>reason</strong> (including the gateway’s exact message) and <strong>what to do</strong>.</p>
+<p>The same alerts are sent for <a href="${P}/not-completed-payments">payments not completed</a>.</p>
+<h2>Turn alerts off</h2>
+<p>Go to <strong>Settings → Notifications</strong> to turn off the email, the pop-up, or both.</p>
+<aside data-callout="note"><p>Alert emails go through the email sending you set up under <strong>Settings → Email</strong>. If they don’t arrive, see <a href="${P}/emails-not-arriving">Recovery emails or alerts don’t arrive</a>.</p></aside>
 `,
         },
       ],
@@ -225,94 +229,78 @@ export const orderpulsex: SeedProduct = {
     {
       slug: 'recovery',
       name: 'Recovering orders',
-      description: 'Recovery emails, payment links, saved carts and helping customers on the phone.',
+      description: 'Recovery emails, the recovery link, saved carts and helping one customer.',
       icon: 'mail',
       articles: [
         {
           slug: 'send-a-recovery-email',
           title: 'Send a recovery email',
-          excerpt: 'Email the customer a secure link to pay for the same order, in one click.',
+          excerpt: 'One email per failed order, signed with your store name, with a “Complete my order” button.',
           featured: true,
           html: `
-<p>A recovery email gives the customer a secure link to pay for the order that failed. It opens the same order with the same items and total, so they only need to pay.</p>
-<h2>Send one</h2>
-<ol>
-<li>Go to <strong>OrderPulseX › Failed orders</strong>.</li>
-<li>Find the order and click <strong>Send recovery email</strong>.</li>
-<li>The status changes to <strong>Email sent</strong>, with the time it was sent.</li>
-</ol>
-<p>Each order can get one recovery email in the free plugin. When the customer pays, the order is marked <strong>Recovered</strong> and the amount is added to your recovered total.</p>
+<p>A recovery email gives the customer an easy way to finish the order that failed. You can send <strong>one recovery email per failed order</strong>, from <strong>Failed orders</strong> or <strong>Failed orders → Not completed</strong>.</p>
 <h2>What the customer receives</h2>
-<p>A short, friendly email from your store, for example:</p>
-<blockquote><p><strong>Your order #1042 is still waiting</strong><br>Your payment for ₹4,299 didn’t go through. Your items are saved.<br>[Complete my order]</p></blockquote>
-<p>The button opens the order’s payment page, where they can pay with any method your store accepts.</p>
-<aside data-callout="note"><p>Emails are sent from your own store. If customers aren’t receiving them, see <a href="${P}/emails-not-arriving">Recovery emails not arriving</a>.</p></aside>
-`,
-        },
-        {
-          slug: 'automatic-recovery-emails',
-          title: 'Send recovery emails automatically',
-          excerpt: 'Let OrderPulseX email customers one hour after a payment fails.',
-          html: `
-<p>By default, OrderPulseX never emails a customer without you choosing to. If you’d rather not do it by hand, turn on automatic sending.</p>
-<h2>How it works</h2>
-<p>With automatic sending on, each customer whose payment fails gets one recovery email <strong>1 hour after the failure</strong>, unless they have already paid. The hour gives customers who retry straight away time to do so without getting an email.</p>
-<h2>Turn it on</h2>
-<ol>
-<li>Make sure <a href="${P}/set-up-email-sending">email sending is set up</a> and the test email arrives.</li>
-<li>Open the OrderPulseX recovery email settings and switch on automatic sending.</li>
-<li>Save your changes.</li>
-</ol>
-<aside data-callout="note"><p>Automatic sending relies on WordPress scheduled tasks. If they aren’t running, emails go out late or not at all. The <a href="${P}/store-health-check">store health check</a> will warn you.</p></aside>
-<aside data-callout="tip"><p>OrderPulseX Pro lets you choose when the email goes and add a follow-up. See <a href="${P}/free-and-pro">Free and Pro compared</a>.</p></aside>
+<ul>
+<li>An email <strong>signed with your store name</strong>.</li>
+<li>A <strong>Complete my order</strong> button that finishes that same order. See <a href="${P}/payment-link">How the recovery link works</a>.</li>
+</ul>
+<h2>How it is sent</h2>
+<p>The email is sent through your own SMTP server, set under <strong>Settings → Email</strong>, so it reaches the inbox. See <a href="${P}/set-up-email-sending">Set up email sending</a>.</p>
+<h2>“Powered by OrderPulseX” line</h2>
+<p>You can add a small “Powered by OrderPulseX” line to the email. It is <strong>off</strong> unless you turn it on.</p>
+<h2>After the customer pays</h2>
+<p>The order counts as recovered and appears under <strong>Recovered</strong>, and the store owner is told. See <a href="${P}/recovered-order-notices">Recovered-order notices</a>.</p>
+<aside data-callout="tip"><p>Send it soon. A customer who failed in the last hour is far more likely to pay than one who failed last week.</p></aside>
 `,
         },
         {
           slug: 'payment-link',
-          title: 'How the payment link works',
-          excerpt: 'Why the recovery link pays the same order and never creates a duplicate.',
+          title: 'How the recovery link works',
+          excerpt: 'The link always works: it opens the order’s payment page, or refills the cart and goes to checkout.',
           html: `
-<p>The link in a recovery email opens the <strong>same order</strong> that failed, not a new cart. The items, quantities, shipping and total are exactly what the customer chose.</p>
-<h2>Why this matters</h2>
-<ul>
-<li><strong>No duplicates.</strong> The customer pays the existing order, so you never end up with one failed and one paid order for the same purchase.</li>
-<li><strong>One step.</strong> The customer doesn’t shop again. They pay and they’re done.</li>
-<li><strong>Clean reporting.</strong> The order moves from Failed to paid, and OrderPulseX counts it as recovered.</li>
-</ul>
-<h2>Security</h2>
-<p>The link is unique to that order and customer. It only lets them pay for that order. It doesn’t log them in or show other orders.</p>
+<p>The <strong>Complete my order</strong> link in a recovery email is built to always work.</p>
+<h2>What happens when the customer clicks</h2>
+<ol>
+<li>The link opens the <strong>same order’s payment page</strong>, so the customer can pay for it.</li>
+<li>If that order <strong>can’t be paid any more</strong> (for example, WooCommerce cancelled it), the same products are put in the customer’s cart and they go straight to checkout.</li>
+<li>If the payment window doesn’t open, the customer can click <strong>Payment window not opening? Start a fresh checkout</strong>, with the same result: the products go in the cart and they go to checkout.</li>
+</ol>
+<p>When that new order is paid, the failed one counts as <strong>recovered</strong>.</p>
+<aside data-callout="note"><p>Orders are never changed. The failed order stays as it was, linked to the order that replaced it in the <a href="${P}/order-page-box">OrderPulseX box</a> on the order page.</p></aside>
+<p>If the customer still can’t pay, see <a href="${P}/customer-cannot-pay">The customer can’t pay from the recovery email</a>.</p>
 `,
         },
         {
           slug: 'saved-cart',
           title: 'Saved cart for returning customers',
-          excerpt: 'If a customer comes back within 7 days, their items are already waiting in the cart.',
+          excerpt: 'A customer whose payment failed finds the same products in their cart if they come back within 7 days.',
           html: `
-<p>Customers spend time choosing products. If their payment fails, few will start again from scratch. OrderPulseX keeps their items for them.</p>
-<h2>How it works</h2>
-<p>When a customer whose payment failed returns to your shop <strong>within 7 days</strong>, the same items are already in their cart, ready to pay. They don’t need the recovery email to benefit: it also works if they simply come back to your site.</p>
-<h2>Good to know</h2>
+<p>When a customer whose payment failed comes back to your store <strong>within 7 days</strong>, the same products are already in their cart, with a short note, so they don’t have to find them again.</p>
+<h2>The rules</h2>
 <ul>
-<li>It works alongside recovery emails. A customer can use either way to pay.</li>
-<li>No scripts are added to your shop pages to make this work.</li>
+<li>It happens <strong>once per order</strong>.</li>
+<li>It never replaces a cart that <strong>already has items</strong>.</li>
+<li>It never happens <strong>after the customer has paid</strong>.</li>
+<li><strong>Out-of-stock</strong> items are skipped.</li>
 </ul>
+<h2>Guests</h2>
+<p>Guests are recognised by one first-party cookie, <code>orpx_restore</code>, set during their own checkout. It holds the order ID and a signature and lasts 7 days.</p>
+<h2>Turn it off</h2>
+<p>Go to <strong>Settings → Recovery</strong>.</p>
 `,
         },
         {
           slug: 'customer-lookup',
-          title: 'Help a customer on the phone with customer lookup',
-          excerpt: 'Find a customer’s failed orders by customer ID and create a new order in one click.',
+          title: 'Look up one customer’s failed orders',
+          excerpt: 'Find a customer’s failed orders by customer ID, then create an order for them.',
           html: `
-<p>When a customer calls about a payment that failed, your support team can help while they are still on the phone.</p>
-<h2>Find their failed orders</h2>
+<p>When a customer contacts you about a payment that failed, you can see all of their failed orders together.</p>
 <ol>
-<li>Go to <strong>OrderPulseX › Customer lookup</strong>.</li>
-<li>Enter the <strong>customer ID</strong>.</li>
-<li>You’ll see each failed order with its amount, gateway and reason, for example “Razorpay · insufficient funds”.</li>
+<li>Go to <strong>Failed orders</strong>.</li>
+<li>Look up the customer by their <strong>customer ID</strong>.</li>
+<li>Review their failed orders, then <strong>create an order</strong> for them.</li>
 </ol>
-<h2>Create a new order</h2>
-<p>Click <strong>Create order</strong> next to the failed order. A new WooCommerce order opens for the same customer with the same items, ready for you to take payment or send them a payment link.</p>
-<aside data-callout="note"><p>Store managers can use customer lookup. Customer contact details are shown to administrators only. See <a href="${P}/team-roles">Team roles and permissions</a>.</p></aside>
+<aside data-callout="note"><p>Customer contact details are shown only to administrators.</p></aside>
 `,
         },
       ],
@@ -326,44 +314,35 @@ export const orderpulsex: SeedProduct = {
         {
           slug: 'set-up-email-sending',
           title: 'Set up email sending',
-          excerpt: 'Choose WordPress mail or your own SMTP, then send a test.',
-          featured: true,
+          excerpt: 'Choose WordPress mail or your own SMTP server under Settings → Email, and send a test email.',
           html: `
-<p>Recovery emails, sales alarms and recovered-order notices are all sent from your own store. Setting up email properly is the single most important step after installing.</p>
+<p>Recovery emails, payment-failed alerts, sales alarm emails and test emails are all sent by your own WordPress and your own mail server.</p>
 <h2>Choose how to send</h2>
-<ul>
-<li><strong>WordPress mail</strong> uses your server’s mail function. It needs no setup but is often filtered as spam or blocked by hosts.</li>
-<li><strong>Your own SMTP</strong> sends through a mail service such as your domain’s email, Google Workspace, Zoho, Amazon SES, Brevo or Mailgun. This is strongly recommended.</li>
-</ul>
-<h2>Set up SMTP</h2>
 <ol>
-<li>Open the OrderPulseX email settings. A guided set-up walks you through it.</li>
-<li>Enter your SMTP host, port, encryption (TLS or SSL), username and password from your mail provider.</li>
-<li>Set the <strong>From</strong> name and address. Use an address on your store’s domain, such as <code>orders@yourstore.com</code>.</li>
-<li>Click <strong>Send test email</strong> and check that it arrives.</li>
+<li>Go to <strong>OrderPulseX → Settings → Email</strong>.</li>
+<li>Choose <strong>WordPress mail</strong> or your own <strong>SMTP server</strong>. For SMTP, enter the details from your email provider.</li>
+<li>Click <strong>Send test email</strong>. You can send it to your own address or any other.</li>
 </ol>
-<aside data-callout="note"><p>Your SMTP password and other keys are stored encrypted on your own server.</p></aside>
-<h2>Improve delivery</h2>
-<p>Ask your domain or mail provider to help you add <strong>SPF</strong>, <strong>DKIM</strong> and <strong>DMARC</strong> records for your domain. They prove your emails really come from you and keep them out of spam.</p>
+<h2>Tips for reaching the inbox</h2>
+<ul>
+<li>Use your own SMTP server. It is far more reliable than basic WordPress mail.</li>
+<li>Use a <strong>From address on your own domain</strong>, verified with your email provider.</li>
+</ul>
+<aside data-callout="note"><p>Email setup is for administrators only. Any email that fails is listed under <strong>Errors</strong> with the mail server’s exact message.</p></aside>
 `,
         },
         {
           slug: 'emails-not-arriving',
-          title: 'Recovery emails not arriving',
-          excerpt: 'A checklist for when customers or you aren’t getting OrderPulseX emails.',
+          title: 'Recovery emails or alerts don’t arrive',
+          excerpt: 'Set up SMTP, send a test email, use a From address on your own domain and check Errors.',
           html: `
-<p>If recovery emails, alarms or notices aren’t arriving, work through these checks in order.</p>
-<h2>1. Send a test</h2>
-<p>Use <strong>Send test email</strong> in the OrderPulseX email settings. If the test doesn’t arrive, the problem is your email setup, not the recovery email.</p>
-<h2>2. Check spam and promotions</h2>
-<p>Look in the spam, junk and promotions folders of the receiving inbox. If emails land there, set up SMTP and SPF/DKIM records. See <a href="${P}/set-up-email-sending">Set up email sending</a>.</p>
-<h2>3. Run the store health check</h2>
-<p>The <a href="${P}/store-health-check">store health check</a> tests email sending and scheduled tasks, with a fix link for each problem.</p>
-<h2>4. Check scheduled tasks</h2>
-<p>Automatic recovery emails and the sales alarm run as WordPress scheduled tasks. On low-traffic stores these may not run on time. Ask your host to set up a real server cron job that calls <code>wp-cron.php</code> every few minutes.</p>
-<h2>5. Check the customer’s address</h2>
-<p>Open the WooCommerce order and confirm the billing email is correct. Typos like <code>gmial.com</code> are common.</p>
-<aside data-callout="tip"><p>Still stuck? Email <a href="mailto:support@orderpulsex.com">support@orderpulsex.com</a> with the result of the health check.</p></aside>
+<ol>
+<li><strong>Use your own SMTP server.</strong> Set it up in <strong>OrderPulseX → Settings → Email</strong> and click <strong>Send test email</strong>.</li>
+<li><strong>Check the From address.</strong> Use an address on your own domain, verified with your email provider.</li>
+<li><strong>Look under Errors.</strong> Any email that fails is listed there with the mail server’s exact message, which usually names the problem (wrong password, blocked port, unverified sender).</li>
+<li><strong>Check spam.</strong> Ask the customer to look in their spam or promotions folder.</li>
+</ol>
+<p>Still stuck? See <a href="${P}/get-help">Get help</a>.</p>
 `,
         },
       ],
@@ -371,73 +350,100 @@ export const orderpulsex: SeedProduct = {
     {
       slug: 'store-monitoring',
       name: 'Store monitoring',
-      description: 'Sales alarm, payment gateway health and the error log.',
+      description: 'Sales alarm, error log, gateway health, the order page box and COD orders.',
       icon: 'activity',
       articles: [
         {
           slug: 'sales-alarm',
           title: 'Set up the sales alarm',
-          excerpt: 'Get an email when a busy store suddenly stops taking orders during trading hours.',
-          featured: true,
+          excerpt: 'Get one email when no order completes for longer than you expect during your trading hours.',
           html: `
-<p>A broken gateway or plugin can stop every sale without any error you would notice. The sales alarm emails you when orders stop, before a quiet hour turns into a lost day.</p>
-<h2>How it works</h2>
-<p>You set your normal trading hours and how long without an order is unusual for your store. If no orders come in for that long during trading hours, OrderPulseX emails you, for example: “No orders for 3 hours during business hours.”</p>
+<p>A broken checkout often shows up first as silence: orders simply stop. The sales alarm notices that for you.</p>
 <h2>Set it up</h2>
 <ol>
-<li>Go to <strong>OrderPulseX › Sales alarm</strong>.</li>
-<li>Set your <strong>trading hours</strong>, the hours when you normally expect orders.</li>
-<li>Choose <strong>how many hours without an order</strong> should raise the alarm.</li>
-<li>Save, then use the test button to confirm the alarm email reaches you.</li>
+<li>Go to <strong>OrderPulseX → Settings → Sales alarm</strong>.</li>
+<li>Choose your <strong>trading hours</strong>.</li>
+<li>Choose how many <strong>hours with no completed order</strong> should count as a sales stop.</li>
+<li>Save.</li>
 </ol>
-<aside data-callout="tip"><p>Pick a gap that’s rare for your store. If you usually get an order every 20 minutes, 2 hours is a strong signal. If you get a few orders a day, a longer gap avoids false alarms.</p></aside>
-<h2>When the alarm fires</h2>
+<p>When that happens inside your trading hours, OrderPulseX <strong>emails the store owner once</strong>.</p>
+<h2>When you get the alarm</h2>
 <ol>
-<li>Place a test order on your store to see if checkout works.</li>
-<li>Check <a href="${P}/payment-gateway-health">payment gateway health</a> and the <a href="${P}/error-log">error log</a>.</li>
-<li>If you recently updated a plugin or theme, that is the first suspect.</li>
+<li>Place a test order to see if checkout works.</li>
+<li>Check the <a href="${P}/error-log">error log</a> for new checkout errors.</li>
+<li>Check <a href="${P}/payment-gateway-health">payment gateway health</a>.</li>
 </ol>
+<aside data-callout="note"><p>The alarm runs as a WordPress background job. On quiet sites it can run late. See <a href="${P}/background-jobs-run-late">Background jobs or alarms run late</a>.</p></aside>
+`,
+        },
+        {
+          slug: 'error-log',
+          title: 'The error log',
+          excerpt: 'Save every error on your site, see where each came from, and see the cart lines for checkout errors.',
+          featured: true,
+          html: `
+<h2>Turn it on</h2>
+<p>Go to <strong>OrderPulseX → Errors</strong> and tick <strong>Save every error on this site</strong>. When it is off, nothing is saved.</p>
+<h2>What it saves</h2>
+<ul>
+<li>PHP warnings and errors</li>
+<li>Fatal errors</li>
+<li>Checkout errors</li>
+<li>Failed emails, with the mail server’s exact message</li>
+</ul>
+<h2>What each error shows</h2>
+<ul>
+<li><strong>Where it came from</strong>: a plugin, your theme, WordPress or WooCommerce.</li>
+<li><strong>The page</strong> it happened on.</li>
+<li>For checkout errors, <strong>the cart lines</strong>.</li>
+</ul>
+<p>You can <strong>clear the list</strong> at any time.</p>
+<aside data-callout="note"><p>The Errors tab is also where you can choose to send OrderPulseX’s own errors to the developer. That is separate and off by default. See <a href="${P}/error-reports">OrderPulseX error reports</a>.</p></aside>
 `,
         },
         {
           slug: 'payment-gateway-health',
           title: 'Payment gateway health',
-          excerpt: 'Spot a failing gateway before customers complain.',
+          excerpt: 'See on the Dashboard how each payment method is doing, and spot a broken gateway fast.',
           html: `
-<p>OrderPulseX compares each payment method’s success rate today with its normal rate for your store. If failures suddenly jump, you see a warning, not a week of lost orders.</p>
-<h2>Reading the warning</h2>
-<p>Each gateway, for example Razorpay, Stripe or PayPal, shows whether it is performing normally. A warning means its failure rate is well above its usual level.</p>
-<h2>What to do</h2>
+<p>The <a href="${P}/summary-dashboard">Dashboard</a> shows <strong>payment gateway health</strong> for the payment methods on your store, so you can see when one starts failing more than usual.</p>
+<h2>When a gateway looks unhealthy</h2>
 <ol>
-<li>Open the <a href="${P}/failed-orders-list">failed orders list</a> and filter to today. Look at the reasons for that gateway.</li>
-<li>If the reasons are <em>gateway error</em> or <em>signature mismatch</em>, check your gateway settings and API keys, and the gateway’s status page.</li>
-<li>Check the <a href="${P}/error-log">error log</a> for errors from the gateway plugin.</li>
-<li>Once it is fixed, send recovery emails to the customers affected.</li>
+<li>Open <strong>Failed orders</strong> and read the gateway’s exact messages for the recent failures.</li>
+<li>Check the <a href="${P}/error-log">error log</a> for checkout errors.</li>
+<li>Check your gateway’s settings and its own dashboard. Contact the gateway if failures continue.</li>
+<li>Once it is fixed, send <a href="${P}/send-a-recovery-email">recovery emails</a> to the affected customers.</li>
 </ol>
+<p>The <a href="${P}/store-health-check">store health check</a> also lists your payment methods, and <strong>Help &amp; support</strong> checks your payment settings for common problems.</p>
 `,
         },
         {
-          slug: 'error-log',
-          title: 'Find what broke checkout with the error log',
-          excerpt: 'PHP and checkout errors, saved with the plugin, theme or file that caused them.',
+          slug: 'order-page-box',
+          title: 'The OrderPulseX box on the order page',
+          excerpt: 'A box beside each WooCommerce order shows its payment status, the reason, reminders sent and linked orders.',
           html: `
-<p>When something breaks checkout, you usually have to dig through server logs to find out why. OrderPulseX saves checkout and PHP errors with the plugin, theme or file that caused them, so you know whom to call.</p>
-<h2>Open the error log</h2>
-<p>Go to <strong>OrderPulseX › Error log</strong>. Each entry shows the type, the message and the cause, for example:</p>
-<table><thead><tr><th>Type</th><th>Message</th><th>Caused by</th></tr></thead><tbody>
-<tr><td>Fatal error</td><td>Call to undefined function wc_get_fee()</td><td>payment-fees-pro</td></tr>
-<tr><td>Warning</td><td>Undefined index: billing_phone</td><td>theme: shopline</td></tr>
-<tr><td>Checkout error</td><td>Signature mismatch on callback</td><td>razorpay-gateway</td></tr>
-</tbody></table>
-<h2>What the types mean</h2>
+<p>Open any order in <strong>WooCommerce → Orders</strong>. Beside it you’ll find an <strong>OrderPulseX</strong> box that shows:</p>
 <ul>
-<li><strong>Fatal error</strong>: code stopped running. If it happens during checkout, customers can’t pay. Fix it first.</li>
-<li><strong>Warning</strong>: something unexpected that may not stop checkout, but often points to a bug.</li>
-<li><strong>Checkout error</strong>: an error during payment or order processing.</li>
+<li>The order’s <strong>payment status</strong>.</li>
+<li>The <strong>reason</strong> a payment failed.</li>
+<li>The <strong>reminders sent</strong>.</li>
+<li>The <strong>link between a failed order and the order that replaced it</strong>, when the customer paid through a fresh checkout.</li>
 </ul>
-<h2>Next step</h2>
-<p>Send the entry to the developer of the plugin or theme named in <strong>Caused by</strong>, or temporarily deactivate it if checkout is down.</p>
-<aside data-callout="note"><p>Optional error reports to the OrderPulseX team are off by default and only sent when you click to send one.</p></aside>
+<p>OrderPulseX’s own order notes are highlighted, so you can tell them apart from other notes.</p>
+`,
+        },
+        {
+          slug: 'cash-on-delivery-report',
+          title: 'Cash on delivery orders',
+          excerpt: 'COD orders of the last 30 days: how many were delivered, still open or lost, and their value.',
+          html: `
+<p>OrderPulseX shows your <strong>Cash on delivery</strong> orders of the <strong>last 30 days</strong>, with how many and how much were:</p>
+<ul>
+<li><strong>Delivered</strong></li>
+<li><strong>Still open</strong></li>
+<li><strong>Lost</strong>: cancelled, refunded or failed</li>
+</ul>
+<aside data-callout="note"><p>COD orders are never listed as <a href="${P}/not-completed-payments">payments not completed</a>, because the customer pays on delivery.</p></aside>
 `,
         },
       ],
@@ -445,141 +451,227 @@ export const orderpulsex: SeedProduct = {
     {
       slug: 'reports',
       name: 'Reports',
-      description: 'See what recovery earns you.',
+      description: 'Sales, failed payments, recovered sales and recovery rate.',
       icon: 'chart',
       articles: [
         {
           slug: 'reports',
           title: 'Reports: sales, failed and recovered',
-          excerpt: 'See sales, failed payments and recovered sales for any period.',
+          excerpt: 'Sales, failed payments, recovered sales and recovery rate, compared with the period before.',
           html: `
-<p>Reports show the money coming back, so you can see that the plugin pays for itself.</p>
-<h2>What’s in the report</h2>
+<p>Go to <strong>OrderPulseX → Reports</strong>.</p>
+<h2>What it shows</h2>
 <ul>
-<li><strong>Sales</strong>: paid orders in the period</li>
-<li><strong>Failed payments</strong>: count and value</li>
-<li><strong>Recovered sales</strong>: failed orders later paid, and their value</li>
+<li><strong>Sales</strong></li>
+<li><strong>Failed payments</strong></li>
+<li><strong>Recovered sales</strong></li>
+<li><strong>Recovery rate</strong></li>
 </ul>
-<h2>Choose a period</h2>
-<p>Pick <strong>Today</strong>, <strong>Last 7 days</strong> or a <strong>custom date range</strong>. Pro adds month, quarter and year views.</p>
+<h2>Periods</h2>
+<p>Choose <strong>today</strong>, <strong>the last 7 days</strong> or a <strong>custom date range</strong>. Each figure is compared with the period before, so you can see whether things are getting better or worse.</p>
+<p>Store managers can use Reports as well as administrators.</p>
 `,
         },
         {
           slug: 'recovered-order-notices',
-          title: 'Recovered-order notices and the message log',
-          excerpt: 'Be told each time a failed order is paid, and see every message sent.',
+          title: 'Recovered-order notices',
+          excerpt: 'The store owner is told when a failed order is paid, and it appears under Recovered.',
           html: `
-<p>Each time a failed order is paid, OrderPulseX tells you, for example “Order recovered: #5821 · ₹1,899”.</p>
-<h2>Where notices appear</h2>
-<p>Notices are emailed to you once your store email is set up in the plugin. Until then they appear inside WordPress admin.</p>
-<h2>The message log</h2>
-<p>Every message OrderPulseX sends (recovery emails, alarms and notices) is listed with its result, so you can check what went out and whether it was delivered.</p>
+<p>When a failed order is paid, the store owner is told, and the sale appears under <strong>Recovered</strong>, which lists the sales won back after a recovery email.</p>
+<p>A failed order also counts as recovered when the customer pays through a <a href="${P}/payment-link">fresh checkout</a> from the recovery link. The <a href="${P}/order-page-box">OrderPulseX box</a> on the order page shows the link between the two orders.</p>
+<p>See your recovery rate over time in <a href="${P}/reports">Reports</a>.</p>
 `,
         },
       ],
     },
     {
       slug: 'team-privacy',
-      name: 'Team, privacy and performance',
-      description: 'Who can see what, where your data lives, and the effect on your store.',
+      name: 'Access, privacy and performance',
+      description: 'Who can do what, what data stays on your site, and speed.',
       icon: 'shield',
       articles: [
         {
           slug: 'team-roles',
-          title: 'Team roles and permissions',
-          excerpt: 'What store managers and administrators can each do in OrderPulseX.',
+          title: 'Who can do what: administrators and store managers',
+          excerpt: 'Settings are for administrators. Store managers use failed orders, errors, reports and recovery.',
           html: `
-<p>OrderPulseX follows WooCommerce’s roles, so your team can help with recovery without access to sensitive settings.</p>
-<table><thead><tr><th>Task</th><th>Shop manager</th><th>Administrator</th></tr></thead><tbody>
-<tr><td>View failed orders, errors and reports</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Send recovery emails and create orders</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>See customer contact details</td><td>No</td><td>Yes</td></tr>
-<tr><td>Change settings and email set-up</td><td>No</td><td>Yes</td></tr>
+<table><thead><tr><th>Task</th><th>Administrator</th><th>Store manager</th></tr></thead><tbody>
+<tr><td>Failed orders, errors, reports and recovery</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>See customer contact details</td><td>Yes</td><td>No</td></tr>
+<tr><td>Settings, the connection and email set-up</td><td>Yes</td><td>No</td></tr>
 </tbody></table>
+<aside data-callout="note"><p>Store managers can’t change settings. Ask an administrator to make the change.</p></aside>
 `,
         },
         {
           slug: 'privacy-and-data',
           title: 'Privacy: your customers’ data stays on your store',
-          excerpt: 'OrderPulseX runs entirely inside WordPress and sends nothing elsewhere.',
+          excerpt: 'Failed orders, errors and reports stay in your WordPress database. Customer data is never sent anywhere.',
           html: `
-<p>The free plugin runs entirely inside your WordPress. It doesn’t send your orders, customers or payments anywhere.</p>
+<p>Everything OrderPulseX checks, stores and sends is handled by your own WordPress and your own mail server. Failed orders, errors and reports stay in your WordPress database.</p>
+<h2>The optional outside calls</h2>
+<p>By default the free plugin connects to no outside service. There are only two optional exceptions, and neither ever includes customer data:</p>
 <ul>
-<li>No account, no sign-up and no tracking.</li>
-<li>Settings and keys are stored encrypted on your own server.</li>
-<li>Optional error reports to us are off by default and only sent when you click to send one.</li>
+<li><strong>OrderPulseX error reports</strong>: off by default, sent only when you click, and only with OrderPulseX’s own errors. See <a href="${P}/error-reports">OrderPulseX error reports</a>.</li>
+<li><strong>Daily totals for your account</strong>, if you switch it on: counts and amounts only.</li>
 </ul>
-<p>Recovery emails go from your store directly to your customer through the email service you set up.</p>
+<h2>Cookies</h2>
+<p>The <a href="${P}/saved-cart">saved cart</a> uses one first-party cookie, <code>orpx_restore</code>, holding an order ID and a signature, for 7 days. Turn the feature off under <strong>Settings → Recovery</strong>.</p>
+<h2>Cards for other products</h2>
+<p>OrderPulseX’s admin pages show a few small cards for other Kelvora Enterprises products. They are plain links: no data is sent and nothing is loaded from other sites. Choose <strong>Hide</strong> on a card to hide the cards for today, for 30 days or for good. Switch them back on under <strong>Settings → Promo cards</strong>.</p>
+<p>Terms: <a href="https://orderpulsex.com/terms">orderpulsex.com/terms</a>. Privacy policy: <a href="https://orderpulsex.com/privacy">orderpulsex.com/privacy</a>.</p>
+`,
+        },
+        {
+          slug: 'error-reports',
+          title: 'OrderPulseX error reports (optional)',
+          excerpt: 'What is sent, what is never sent and when, if you choose to send OrderPulseX’s own errors to the developer.',
+          html: `
+<p>Error reports help the developer fix real plugin bugs and compatibility problems. They are <strong>off by default</strong>.</p>
+<h2>Turning them on</h2>
+<p>After activation, OrderPulseX asks once, on its own pages, whether you want to help improve it. Nothing is sent unless you click <strong>Allow</strong>, or tick <strong>Send OrderPulseX errors to the developer</strong> in <strong>OrderPulseX → Errors</strong>. Reports go to the OrderPulseX service at api.orderpulsex.com.</p>
+<h2>What is sent</h2>
+<ul>
+<li>The OrderPulseX version and edition (free or Pro), WordPress, WooCommerce and PHP versions, server type and an anonymous store reference.</li>
+<li>Any waiting errors raised inside OrderPulseX’s own files, including JavaScript errors in its own admin scripts: the message (with server paths, web addresses, email addresses and long numbers removed), the file inside OrderPulseX, the line and how many times.</li>
+<li>Your server type (operating system, web server, database type and version, PHP memory limit), and whether HPOS and multisite are on.</li>
+<li>For errors on OrderPulseX’s own admin pages, the browser name, major version and system, for example “Chrome 131 on Windows”.</li>
+<li>Only if you also tick <strong>Also include my store address</strong>: your store’s home page address, so the developer can test on your store.</li>
+</ul>
+<h2>What is never sent</h2>
+<ul>
+<li>Errors from WordPress, WooCommerce, your theme or other plugins.</li>
+<li>Customer names, emails, orders or payment details.</li>
+<li>Your shoppers’ browsers.</li>
+<li>Your server IP address.</li>
+</ul>
+<h2>When</h2>
+<p>Only when you click <strong>Allow</strong>, <strong>Save</strong> (with the option ticked) or <strong>Send now</strong>. Nothing is sent in the background or on a schedule. Errors wait on your site until you click <strong>Send now</strong>, and turning the option off deletes them. The <strong>Errors</strong> tab shows exactly what would be sent.</p>
+<aside data-callout="note"><p>Service provider: OrderPulseX by Kelvora Enterprises. <a href="https://orderpulsex.com/terms">Terms</a> · <a href="https://orderpulsex.com/privacy">Privacy policy</a></p></aside>
 `,
         },
         {
           slug: 'performance',
           title: 'Will OrderPulseX slow down my store?',
-          excerpt: 'No. Nothing is loaded on your shop pages.',
+          excerpt: 'No. It adds no scripts or styles to your shop pages and makes no outside calls while a page loads.',
           html: `
-<p>No. OrderPulseX adds no scripts or styles to your shop pages and makes no outside calls. It works in your WordPress dashboard and in the background, so customers won’t notice it’s there.</p>
-<p>Background work, such as automatic emails and the sales alarm, runs as WordPress scheduled tasks and is kept light.</p>
+<p>No. OrderPulseX loads <strong>no CSS or JavaScript on your shop pages</strong> and makes <strong>no outside calls</strong> while a page loads. Its work happens in your WordPress admin and in background jobs.</p>
+<p>The only outside call is the optional <a href="${P}/error-reports">error report</a>, which is off by default and sent only when you click.</p>
 `,
         },
       ],
     },
     {
       slug: 'troubleshooting',
-      name: 'Troubleshooting and FAQ',
-      description: 'Health check, supported gateways and common questions.',
+      name: 'Troubleshooting',
+      description: 'Health checks, common problems, getting help and FAQs.',
       icon: 'wrench',
       articles: [
         {
           slug: 'store-health-check',
           title: 'Run the store health check',
-          excerpt: 'One check covers WooCommerce, background jobs, payment methods and email sending.',
-          featured: true,
+          excerpt: 'Check WordPress, WooCommerce (including HPOS), PHP, background jobs and your payment methods.',
           html: `
-<p>The store health check finds set-up problems in minutes. It checks everything OrderPulseX depends on and gives you a fix link for each problem.</p>
+<p>Open <strong>OrderPulseX</strong> in the admin menu. The <a href="${P}/summary-dashboard">Dashboard</a> shows the store health check.</p>
 <h2>What it checks</h2>
 <ul>
-<li><strong>WooCommerce</strong>: installed, active and on a supported version</li>
-<li><strong>Email sending (SMTP)</strong>: configured and able to send</li>
-<li><strong>Scheduled tasks</strong>: WordPress background jobs are running</li>
-<li><strong>Payment methods</strong>: your gateways are detected</li>
+<li><strong>WordPress</strong></li>
+<li><strong>WooCommerce</strong>, including whether HPOS (WooCommerce order storage) is on</li>
+<li><strong>PHP</strong></li>
+<li><strong>Background jobs</strong>: whether WordPress background jobs are running</li>
+<li><strong>Your payment methods</strong></li>
 </ul>
-<h2>When something fails</h2>
-<p>Each failed check has a <strong>fix</strong> link that takes you to the right setting or article. Fix them from the top. Email and scheduled tasks matter most, because recovery emails and alarms depend on them.</p>
+<p><strong>OrderPulseX → Help &amp; support</strong> also checks your payment settings for problems that stop customers paying, and gives you the system info to add to a support request.</p>
+`,
+        },
+        {
+          slug: 'pending-payment-not-failed',
+          title: 'A payment failed, but the order shows “Pending payment”',
+          excerpt: 'Some gateways, Razorpay among them, leave the order pending when the customer closes the payment window.',
+          html: `
+<p>Some payment gateways, <strong>Razorpay</strong> among them, leave the order as <strong>Pending payment</strong> when the customer cancels or closes the payment window, because the customer may still retry. That is why it doesn’t show as “Failed” in WooCommerce.</p>
+<p>OrderPulseX lists these orders under <strong>Failed orders → Not completed</strong> about 30 minutes later, or as soon as WooCommerce cancels them, and alerts you then. See <a href="${P}/not-completed-payments">Payments not completed</a>.</p>
+`,
+        },
+        {
+          slug: 'customer-cannot-pay',
+          title: 'The customer can’t pay from the recovery email',
+          excerpt: 'Turn off express checkouts that replace WooCommerce’s checkout and exclude /checkout/ from caching.',
+          html: `
+<p>The recovery link opens the order’s payment page. If the order can no longer be paid, it puts the same items back in the cart and goes to checkout. See <a href="${P}/payment-link">How the recovery link works</a>.</p>
+<h2>If the gateway’s button does nothing</h2>
+<ul>
+<li>Turn off one-click or express checkouts that replace WooCommerce’s checkout, for example <strong>Razorpay Magic Checkout</strong>.</li>
+<li>Exclude <code>/checkout/</code> from caching in your caching plugin, host or CDN.</li>
+</ul>
+<aside data-callout="tip"><p><strong>OrderPulseX → Help &amp; support</strong> checks your payment settings for these problems.</p></aside>
+`,
+        },
+        {
+          slug: 'background-jobs-run-late',
+          title: 'Background jobs or alarms run late',
+          excerpt: 'WordPress background jobs start when someone visits the site. On quiet sites, ask your host to call wp-cron.php.',
+          html: `
+<p>OrderPulseX’s checks, such as the <a href="${P}/sales-alarm">sales alarm</a>, run as WordPress background jobs. These only start when someone visits the site, so on quiet sites they can run late.</p>
+<h2>The fix</h2>
+<p>Ask your host to call <code>wp-cron.php</code> every few minutes with a real server cron job. The <a href="${P}/store-health-check">store health check</a> shows whether background jobs are running.</p>
 `,
         },
         {
           slug: 'supported-gateways',
           title: 'Which payment gateways are supported?',
-          excerpt: 'Any gateway that uses WooCommerce’s normal order statuses.',
+          excerpt: 'Any gateway that uses WooCommerce orders. Pending-payment gateways are caught as not completed.',
           html: `
-<p>OrderPulseX works with any payment gateway that uses WooCommerce’s normal order statuses. That includes:</p>
+<p>OrderPulseX works with the orders WooCommerce creates, so it works with payment gateways that use WooCommerce’s normal order flow. It reads each gateway’s own failure message and shows it next to a plain-language reason.</p>
 <ul>
-<li>Razorpay, Paytm, PhonePe, Cashfree and PayU</li>
-<li>Stripe, WooPayments and Square</li>
-<li>PayPal</li>
-<li>Mollie and Authorize.net</li>
-<li>Cash on delivery and other offline methods</li>
+<li>When a gateway marks the payment as failed, the order appears under <strong>Failed orders</strong>.</li>
+<li>When a gateway leaves the order as <strong>Pending payment</strong> (Razorpay does this when the customer closes the payment window), it appears under <strong>Failed orders → Not completed</strong>. See <a href="${P}/pending-payment-not-failed">this article</a>.</li>
+<li>Cash on delivery, bank transfer and cheque orders are never treated as unpaid. COD orders have their own <a href="${P}/cash-on-delivery-report">summary</a>.</li>
 </ul>
-<p>How detailed the failure reason is depends on what each gateway reports. If a gateway gives no reason, OrderPulseX still lists the failed order.</p>
+<p>The <a href="${P}/store-health-check">store health check</a> lists your payment methods, and <strong>Help &amp; support</strong> checks their settings.</p>
+`,
+        },
+        {
+          slug: 'get-help',
+          title: 'Get help',
+          excerpt: 'Ask on the WordPress.org support forum and include the system info from Help & support.',
+          html: `
+<ol>
+<li>Check the <a href="${P}/faq">frequently asked questions</a>.</li>
+<li>Open <strong>OrderPulseX → Help &amp; support</strong> and copy the <strong>system info</strong>.</li>
+<li>Post your question on the <a href="${FORUM}">WordPress.org support forum</a> and add the system info, so we can answer faster.</li>
+</ol>
+<aside data-callout="warning"><p>Never post passwords or licence keys.</p></aside>
+<p>OrderPulseX is built and maintained by Kelvora Enterprises. Email: <a href="mailto:contact@orderpulsex.com">contact@orderpulsex.com</a></p>
 `,
         },
         {
           slug: 'faq',
           title: 'Frequently asked questions',
-          excerpt: 'Quick answers to what store owners ask most.',
+          excerpt: 'Quick answers about speed, data, access, limits, emails, payments and support.',
           html: `
-<h2>Is the free plugin really free?</h2>
-<p>Yes. Everything in the free plugin is free, with no time limit and no cap on failed orders or recovery emails.</p>
-<h2>Does it email my customers without asking me?</h2>
-<p>Only if you switch on <a href="${P}/automatic-recovery-emails">automatic sending</a>. By default you choose which customer gets a recovery email.</p>
-<h2>Do I need Pro to recover failed orders?</h2>
-<p>No. The free plugin lists failed orders and sends recovery emails with no limit.</p>
-<h2>Will it see failed orders from before I installed it?</h2>
-<p>Yes. Your failed orders from the last 30 days appear straight away.</p>
-<h2>Can I pay for Pro in rupees?</h2>
-<p>Yes. When Pro launches, stores in India can pay in rupees by UPI or card.</p>
-<h2>How do I contact support?</h2>
-<p>Email <a href="mailto:support@orderpulsex.com">support@orderpulsex.com</a>. Include your WordPress, WooCommerce and OrderPulseX versions and the result of the <a href="${P}/store-health-check">store health check</a>.</p>
+<h2>Does it slow down my store?</h2>
+<p>No. OrderPulseX loads no CSS or JavaScript on your shop pages and makes no outside calls while a page loads.</p>
+<h2>Does it send my customers’ data anywhere?</h2>
+<p>No. Failed orders, errors and reports stay in your WordPress database. The optional outside calls are the OrderPulseX error report (off by default, sent only when you click, with OrderPulseX’s own errors) and, if you switch it on, daily totals for your account (counts and amounts only). Neither ever includes customer data. See <a href="${P}/privacy-and-data">Privacy</a>.</p>
+<h2>Can my store manager change the settings?</h2>
+<p>No. Only administrators can change settings and the connection. Store managers can work with failed orders, errors, reports and recovery.</p>
+<h2>Is there a usage limit?</h2>
+<p>No. The free plugin has no quotas and no time limits.</p>
+<h2>Is the free version limited?</h2>
+<p>No. Every feature works in full with no monthly cap, no trial period and no sign-up. Extra features such as WhatsApp and SMS alerts and follow-up emails come in OrderPulseX Pro, a separate plugin.</p>
+<h2>A Razorpay (or other) payment failed, but the order shows “Pending payment”. Why?</h2>
+<p>Some gateways leave the order as “Pending payment” when the customer cancels or closes the payment window, because the customer may still retry. OrderPulseX lists these under <strong>Failed orders → Not completed</strong> about 30 minutes later, or as soon as WooCommerce cancels them, and alerts you then.</p>
+<h2>Recovery emails or alerts don’t arrive</h2>
+<p>Set up your own SMTP server in <strong>OrderPulseX → Settings → Email</strong> and click <strong>Send test email</strong>. Use a From address on your own domain, verified with your email provider. Any email that fails is listed under <strong>Errors</strong> with the mail server’s exact message.</p>
+<h2>The customer can’t pay from the recovery email</h2>
+<p>The link opens the order’s payment page. If the order can no longer be paid, it puts the same items back in the cart and goes to checkout. If the gateway’s button does nothing, turn off one-click or express checkouts that replace WooCommerce’s checkout (for example Razorpay Magic Checkout), and exclude /checkout/ from caching. <strong>OrderPulseX → Help &amp; support</strong> checks your payment settings for these problems.</p>
+<h2>Background jobs or alarms run late</h2>
+<p>They run as WordPress background jobs, which start when someone visits the site. On quiet sites ask your host to call wp-cron.php every few minutes.</p>
+<h2>Where do I get help?</h2>
+<p>Use the <a href="${FORUM}">WordPress.org support forum</a>. Add the system info from <strong>OrderPulseX → Help &amp; support</strong> to your post so we can answer faster. Never post passwords or licence keys.</p>
+<h2>Who makes OrderPulseX?</h2>
+<p>OrderPulseX is built and maintained by Anwarul Haque at Kelvora Enterprises. Website: <a href="https://orderpulsex.com">orderpulsex.com</a> · Company: <a href="https://kelvoraofficial.com">kelvoraofficial.com</a> · Email: <a href="mailto:contact@orderpulsex.com">contact@orderpulsex.com</a></p>
 `,
         },
       ],

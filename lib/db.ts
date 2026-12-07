@@ -1,7 +1,7 @@
 import 'server-only'
 import mysql from 'mysql2/promise'
 import bcrypt from 'bcryptjs'
-import { seedContent } from './seed'
+import { syncContent } from './seed'
 
 /**
  * Tables are created on first start, so a fresh, empty MySQL database is all that is needed.
@@ -75,6 +75,24 @@ const SCHEMA = [
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
     FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS feedback (
+    id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    article_id INT UNSIGNED NOT NULL,
+    helpful    TINYINT(1) NOT NULL,
+    reason     VARCHAR(60) NOT NULL DEFAULT '',
+    comment    TEXT NOT NULL,
+    email      VARCHAR(191) NOT NULL DEFAULT '',
+    status     ENUM('new','done') NOT NULL DEFAULT 'new',
+    ip_hash    CHAR(64) NOT NULL DEFAULT '',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX status_created (status, created_at),
+    INDEX ip_created (ip_hash, created_at),
+    FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS settings (
+    name  VARCHAR(100) PRIMARY KEY,
+    value MEDIUMTEXT NOT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS searches (
     id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     query      VARCHAR(200) NOT NULL,
@@ -82,6 +100,17 @@ const SCHEMA = [
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX (created_at)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+]
+
+/** Columns added after the first release. MySQL 8 has no ADD COLUMN IF NOT EXISTS, so each is checked first. */
+const COLUMNS: [table: string, column: string, definition: string][] = [
+  ['products', 'edited_in_admin', 'TINYINT(1) NOT NULL DEFAULT 0'],
+  ['products', 'og_image', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['categories', 'edited_in_admin', 'TINYINT(1) NOT NULL DEFAULT 0'],
+  ['articles', 'edited_in_admin', 'TINYINT(1) NOT NULL DEFAULT 0'],
+  ['articles', 'meta_title', "VARCHAR(200) NOT NULL DEFAULT ''"],
+  ['articles', 'meta_description', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['articles', 'og_image', "VARCHAR(300) NOT NULL DEFAULT ''"],
 ]
 
 type Param = string | number | null | boolean | Date
@@ -124,6 +153,13 @@ async function ready() {
 async function migrate() {
   const p = pool()
   for (const sql of SCHEMA) await p.query(sql)
+  const [have] = (await p.query(
+    'SELECT TABLE_NAME AS t, COLUMN_NAME AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()',
+  )) as unknown as [{ t: string; c: string }[]]
+  const existing = new Set(have.map((r) => `${r.t}.${r.c}`))
+  for (const [table, column, def] of COLUMNS) {
+    if (!existing.has(`${table}.${column}`)) await p.query(`ALTER TABLE ${table} ADD COLUMN ${column} ${def}`)
+  }
   const [[u]] = (await p.query('SELECT COUNT(*) AS n FROM users')) as unknown as [{ n: number }[]]
   if (u.n === 0 && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     await p.query('INSERT INTO users (email, name, password_hash, role) VALUES (?, ?, ?, ?)', [
@@ -138,7 +174,7 @@ async function migrate() {
     const conn = await p.getConnection()
     try {
       await conn.beginTransaction()
-      await seedContent(conn)
+      await syncContent(conn)
       await conn.commit()
     } catch (e) {
       await conn.rollback()
