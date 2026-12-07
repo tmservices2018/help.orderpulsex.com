@@ -10,7 +10,6 @@ const ITEMS = [
   { href: '/admin/feedback', label: 'Feedback', icon: 'chat' },
   { href: '/admin/products', label: 'Products & categories', icon: 'book' },
   { href: '/admin/built-in', label: 'Built-in articles', icon: 'rocket', admin: true },
-  { href: '/admin/settings', label: 'SEO & scripts', icon: 'globe', admin: true },
   { href: '/admin/users', label: 'Team', icon: 'users', admin: true },
   { href: '/admin/account', label: 'My account', icon: 'settings' },
 ]
