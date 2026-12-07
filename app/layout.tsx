@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-sans/400-italic.css'
 import '@fontsource-variable/bricolage-grotesque'
 import './globals.css'
 import { SITE } from '@/lib/site'
+import { THEME_SCRIPT } from '@/lib/theme'
 
 // Content is edited live from the admin, so every page reads the database on request.
 export const dynamic = 'force-dynamic'
@@ -17,11 +18,14 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, type: 'website' },
 }
 
-export const viewport: Viewport = { themeColor: '#0f2236' }
+export const viewport: Viewport = { themeColor: '#0f2236', colorScheme: 'light dark' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   )
