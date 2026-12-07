@@ -1,6 +1,7 @@
 'use server'
 
 import { headers } from 'next/headers'
+import { clientIp } from './client-ip'
 import { redirect } from 'next/navigation'
 import bcrypt from 'bcryptjs'
 import { exec, isDuplicate, one, q, transaction } from './db'
@@ -23,7 +24,7 @@ const int = (f: FormData, k: string) => {
 
 export async function loginAction(_prev: FormState, form: FormData): Promise<FormState> {
   const h = await headers()
-  const ip = h.get('cf-connecting-ip') || h.get('x-real-ip') || (h.get('x-forwarded-for') || '').split(',')[0].trim() || 'local'
+  const ip = clientIp(h)
   if (!loginAllowed(ip)) return { error: 'Too many attempts. Please wait 15 minutes and try again.' }
   const user = await verifyLogin(str(form, 'email', 200), String(form.get('password') ?? ''))
   if (!user) {
@@ -246,4 +247,31 @@ export async function deleteUserAction(form: FormData) {
   if (id === me.id) redirect('/admin/users?error=self')
   await exec('DELETE FROM users WHERE id = ?', [id])
   redirect('/admin/users?msg=deleted')
+}
+
+/* ---------- Reader feedback ---------- */
+
+function backToFeedback(form: FormData): string {
+  const back = str(form, 'back', 300)
+  return back.startsWith('/admin/feedback') ? back : '/admin/feedback'
+}
+
+export async function setFeedbackStatusAction(form: FormData) {
+  await requireUser()
+  const status = str(form, 'status') === 'done' ? 'done' : 'new'
+  await exec('UPDATE feedback SET status = ? WHERE id = ?', [status, int(form, 'id')])
+  redirect(backToFeedback(form))
+}
+
+export async function deleteFeedbackAction(form: FormData) {
+  await requireUser()
+  await exec('DELETE FROM feedback WHERE id = ?', [int(form, 'id')])
+  redirect(backToFeedback(form))
+}
+
+export async function resetArticleVotesAction(form: FormData) {
+  await requireUser()
+  const id = int(form, 'id')
+  await exec('UPDATE articles SET helpful_yes = 0, helpful_no = 0 WHERE id = ?', [id])
+  redirect(`/admin/articles/${id}?saved=votes-reset`)
 }

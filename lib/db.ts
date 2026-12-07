@@ -75,6 +75,20 @@ const SCHEMA = [
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
     FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS feedback (
+    id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    article_id INT UNSIGNED NOT NULL,
+    helpful    TINYINT(1) NOT NULL,
+    reason     VARCHAR(60) NOT NULL DEFAULT '',
+    comment    TEXT NOT NULL,
+    email      VARCHAR(191) NOT NULL DEFAULT '',
+    status     ENUM('new','done') NOT NULL DEFAULT 'new',
+    ip_hash    CHAR(64) NOT NULL DEFAULT '',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX status_created (status, created_at),
+    INDEX ip_created (ip_hash, created_at),
+    FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS searches (
     id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     query      VARCHAR(200) NOT NULL,
