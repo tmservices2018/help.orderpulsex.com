@@ -1,0 +1,28 @@
+import type { Metadata, Viewport } from 'next'
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
+import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource/ibm-plex-sans/400-italic.css'
+import '@fontsource-variable/bricolage-grotesque'
+import './globals.css'
+import { SITE } from '@/lib/site'
+
+// Content is edited live from the admin, so every page reads the database on request.
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.name, template: `%s | ${SITE.name}` },
+  description: 'Guides, setup help and answers for OrderPulseX, NexoraX, COD ShieldX and ReachX.',
+  openGraph: { siteName: SITE.name, type: 'website' },
+}
+
+export const viewport: Viewport = { themeColor: '#0f2236' }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  )
+}
