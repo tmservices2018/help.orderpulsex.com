@@ -23,7 +23,7 @@ Open http://localhost:3000 for the help centre and http://localhost:3000/admin f
 
 ## Deploy
 
-See [DEPLOY.md](DEPLOY.md) for the Hostinger VPS set-up with PM2, Nginx and MySQL.
+See [DEPLOY.md](DEPLOY.md) for the CloudPanel VPS set-up with PM2 and MySQL.
 
 ## How content is organised
 

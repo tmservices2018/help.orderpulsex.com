@@ -1,115 +1,102 @@
-# Deploying to the Hostinger VPS
+# Deploying on the VPS (CloudPanel)
 
-The help centre is a Node.js (Next.js) app that runs under **PM2**, sits behind **Nginx**, and stores its content in **MySQL**. Uploaded images are saved on the VPS disk.
+The VPS runs Ubuntu with **CloudPanel**. CloudPanel looks after Nginx and SSL. The help centre runs as a CloudPanel **Node.js site**, kept running by **PM2** under the site user, with its content in **MySQL**. No root access is needed.
 
-These steps assume Ubuntu or Debian on the VPS, with a sudo user. Commands that start with `sudo` need admin rights.
+Throughout, the site user is `orderpulsex-help` and the domain is `help.orderpulsex.com`.
 
-## 1. Install what the server needs (once)
+## 1. In CloudPanel (once)
 
-Skip anything that is already installed. Check with `node -v`, `pm2 -v`, `nginx -v` and `mysql --version`.
+1. **Site.** If it doesn't exist yet: **Sites › Add Site › Create a Node.js Site**. Domain `help.orderpulsex.com`, Node.js version **22**, site user `orderpulsex-help`. Note the **App Port** (default 3000). CloudPanel points Nginx at that port for you.
+2. **Database.** **Sites › help.orderpulsex.com › Databases › Add Database.** Choose a database name, user name and password, and note all three.
+3. **SSL.** **Sites › help.orderpulsex.com › SSL/TLS › Actions › New Let's Encrypt Certificate.** If it fails because of Cloudflare, temporarily turn off the orange cloud for `help` in Cloudflare DNS, issue the certificate, then turn it back on. In Cloudflare, set SSL/TLS to **Full (strict)**.
 
-```bash
-# Node.js 22 LTS
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt-get install -y nodejs git
-
-# PM2 keeps the site running and restarts it after a reboot
-sudo npm install -g pm2
-pm2 startup        # run the command it prints, once
-
-# Nginx (skip if you already use it for other sites)
-sudo apt-get install -y nginx
-```
-
-MySQL 8 or MariaDB 10.5+ both work.
-
-## 2. Create the database (once)
+## 2. Over SSH as the site user (once)
 
 ```bash
-sudo mysql
+ssh orderpulsex-help@YOUR_VPS_IP
+node -v                      # should print v22.x (CloudPanel installs it for the site user)
+npm install -g pm2           # installs into the site user's own Node, no root needed
 ```
 
-```sql
-CREATE DATABASE orderpulsex_help CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'orderpulsex_help'@'localhost' IDENTIFIED BY 'choose-a-strong-password';
-GRANT ALL PRIVILEGES ON orderpulsex_help.* TO 'orderpulsex_help'@'localhost';
-FLUSH PRIVILEGES;
-EXIT;
-```
-
-You don't need to create any tables. The site creates them, and fills in the starter articles, the first time it starts.
-
-## 3. Get the code (once)
+Get the code. CloudPanel creates the site folder, so it must be empty before cloning:
 
 ```bash
-sudo mkdir -p /var/www/help.orderpulsex.com /var/www/orderpulsex-help-data/uploads
-sudo chown -R $USER:$USER /var/www/help.orderpulsex.com /var/www/orderpulsex-help-data
-git clone https://github.com/tmservices2018/help.orderpulsex.com.git /var/www/help.orderpulsex.com
-cd /var/www/help.orderpulsex.com
+cd ~/htdocs
+ls -A help.orderpulsex.com   # check what's there; it should be empty or only CloudPanel's placeholder
+rm -rf help.orderpulsex.com && git clone https://github.com/tmservices2018/help.orderpulsex.com.git help.orderpulsex.com
+mkdir -p ~/data/uploads
+cd ~/htdocs/help.orderpulsex.com
 cp .env.example .env
 nano .env
 ```
 
-In `.env`, set:
+Set these in `.env`, using the database details from CloudPanel:
 
-| Setting | Value |
-|---|---|
-| `DATABASE_URL` | `mysql://orderpulsex_help:YOUR_DB_PASSWORD@127.0.0.1:3306/orderpulsex_help` |
-| `DATA_DIR` | `/var/www/orderpulsex-help-data` |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The first admin login. Used only when there are no users yet. |
-| `SITE_URL` | `https://help.orderpulsex.com` |
+```
+SITE_URL=https://help.orderpulsex.com
+DATABASE_URL=mysql://DB_USER:DB_PASSWORD@127.0.0.1:3306/DB_NAME
+DATA_DIR=/home/orderpulsex-help/data
+ADMIN_EMAIL=you@yourdomain.com
+ADMIN_PASSWORD=a-long-admin-password
+ADMIN_NAME=Your Name
+PORT=3000
+```
 
-If your database password contains `@`, `:` or `/`, write it URL-encoded (for example `@` becomes `%40`).
+- `PORT` must match the App Port in CloudPanel.
+- If the database password contains `@`, `:`, `/` or `#`, write it as `%40`, `%3A`, `%2F` or `%23`.
+- Don't create any tables. The site creates them, and adds the starter articles, the first time it starts.
 
-## 4. Build and start
+## 3. Build and start
 
 ```bash
 npm ci
 npm run build
 pm2 start deploy/ecosystem.config.cjs
 pm2 save
-curl -I http://127.0.0.1:3100     # should answer 200
+curl -I http://127.0.0.1:3000    # use your App Port; should show HTTP/1.1 200
 ```
 
-## 5. Point Nginx at it
+Make it start again after the server reboots:
 
 ```bash
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/help.orderpulsex.com
-sudo ln -s /etc/nginx/sites-available/help.orderpulsex.com /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
+crontab -e
 ```
 
-**HTTPS.** The domain is behind Cloudflare. Either set Cloudflare SSL to **Full (strict)** and install a Cloudflare origin certificate in Nginx, or run `sudo certbot --nginx -d help.orderpulsex.com`. The current 502 error on help.orderpulsex.com means Cloudflare can't reach a working server; it goes away once Nginx serves this site.
+Add this line at the bottom, then save:
 
-## 6. First sign-in
+```
+@reboot /bin/bash -lc 'pm2 resurrect'
+```
 
-1. Open `https://help.orderpulsex.com/admin` and sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
-2. Go to **My account** and change the password.
-3. Remove `ADMIN_PASSWORD` from `.env`.
+## 4. First sign-in
 
-Lost the admin password? On the server, run `npm run create-admin -- you@example.com "Your Name"`. It asks for a new password.
+1. Open https://help.orderpulsex.com/admin and sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+2. Change the password under **My account**.
+3. Delete the `ADMIN_PASSWORD` line from `.env`.
+
+Lost the admin password? Run `npm run create-admin -- you@example.com "Your Name"` in the site folder. It asks for a new password.
 
 ## Updating the site later
 
 ```bash
-cd /var/www/help.orderpulsex.com
+cd ~/htdocs/help.orderpulsex.com
 bash deploy/deploy.sh
 ```
 
-Articles, products and images are in MySQL and `/var/www/orderpulsex-help-data`, so updates never touch them.
+Articles, products and images live in MySQL and `~/data`, so updates never touch them.
 
 ## Backups
 
-Back up two things, for example nightly with cron:
-
-```bash
-mysqldump --single-transaction orderpulsex_help | gzip > ~/backups/help-$(date +%F).sql.gz
-tar czf ~/backups/help-uploads-$(date +%F).tgz -C /var/www/orderpulsex-help-data uploads
-```
+CloudPanel can back up databases under **Admin Area › Backups** and per site. Also keep a copy of `~/data/uploads`, which holds the uploaded images.
 
 ## Troubleshooting
 
-- `pm2 logs orderpulsex-help` shows errors from the app.
-- **"DATABASE_URL is not set"**: `.env` is missing or not in the app folder.
-- **"Access denied for user"**: check the database user and password in `DATABASE_URL`.
-- **Images upload but don't show**: check the `alias` path in the Nginx file matches `DATA_DIR/uploads/`.
+- `pm2 logs orderpulsex-help` shows the app's errors.
+- **502 Bad Gateway**: the app isn't running, or `PORT` in `.env` doesn't match the App Port. Check `pm2 status`.
+- **"DATABASE_URL is not set"**: `.env` is missing from the site folder.
+- **"Access denied for user"**: the database user, password or name in `DATABASE_URL` is wrong.
+- **`pm2: command not found`**: run `npm install -g pm2` again as the site user.
+
+## Without CloudPanel
+
+`deploy/nginx.conf` is a plain Nginx config for a server without a panel. Put the app behind it on the same `PORT`, and use certbot for HTTPS.
