@@ -13,6 +13,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path: s
         'Content-Type': type,
         'Cache-Control': 'public, max-age=31536000, immutable',
         'X-Content-Type-Options': 'nosniff',
+        ...(type === 'application/zip' ? { 'Content-Disposition': `attachment; filename="${path.basename(file).replace(/-[0-9a-f]{6}\.zip$/, '.zip')}"` } : {}),
       },
     })
   } catch {

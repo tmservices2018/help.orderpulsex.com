@@ -4,6 +4,20 @@ import { Icon } from '@/components/Icon'
 import { ArticleList } from '@/components/ArticleList'
 import { ContactCard } from '@/components/ContactCard'
 import { featuredArticles, listProducts } from '@/lib/content'
+import { HOME_DESCRIPTION, HOME_TITLE, ldJson, ORGANIZATION, pageMeta } from '@/lib/seo'
+import { getSettings } from '@/lib/settings'
+import { SITE } from '@/lib/site'
+
+export async function generateMetadata() {
+  const s = await getSettings()
+  return pageMeta({
+    seoTitle: s.home_title || HOME_TITLE,
+    description: s.home_description || HOME_DESCRIPTION,
+    keywords: s.home_keywords || 'OrderPulseX help, OrderPulseX documentation, NexoraX help, WooCommerce plugin help, Kelvora Enterprises support',
+    path: '/',
+    autoImage: 'home',
+  })
+}
 
 export default async function Home() {
   const [products, popular] = await Promise.all([listProducts(), featuredArticles(undefined, 8)])
@@ -67,6 +81,25 @@ export default async function Home() {
       <div className="wrap section">
         <ContactCard />
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ldJson({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'WebSite',
+                '@id': `${SITE.url}/#website`,
+                name: SITE.name,
+                url: SITE.url,
+                publisher: { '@id': ORGANIZATION['@id'] },
+                potentialAction: { '@type': 'SearchAction', target: `${SITE.url}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+              },
+              ORGANIZATION,
+            ],
+          }),
+        }}
+      />
     </>
   )
 }

@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useMemo, useState } from 'r
 import { submitKeepingValues } from './useKeepValues'
 import Link from 'next/link'
 import { RichEditor } from './RichEditor'
+import { SeoFields } from './SeoFields'
 import { saveArticleAction, deleteArticleAction, resetArticleVotesAction } from '@/lib/admin-actions'
 import { slugify } from '@/lib/slug'
 
@@ -24,6 +25,10 @@ export type ArticleInput = {
   views?: number
   helpful_yes?: number
   helpful_no?: number
+  meta_title?: string
+  meta_description?: string
+  keywords?: string
+  og_image?: string
 }
 
 export type FeedbackSummary = { views: number; yes: number; no: number; comments: number; open: number }
@@ -100,6 +105,16 @@ export function ArticleForm({ article, products, categories, savedMsg, feedback 
               setDirty(true)
             }}
           />
+          <section className="panel panel-pad seo-panel">
+            <h2 className="h-sm">Search and sharing</h2>
+            <SeoFields
+              values={article}
+              fallbackTitle={`${title || 'Article title'} · ${product?.name ?? ''} | OrderPulseX Help Centre`}
+              fallbackDescription={article.excerpt || 'The summary is used when this is empty.'}
+              path={`/${product?.slug ?? ''}/${slugify(slug) || ''}`}
+              autoImage={article.id ? `/og?a=${article.id}` : ''}
+            />
+          </section>
         </div>
 
         <aside className="editor-side">

@@ -2,7 +2,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { Icon } from '@/components/Icon'
+import { DownloadButton } from '@/components/DownloadButton'
 import { articlesInCategory, getCategory, getProduct, listCategories } from '@/lib/content'
+import { breadcrumbs, ldJson, pageMeta } from '@/lib/seo'
+import { SITE } from '@/lib/site'
 
 type Props = { params: Promise<{ product: string; category: string }> }
 
@@ -16,7 +19,15 @@ async function load(params: Props['params']) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { product, category } = await load(params)
   if (!product || !category) return {}
-  return { title: `${category.name} · ${product.name}`, description: category.description }
+  return pageMeta({
+    seoTitle: category.meta_title,
+    title: `${category.name} · ${product.name}`,
+    description: category.meta_description || category.description,
+    keywords: category.keywords,
+    path: `/${product.slug}/category/${category.slug}`,
+    image: product.og_image,
+    autoImage: `c=${category.id}`,
+  })
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -66,7 +77,28 @@ export default async function CategoryPage({ params }: Props) {
             </li>
           ))}
         </ul>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: ldJson({
+              '@context': 'https://schema.org',
+              '@graph': [
+                breadcrumbs([
+                  { name: 'Help Centre', path: '/' },
+                  { name: product.name, path: `/${product.slug}` },
+                  { name: category.name, path: `/${product.slug}/category/${category.slug}` },
+                ]),
+                {
+                  '@type': 'ItemList',
+                  name: `${product.name}: ${category.name}`,
+                  itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${product.slug}/${a.slug}`, name: a.title })),
+                },
+              ],
+            }),
+          }}
+        />
       </div>
+      {product.download_url && <DownloadButton href={product.download_url} label={product.download_label} product={product.name} />}
     </div>
   )
 }

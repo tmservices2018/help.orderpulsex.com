@@ -12,10 +12,13 @@ import { cleanArticleHtml, htmlToText, slugify } from './html'
 import { RESERVED_SLUGS } from './site'
 import { ICON_NAMES } from '@/components/Icon'
 import { syncContent } from './seed'
+import { saveSettings } from './settings'
 
 export type FormState = { error?: string; ok?: string } | undefined
 
 const str = (f: FormData, k: string, max = 500) => String(f.get(k) ?? '').trim().slice(0, max)
+/** A plugin download: an uploaded zip, or a full https address (for example the WordPress.org page). */
+const downloadUrl = (v: string) => (/^\/uploads\/[\w/.-]+\.zip$/.test(v) || /^https:\/\/[^\s"'<>]+$/.test(v) ? v : '')
 /** An image address: one of our own uploads, or a full https address. Anything else is dropped. */
 const imageUrl = (v: string) => (/^\/uploads\/[\w/.-]+$/.test(v) || /^https:\/\/[^\s"'<>]+$/.test(v) ? v : '')
 const int = (f: FormData, k: string) => {
@@ -76,6 +79,7 @@ export async function saveArticleAction(_prev: FormState, form: FormData): Promi
   const metaTitle = str(form, 'meta_title', 200)
   const metaDescription = str(form, 'meta_description', 300)
   const ogImage = imageUrl(str(form, 'og_image', 300))
+  const keywords = str(form, 'keywords', 300)
 
   if (!title) return { error: 'Give the article a title.' }
   if (!slug) return { error: 'The URL slug can only contain letters, numbers and dashes.' }
@@ -96,19 +100,19 @@ export async function saveArticleAction(_prev: FormState, form: FormData): Promi
       await exec(
         // edited_in_admin is set first, while title, excerpt and text still hold their old values. An article whose text
         // was changed here is then left alone by "Update built-in articles".
-        `UPDATE articles SET edited_in_admin = (edited_in_admin OR title <> ? OR excerpt <> ? OR body_text <> ?),
+        `UPDATE articles SET edited_in_admin = (edited_in_admin OR title <> ? OR excerpt <> ? OR body_text <> ? OR meta_title <> ? OR meta_description <> ? OR keywords <> ?),
          title=?, slug=?, product_id=?, category_id=?, excerpt=?, body_html=?, body_text=?, status=?, featured=?, sort=?,
-         meta_title=?, meta_description=?, og_image=?,
+         meta_title=?, meta_description=?, og_image=?, keywords=?,
          updated_at=UTC_TIMESTAMP(), published_at=COALESCE(published_at, CASE WHEN ?='published' THEN UTC_TIMESTAMP() END) WHERE id=?`,
-        [title, excerpt, text, title, slug, productId, categoryId, excerpt, html, text, status, featured, sort, metaTitle, metaDescription, ogImage, status, id],
+        [title, excerpt, text, metaTitle, metaDescription, keywords, title, slug, productId, categoryId, excerpt, html, text, status, featured, sort, metaTitle, metaDescription, ogImage, keywords, status, id],
       )
     } else {
       articleId = (
         await exec(
           `INSERT INTO articles (title, slug, product_id, category_id, excerpt, body_html, body_text, status, featured, sort, author_id,
-             meta_title, meta_description, og_image, edited_in_admin, published_at)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,1, CASE WHEN ?='published' THEN UTC_TIMESTAMP() END)`,
-          [title, slug, productId, categoryId, excerpt, html, text, status, featured, sort, user.id, metaTitle, metaDescription, ogImage, status],
+             meta_title, meta_description, og_image, keywords, edited_in_admin, published_at)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1, CASE WHEN ?='published' THEN UTC_TIMESTAMP() END)`,
+          [title, slug, productId, categoryId, excerpt, html, text, status, featured, sort, user.id, metaTitle, metaDescription, ogImage, keywords, status],
         )
       ).insertId
     }
@@ -142,6 +146,11 @@ function productFields(form: FormData) {
     status,
     website_url: /^https?:\/\//.test(website) ? website : '',
     og_image: imageUrl(str(form, 'og_image', 300)),
+    meta_title: str(form, 'meta_title', 200),
+    meta_description: str(form, 'meta_description', 300),
+    keywords: str(form, 'keywords', 300),
+    download_url: downloadUrl(str(form, 'download_url', 300)),
+    download_label: str(form, 'download_label', 80),
     sort: int(form, 'sort'),
   }
 }
@@ -156,15 +165,15 @@ export async function saveProductAction(_prev: FormState, form: FormData): Promi
   try {
     if (id) {
       await exec(
-        `UPDATE products SET edited_in_admin = (edited_in_admin OR name <> ? OR tagline <> ? OR description <> ? OR status <> ?),
-         name=?, slug=?, tagline=?, description=?, platform=?, accent=?, status=?, website_url=?, og_image=?, sort=? WHERE id=?`,
-        [p.name, p.tagline, p.description, p.status, p.name, p.slug, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, p.og_image, p.sort, id],
+        `UPDATE products SET edited_in_admin = (edited_in_admin OR name <> ? OR tagline <> ? OR description <> ? OR status <> ? OR meta_title <> ? OR meta_description <> ? OR keywords <> ?),
+         name=?, slug=?, tagline=?, description=?, platform=?, accent=?, status=?, website_url=?, og_image=?, meta_title=?, meta_description=?, keywords=?, download_url=?, download_label=?, sort=? WHERE id=?`,
+        [p.name, p.tagline, p.description, p.status, p.meta_title, p.meta_description, p.keywords, p.name, p.slug, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, p.og_image, p.meta_title, p.meta_description, p.keywords, p.download_url, p.download_label, p.sort, id],
       )
     } else {
       productId = (
         await exec(
-          'INSERT INTO products (name, slug, tagline, description, platform, accent, status, website_url, og_image, sort, edited_in_admin) VALUES (?,?,?,?,?,?,?,?,?,?,1)',
-          [p.name, p.slug, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, p.og_image, p.sort],
+          'INSERT INTO products (name, slug, tagline, description, platform, accent, status, website_url, og_image, meta_title, meta_description, keywords, download_url, download_label, sort, edited_in_admin) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)',
+          [p.name, p.slug, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, p.og_image, p.meta_title, p.meta_description, p.keywords, p.download_url, p.download_label, p.sort],
         )
       ).insertId
     }
@@ -195,12 +204,17 @@ export async function saveCategoryAction(form: FormData) {
   const icon = ICON_NAMES.includes(str(form, 'icon')) ? str(form, 'icon') : 'book'
   const description = str(form, 'description', 200)
   const sort = int(form, 'sort')
+  const seo = [str(form, 'meta_title', 200), str(form, 'meta_description', 300), str(form, 'keywords', 300)]
+  const hasSeo = form.has('meta_title')
   if (!name || !slug) redirect(`/admin/products/${productId}?error=category-name`)
   try {
     if (id) {
       await exec(
-        'UPDATE categories SET edited_in_admin = (edited_in_admin OR name <> ? OR description <> ?), name=?, slug=?, icon=?, description=?, sort=? WHERE id=? AND product_id=?',
-        [name, description, name, slug, icon, description, sort, id, productId],
+        `UPDATE categories SET edited_in_admin = (edited_in_admin OR name <> ? OR description <> ?${hasSeo ? ' OR meta_title <> ? OR meta_description <> ? OR keywords <> ?' : ''}),
+         name=?, slug=?, icon=?, description=?, sort=?${hasSeo ? ', meta_title=?, meta_description=?, keywords=?' : ''} WHERE id=? AND product_id=?`,
+        hasSeo
+          ? [name, description, ...seo, name, slug, icon, description, sort, ...seo, id, productId]
+          : [name, description, name, slug, icon, description, sort, id, productId],
       )
     } else {
       const max = await one<{ n: number }>('SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM categories WHERE product_id = ?', [productId])
@@ -307,4 +321,66 @@ export async function syncBuiltInAction(form: FormData) {
     retired: String(r.retired),
   })
   redirect(`/admin/built-in?${qs}`)
+}
+
+/* ---------- SEO and scripts ---------- */
+
+export async function saveSettingsAction(form: FormData) {
+  await requireUser('admin')
+  const text = (k: string, max = 20000) => String(form.get(k) ?? '').replace(/\r\n/g, '\n').trim().slice(0, max)
+  await saveSettings({
+    home_title: text('home_title', 200),
+    home_description: text('home_description', 300),
+    home_keywords: text('home_keywords', 300),
+    default_og_image: imageUrl(text('default_og_image', 300)),
+    head_html: text('head_html'),
+    body_html: text('body_html'),
+    robots_txt: text('robots_txt'),
+    ai_bots: form.get('ai_bots') === 'block' ? 'block' : 'allow',
+    llms_txt: text('llms_txt', 200000),
+    listen_enabled: form.get('listen_enabled') ? '1' : '0',
+    voice_search_enabled: form.get('voice_search_enabled') ? '1' : '0',
+    policy_enabled: form.get('policy_enabled') ? '1' : '0',
+    policy_title: text('policy_title', 120),
+    policy_text: text('policy_text', 1000),
+    policy_links: text('policy_links', 2000),
+    policy_button: text('policy_button', 60) || 'Accept and continue',
+    policy_version: text('policy_version', 20) || '1',
+  })
+  redirect('/admin/settings?saved=1')
+}
+
+/* ---------- Product images ---------- */
+
+export async function addProductImagesAction(productId: number, urls: string[]) {
+  await requireUser('admin')
+  const max = await one<{ n: number }>('SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM product_images WHERE product_id = ?', [productId])
+  let sort = max?.n ?? 0
+  for (const url of urls.slice(0, 20)) {
+    if (!imageUrl(url)) continue
+    await exec('INSERT INTO product_images (product_id, url, sort) VALUES (?,?,?)', [productId, url, sort++])
+  }
+}
+
+export async function saveProductImageAction(form: FormData) {
+  await requireUser('admin')
+  const id = int(form, 'id')
+  const productId = int(form, 'product_id')
+  const intent = String(form.get('intent') || 'save')
+  if (intent === 'delete') {
+    await exec('DELETE FROM product_images WHERE id = ? AND product_id = ?', [id, productId])
+  } else if (intent === 'up' || intent === 'down') {
+    await transaction(async (conn) => {
+      const [rows] = await conn.query('SELECT id FROM product_images WHERE product_id = ? ORDER BY sort, id', [productId])
+      const list = rows as { id: number }[]
+      const i = list.findIndex((r) => r.id === id)
+      const j = intent === 'up' ? i - 1 : i + 1
+      if (i < 0 || j < 0 || j >= list.length) return
+      ;[list[i], list[j]] = [list[j], list[i]]
+      for (const [k, r] of list.entries()) await conn.query('UPDATE product_images SET sort = ? WHERE id = ?', [k, r.id])
+    })
+  } else {
+    await exec('UPDATE product_images SET alt = ?, caption = ? WHERE id = ? AND product_id = ?', [str(form, 'alt', 200), str(form, 'caption', 200), id, productId])
+  }
+  redirect(`/admin/products/${productId}?saved=images#images`)
 }

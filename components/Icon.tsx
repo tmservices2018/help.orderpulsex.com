@@ -16,6 +16,7 @@ const PATHS: Record<string, string> = {
   card: 'M2 6h20v12H2zM2 10h20M6 15h4',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   file: 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6',
   check: 'M5 12l5 5L20 7',
   x: 'M6 6l12 12M18 6L6 18',

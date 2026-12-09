@@ -10,7 +10,7 @@ export default async function EditArticle({ params, searchParams }: { params: Pr
   const { saved } = await searchParams
   if (!/^\d+$/.test(id)) notFound()
   const article = await one<ArticleInput>(
-    'SELECT id, title, slug, product_id, category_id, excerpt, body_html, status, featured, sort, updated_at, views, helpful_yes, helpful_no FROM articles WHERE id = ?',
+    'SELECT id, title, slug, product_id, category_id, excerpt, body_html, status, featured, sort, updated_at, views, helpful_yes, helpful_no, meta_title, meta_description, keywords, og_image FROM articles WHERE id = ?',
     [Number(id)],
   )
   if (!article) notFound()

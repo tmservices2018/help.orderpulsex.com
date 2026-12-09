@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ProductForm, type ProductInput } from '@/components/admin/ProductForm'
+import { ProductImages } from '@/components/admin/ProductImages'
 import { Icon, ICON_NAMES } from '@/components/Icon'
 import { currentUser } from '@/lib/auth'
 import { one, q } from '@/lib/db'
@@ -8,7 +9,7 @@ import { deleteCategoryAction, deleteProductAction, moveCategoryAction, saveCate
 
 export const metadata = { title: 'Edit product' }
 
-type Cat = { id: number; name: string; slug: string; description: string; icon: string; sort: number; n: number }
+type Cat = { id: number; name: string; slug: string; description: string; icon: string; sort: number; n: number; meta_title: string; meta_description: string; keywords: string }
 
 const ERRORS: Record<string, string> = {
   'has-articles': 'Move or delete this product’s articles before deleting the product.',
@@ -36,6 +37,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
     [id],
   )
   const isAdmin = user?.role === 'admin'
+  const images = await q<{ id: number; url: string; alt: string; caption: string }>('SELECT id, url, alt, caption FROM product_images WHERE product_id = ? ORDER BY sort, id', [id])
 
   return (
     <>
@@ -47,9 +49,11 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
         </div>
       </div>
       {sp.error && <div className="alert alert-error">{ERRORS[sp.error] ?? 'Something went wrong.'}</div>}
+      {sp.saved === 'images' && <div className="alert alert-ok">Images updated.</div>}
       {sp.saved?.startsWith('category') && <div className="alert alert-ok">{sp.saved === 'category-deleted' ? 'Category deleted. Its articles are now uncategorised.' : 'Category saved.'}</div>}
 
       {isAdmin ? <ProductForm product={product} saved={sp.saved === '1'} /> : null}
+      {isAdmin && <ProductImages productId={id} images={images} />}
 
       <div className="panel" id="categories" style={{ marginTop: 18 }}>
         <div className="panel-pad" style={{ paddingBottom: 0 }}>
@@ -77,6 +81,14 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
                     <IconSelect value={c.icon} />
                     <button className="btn btn-sm">Save</button>
                     <input className="input" name="description" defaultValue={c.description} aria-label="Description" placeholder="Short description" style={{ gridColumn: '1 / -1' }} />
+                    <details className="seo-details" style={{ gridColumn: '1 / -1' }}>
+                      <summary>SEO{c.meta_title ? ': ' + c.meta_title : ''}</summary>
+                      <div className="seo-inline">
+                        <input className="input" name="meta_title" defaultValue={c.meta_title} maxLength={200} placeholder={`SEO title (default: ${c.name} · ${product.name})`} aria-label="SEO title" />
+                        <textarea className="textarea" name="meta_description" defaultValue={c.meta_description} maxLength={300} rows={2} placeholder="Meta description, 150 to 160 characters (default: the description)" aria-label="Meta description" />
+                        <input className="input" name="keywords" defaultValue={c.keywords} maxLength={300} placeholder="Focus keywords, separated by commas" aria-label="Focus keywords" />
+                      </div>
+                    </details>
                   </form>
                 </td>
                 <td><Link href={`/admin/articles?product=${id}`}>{c.n}</Link></td>

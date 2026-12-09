@@ -12,6 +12,12 @@ export type Product = {
   status: 'live' | 'coming_soon' | 'hidden'
   website_url: string
   sort: number
+  meta_title: string
+  meta_description: string
+  keywords: string
+  og_image: string
+  download_url: string
+  download_label: string
   article_count?: number
 }
 
@@ -23,6 +29,9 @@ export type Category = {
   description: string
   icon: string
   sort: number
+  meta_title: string
+  meta_description: string
+  keywords: string
   article_count?: number
 }
 
@@ -44,6 +53,10 @@ export type Article = {
   created_at: string
   updated_at: string
   published_at: string | null
+  meta_title: string
+  meta_description: string
+  keywords: string
+  og_image: string
 }
 
 export type ArticleLink = Pick<Article, 'id' | 'slug' | 'title' | 'excerpt' | 'updated_at'> & {
@@ -209,4 +222,10 @@ export async function logSearch(query: string, results: number) {
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+export type ProductImage = { id: number; url: string; alt: string; caption: string }
+
+export function productImages(productId: number): Promise<ProductImage[]> {
+  return q<ProductImage>('SELECT id, url, alt, caption FROM product_images WHERE product_id = ? ORDER BY sort, id LIMIT 20', [productId])
 }

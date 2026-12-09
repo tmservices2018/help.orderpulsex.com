@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Icon } from './Icon'
+import { useFeatures } from './Features'
+import { useVoiceInput } from './useVoiceInput'
 
 type Hit = { id: number; title: string; slug: string; product_slug: string; product_name: string; category_name: string | null; snippet: string }
 
@@ -28,6 +30,18 @@ export function SearchBox({
   const listId = useId()
   const wrap = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
+  const { voiceSearch } = useFeatures()
+  const voice = useVoiceInput((text, final) => {
+    setQ(text)
+    setOpen(true)
+    if (final && text) {
+      setOpen(false)
+      const params = new URLSearchParams({ q: text })
+      if (product) params.set('product', product)
+      router.push(`/search?${params}`)
+    }
+  })
+  const showMic = voiceSearch && voice.supported
 
   useEffect(() => {
     const term = q.trim()
@@ -138,10 +152,28 @@ export function SearchBox({
           aria-autocomplete="list"
           autoComplete="off"
         />
+        {showMic && (
+          <button
+            type="button"
+            className={`search-mic${voice.listening ? ' listening' : ''}`}
+            onClick={() => (voice.listening ? voice.stop() : voice.start())}
+            aria-label={voice.listening ? 'Stop listening' : 'Search by voice'}
+            title={voice.listening ? 'Listening… click to stop' : 'Search by voice'}
+            aria-pressed={voice.listening}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7" />
+            </svg>
+          </button>
+        )}
         {variant !== 'header' && <button type="submit" className="search-submit">Search</button>}
         {variant === 'header' && <kbd className="search-kbd" aria-hidden="true">/</kbd>}
       </form>
-      {showPanel && (
+      {(voice.listening || voice.error) && (
+        <p className="search-voice-status" role="status">{voice.listening ? 'Listening… say what you’re looking for' : voice.error}</p>
+      )}
+      {showPanel && !voice.listening && (
         <div className="search-panel" id={listId} role="listbox">
           {hits.length === 0 && !loading && <div className="search-empty">No articles match “{q.trim()}”. Press Enter to search everything.</div>}
           {hits.map((h, i) => (

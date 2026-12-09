@@ -5,14 +5,26 @@ import { SearchBox } from '@/components/SearchBox'
 import { Icon } from '@/components/Icon'
 import { ArticleList } from '@/components/ArticleList'
 import { ContactCard } from '@/components/ContactCard'
-import { articlesInCategory, featuredArticles, getProduct, listCategories } from '@/lib/content'
+import { articlesInCategory, featuredArticles, getProduct, listCategories, productImages } from '@/lib/content'
+import { ProductSlider } from '@/components/ProductSlider'
+import { DownloadButton } from '@/components/DownloadButton'
+import { breadcrumbs, ldJson, ORGANIZATION, pageMeta } from '@/lib/seo'
+import { SITE } from '@/lib/site'
 
 type Props = { params: Promise<{ product: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProduct((await params).product)
   if (!p) return {}
-  return { title: `${p.name} help`, description: p.description || p.tagline, alternates: { canonical: `/${p.slug}` } }
+  return pageMeta({
+    seoTitle: p.meta_title,
+    title: `${p.name} help`,
+    description: p.meta_description || p.description || p.tagline,
+    keywords: p.keywords,
+    path: `/${p.slug}`,
+    image: p.og_image,
+    autoImage: `p=${p.slug}`,
+  })
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -20,7 +32,7 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound()
   const categories = (await listCategories(product.id)).filter((c) => c.article_count)
   const featured = await featuredArticles(product.id, 6)
-  const lists = await Promise.all(categories.map((c) => articlesInCategory(c.id, 5)))
+  const [lists, images] = await Promise.all([Promise.all(categories.map((c) => articlesInCategory(c.id, 5))), productImages(product.id)])
 
   return (
     <>
@@ -39,11 +51,25 @@ export default async function ProductPage({ params }: Props) {
                 {product.status === 'coming_soon' && <span className="pill">Coming soon</span>}
               </h1>
               <p className="lead">{product.description || product.tagline}</p>
+              {product.download_url && (
+                <p className="hero-actions">
+                  <a className="btn btn-primary" href={product.download_url} {...(product.download_url.startsWith('/uploads/') ? { download: '' } : { target: '_blank', rel: 'noopener' })}>
+                    <Icon name="download" size={16} /> {product.download_label || `Download ${product.name}`}
+                  </a>
+                  {product.website_url && <a className="btn" href={product.website_url}>About {product.name} <Icon name="external" size={14} /></a>}
+                </p>
+              )}
             </div>
           </div>
           <SearchBox variant="page" product={product.slug} productName={product.name} />
         </div>
       </section>
+
+      {images.length > 0 && (
+        <div className="wrap slider-wrap">
+          <ProductSlider images={images} name={product.name} />
+        </div>
+      )}
 
       <div className="wrap section">
         {categories.length === 0 ? (
@@ -99,6 +125,27 @@ export default async function ProductPage({ params }: Props) {
           <ContactCard />
         </div>
       </div>
+      {product.download_url && <DownloadButton href={product.download_url} label={product.download_label} product={product.name} />}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ldJson({
+            '@context': 'https://schema.org',
+            '@graph': [
+              breadcrumbs([{ name: 'Help Centre', path: '/' }, { name: product.name, path: `/${product.slug}` }]),
+              {
+                '@type': 'CollectionPage',
+                name: `${product.name} help`,
+                url: `${SITE.url}/${product.slug}`,
+                description: product.meta_description || product.description,
+                about: { '@type': 'SoftwareApplication', name: product.name, applicationCategory: 'BusinessApplication', operatingSystem: product.platform || 'WordPress', ...(product.website_url ? { url: product.website_url } : {}) },
+                publisher: { '@id': ORGANIZATION['@id'] },
+              },
+              ORGANIZATION,
+            ],
+          }),
+        }}
+      />
     </>
   )
 }
