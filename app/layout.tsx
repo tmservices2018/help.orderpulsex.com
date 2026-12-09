@@ -14,8 +14,10 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: SITE.name, template: `%s | ${SITE.name}` },
-  description: 'Guides, setup help and answers for OrderPulseX, NexoraX, COD ShieldX and ReachX.',
-  openGraph: { siteName: SITE.name, type: 'website' },
+  description: 'Guides, setup help and answers for OrderPulseX, NexoraX and every Kelvora Enterprises plugin.',
+  applicationName: SITE.name,
+  openGraph: { siteName: SITE.name, type: 'website', locale: 'en_GB' },
+  formatDetection: { telephone: false, email: false, address: false },
 }
 
 export const viewport: Viewport = { themeColor: '#0f2236', colorScheme: 'light dark' }

@@ -4,6 +4,7 @@ import { orderpulsex } from './seed/orderpulsex'
 import { nexorax } from './seed/nexorax'
 import { codshieldx } from './seed/codshieldx'
 import { reachx } from './seed/reachx'
+import { SEO } from './seed/seo'
 
 export type SeedArticle = { slug: string; title: string; excerpt: string; html: string; featured?: boolean }
 export type SeedCategory = { slug: string; name: string; description: string; icon: string; articles: SeedArticle[] }
@@ -19,6 +20,13 @@ export type SeedProduct = {
   categories: SeedCategory[]
   /** Built-in articles that no longer match the product. An update turns them into drafts. */
   retired?: string[]
+}
+
+const NO_SEO = { title: '', description: '', keywords: '' }
+/** SEO title, description and keywords for a product (key 'slug'), category ('slug/category/x') or article ('slug/x'). */
+export const seoFor = (key: string) => {
+  const s = SEO[key]
+  return s ? { title: s[0], description: s[1], keywords: s[2] } : NO_SEO
 }
 
 export const SEED_PRODUCTS = [orderpulsex, nexorax, codshieldx, reachx]
@@ -39,51 +47,60 @@ export async function syncContent(conn: PoolConnection, { force = false } = {}):
 
   for (const p of SEED_PRODUCTS) {
     const [[prod]] = await conn.query<Row[]>('SELECT id, edited_in_admin FROM products WHERE slug = ?', [p.slug])
+    const ps = seoFor(p.slug)
     let productId: number
     if (!prod) {
       const [res] = await conn.query<ResultSetHeader>(
-        `INSERT INTO products (slug, name, tagline, description, platform, accent, status, website_url, sort) VALUES (?,?,?,?,?,?,?,?,?)`,
-        [p.slug, p.name, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, nextSort++],
+        `INSERT INTO products (slug, name, tagline, description, platform, accent, status, website_url, sort, meta_title, meta_description, keywords)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
+        [p.slug, p.name, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, nextSort++, ps.title, ps.description, ps.keywords],
       )
       productId = res.insertId
     } else {
       productId = Number(prod.id)
       if (!prod.edited_in_admin || force) {
         await conn.query(
-          'UPDATE products SET name=?, tagline=?, description=?, platform=?, accent=?, status=?, website_url=? WHERE id=?',
-          [p.name, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, productId],
+          'UPDATE products SET name=?, tagline=?, description=?, platform=?, accent=?, status=?, website_url=?, meta_title=?, meta_description=?, keywords=? WHERE id=?',
+          [p.name, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, ps.title, ps.description, ps.keywords, productId],
         )
       } else out.skipped.push(`Product: ${p.name}`)
     }
 
     for (const [ci, c] of p.categories.entries()) {
       const [[cat]] = await conn.query<Row[]>('SELECT id, edited_in_admin FROM categories WHERE product_id = ? AND slug = ?', [productId, c.slug])
+      const cs = seoFor(`${p.slug}/category/${c.slug}`)
       let categoryId: number
       if (!cat) {
         const [cres] = await conn.query<ResultSetHeader>(
-          'INSERT INTO categories (product_id, slug, name, description, icon, sort) VALUES (?,?,?,?,?,?)',
-          [productId, c.slug, c.name, c.description, c.icon, ci],
+          'INSERT INTO categories (product_id, slug, name, description, icon, sort, meta_title, meta_description, keywords) VALUES (?,?,?,?,?,?,?,?,?)',
+          [productId, c.slug, c.name, c.description, c.icon, ci, cs.title, cs.description, cs.keywords],
         )
         categoryId = cres.insertId
       } else {
         categoryId = Number(cat.id)
         if (!cat.edited_in_admin || force) {
-          await conn.query('UPDATE categories SET name=?, description=?, icon=?, sort=? WHERE id=?', [c.name, c.description, c.icon, ci, categoryId])
+          await conn.query(
+            'UPDATE categories SET name=?, description=?, icon=?, sort=?, meta_title=?, meta_description=?, keywords=? WHERE id=?',
+            [c.name, c.description, c.icon, ci, cs.title, cs.description, cs.keywords, categoryId],
+          )
         }
       }
 
       for (const [ai, a] of c.articles.entries()) {
         const html = a.html.trim().replace(/\n\s*/g, '\n')
         const text = htmlToText(html)
+        const as = seoFor(`${p.slug}/${a.slug}`)
         const [[art]] = await conn.query<Row[]>(
-          'SELECT id, title, excerpt, body_html, category_id, featured, sort, status, edited_in_admin FROM articles WHERE product_id = ? AND slug = ?',
+          `SELECT id, title, excerpt, body_html, category_id, featured, sort, status, edited_in_admin, meta_title, meta_description, keywords
+           FROM articles WHERE product_id = ? AND slug = ?`,
           [productId, a.slug],
         )
         if (!art) {
           await conn.query(
-            `INSERT INTO articles (product_id, category_id, slug, title, excerpt, body_html, body_text, status, featured, sort, published_at)
-             VALUES (?,?,?,?,?,?,?,'published',?,?,UTC_TIMESTAMP())`,
-            [productId, categoryId, a.slug, a.title, a.excerpt, html, text, a.featured ? 1 : 0, ai],
+            `INSERT INTO articles (product_id, category_id, slug, title, excerpt, body_html, body_text, status, featured, sort,
+               meta_title, meta_description, keywords, published_at)
+             VALUES (?,?,?,?,?,?,?,'published',?,?,?,?,?,UTC_TIMESTAMP())`,
+            [productId, categoryId, a.slug, a.title, a.excerpt, html, text, a.featured ? 1 : 0, ai, as.title, as.description, as.keywords],
           )
           out.added++
           continue
@@ -94,15 +111,17 @@ export async function syncContent(conn: PoolConnection, { force = false } = {}):
         }
         const same =
           art.title === a.title && art.excerpt === a.excerpt && art.body_html === html && Number(art.category_id) === categoryId &&
-          Number(art.featured) === (a.featured ? 1 : 0) && Number(art.sort) === ai && art.status === 'published'
+          Number(art.featured) === (a.featured ? 1 : 0) && Number(art.sort) === ai && art.status === 'published' &&
+          art.meta_title === as.title && art.meta_description === as.description && art.keywords === as.keywords
         if (same) {
           out.unchanged++
           continue
         }
         await conn.query(
           `UPDATE articles SET title=?, excerpt=?, body_html=?, body_text=?, category_id=?, featured=?, sort=?, status='published',
+             meta_title=?, meta_description=?, keywords=?,
              published_at=COALESCE(published_at, UTC_TIMESTAMP()), updated_at=UTC_TIMESTAMP(), edited_in_admin=0 WHERE id=?`,
-          [a.title, a.excerpt, html, text, categoryId, a.featured ? 1 : 0, ai, art.id],
+          [a.title, a.excerpt, html, text, categoryId, a.featured ? 1 : 0, ai, as.title, as.description, as.keywords, art.id],
         )
         out.updated++
       }

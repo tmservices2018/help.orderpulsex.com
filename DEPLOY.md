@@ -100,3 +100,13 @@ CloudPanel can back up databases under **Admin Area › Backups** and per site. 
 ## Without CloudPanel
 
 `deploy/nginx.conf` is a plain Nginx config for a server without a panel. Put the app behind it on the same `PORT`, and use certbot for HTTPS.
+
+## Uploading plugin zip files
+
+The admin can upload a plugin `.zip` (up to 50 MB) for a product's Download button. If an upload fails with "too large", raise the limit in CloudPanel: **Sites → help.orderpulsex.com → Vhost**, and inside the `server { … }` block set:
+
+```
+client_max_body_size 60m;
+```
+
+Save, and CloudPanel reloads Nginx. A link to WordPress.org (or any https address) needs no change.

@@ -8,7 +8,7 @@ export const SITE = {
 }
 
 /** Product slugs that would clash with the site's own routes. */
-export const RESERVED_SLUGS = ['admin', 'api', 'search', 'uploads', 'sitemap.xml', 'robots.txt', '_next', 'favicon.ico', 'icon.svg']
+export const RESERVED_SLUGS = ['admin', 'api', 'search', 'uploads', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'og', '_next', 'favicon.ico', 'icon.svg']
 
 export function formatDate(sqlDate: string | null | undefined): string {
   if (!sqlDate) return ''

@@ -3,10 +3,14 @@
 import { useActionState } from 'react'
 import { submitKeepingValues } from './useKeepValues'
 import { saveProductAction } from '@/lib/admin-actions'
+import { SeoFields } from './SeoFields'
+import { DownloadField } from './DownloadField'
 
 export type ProductInput = {
   id?: number; name: string; slug: string; tagline: string; description: string; platform: string; accent: string
   status: string; website_url: string; sort: number
+  meta_title?: string; meta_description?: string; keywords?: string; og_image?: string
+  download_url?: string; download_label?: string
 }
 
 export function ProductForm({ product, saved }: { product: ProductInput; saved?: boolean }) {
@@ -65,6 +69,17 @@ export function ProductForm({ product, saved }: { product: ProductInput; saved?:
           </div>
         </div>
       </div>
+      <DownloadField url={product.download_url || ''} label={product.download_label || ''} />
+      <details className="seo-details" open={Boolean(product.meta_title)}>
+        <summary>Search and sharing</summary>
+        <SeoFields
+          values={product}
+          fallbackTitle={`${product.name || 'Product'} help | OrderPulseX Help Centre`}
+          fallbackDescription={product.description || product.tagline}
+          path={`/${product.slug}`}
+          autoImage={product.slug ? `/og?p=${product.slug}` : ''}
+        />
+      </details>
       <button className="btn btn-primary" disabled={pending}>{pending ? 'Saving…' : product.id ? 'Save product' : 'Create product'}</button>
     </form>
   )

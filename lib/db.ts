@@ -89,6 +89,16 @@ const SCHEMA = [
     INDEX ip_created (ip_hash, created_at),
     FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS product_images (
+    id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    product_id INT UNSIGNED NOT NULL,
+    url        VARCHAR(300) NOT NULL,
+    alt        VARCHAR(200) NOT NULL DEFAULT '',
+    caption    VARCHAR(200) NOT NULL DEFAULT '',
+    sort       INT NOT NULL DEFAULT 0,
+    INDEX product_sort (product_id, sort),
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS settings (
     name  VARCHAR(100) PRIMARY KEY,
     value MEDIUMTEXT NOT NULL
@@ -111,6 +121,15 @@ const COLUMNS: [table: string, column: string, definition: string][] = [
   ['articles', 'meta_title', "VARCHAR(200) NOT NULL DEFAULT ''"],
   ['articles', 'meta_description', "VARCHAR(300) NOT NULL DEFAULT ''"],
   ['articles', 'og_image', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['articles', 'keywords', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['products', 'meta_title', "VARCHAR(200) NOT NULL DEFAULT ''"],
+  ['products', 'meta_description', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['products', 'keywords', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['categories', 'meta_title', "VARCHAR(200) NOT NULL DEFAULT ''"],
+  ['categories', 'meta_description', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['categories', 'keywords', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['products', 'download_url', "VARCHAR(300) NOT NULL DEFAULT ''"],
+  ['products', 'download_label', "VARCHAR(80) NOT NULL DEFAULT ''"],
 ]
 
 type Param = string | number | null | boolean | Date
