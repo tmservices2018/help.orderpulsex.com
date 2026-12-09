@@ -1,12 +1,10 @@
 // PM2 process file. Start with: pm2 start deploy/ecosystem.config.cjs
-// The port comes from PORT in .env, so it can match the App Port set in CloudPanel.
-const fs = require('node:fs')
+// The help centre always runs on port 3902, the App Port of the CloudPanel site.
+// It is fixed here on purpose: PORT in .env or the shell is ignored, so a deploy can never move it.
 const path = require('node:path')
 
 const root = path.join(__dirname, '..')
-const envFile = path.join(root, '.env')
-if (fs.existsSync(envFile)) process.loadEnvFile(envFile)
-const port = process.env.PORT || '3000'
+const port = '3902'
 
 module.exports = {
   apps: [

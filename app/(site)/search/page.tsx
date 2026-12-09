@@ -22,7 +22,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const qp = (p?: string) => `/search?${new URLSearchParams(p ? { q, product: p } : { q })}`
 
   return (
-    <div className="wrap search-page">
+    <div className="wrap search-results-page">
       <h1>{q ? <>Results for “{q}”</> : 'Search the help centre'}</h1>
       <SearchBox variant="page" initial={q} product={product?.slug} key={q + (product?.slug || '')} />
       {q && (

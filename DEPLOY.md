@@ -39,10 +39,10 @@ DATA_DIR=/home/orderpulsex-help/data
 ADMIN_EMAIL=you@yourdomain.com
 ADMIN_PASSWORD=a-long-admin-password
 ADMIN_NAME=Your Name
-PORT=3000
+PORT=3902   # always 3902 (the app is pinned to it)
 ```
 
-- `PORT` must match the App Port in CloudPanel.
+- The app always runs on port **3902**, set in `deploy/ecosystem.config.cjs`. The App Port in CloudPanel must be 3902.
 - If the database password contains `@`, `:`, `/` or `#`, write it as `%40`, `%3A`, `%2F` or `%23`.
 - Don't create any tables. The site creates them, and adds the starter articles, the first time it starts.
 
