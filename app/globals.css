@@ -366,9 +366,9 @@ mark { background: var(--mark-bg); color: inherit; border-radius: 3px; padding: 
 .related a:hover { border-color: var(--pulse); color: var(--link); text-decoration: none; }
 
 /* Search results page */
-.search-page { padding-top: 40px; padding-bottom: 80px; }
-.search-page h1 { font-size: 32px; margin: 0 0 18px; }
-.search-page > .search { max-width: 720px; }
+.search-results-page { padding-top: 40px; padding-bottom: 80px; }
+.search-results-page h1 { font-size: 32px; margin: 0 0 18px; }
+.search-results-page > .search { max-width: 720px; }
 .search-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-top: 28px; }
 .results { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
 .results a { display: grid; gap: 4px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); }
@@ -709,3 +709,30 @@ html.gate-open { overflow: hidden; }
 .product-hero-row { align-items: flex-start; }
 .product-hero-row .product-badge.lg { margin-top: 4px; }
 .slider-wrap .slider { max-width: 1040px; margin: 0 auto; }
+
+/* ---------- Mobile spacing and overflow fixes ---------- */
+.footer-grid > * { min-width: 0; }
+.site-footer a { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .wrap { padding: 0 18px; }
+  .product-hero { padding: 18px 0 22px; }
+  .product-hero-row { flex-direction: column; gap: 12px; margin: 14px 0 18px; }
+  .product-hero-row .product-badge.lg { width: 44px; height: 44px; font-size: 20px; border-radius: 12px; margin-top: 0; }
+  .product-hero h1 { font-size: 30px; line-height: 1.15; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .product-hero .lead { font-size: 16px; margin-top: 8px; }
+  .hero-actions { margin-top: 12px; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .section { padding-top: 32px; }
+  .section-tight { margin-bottom: 28px; }
+  .section-head h2 { font-size: 24px; }
+  .slider-wrap { margin-top: 16px; }
+  .doc-main .article-title { font-size: 28px; }
+}
+@media (max-width: 640px) {
+  /* Badge sits beside the title; description and buttons use the full width. */
+  .product-hero-row { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; row-gap: 0; }
+  .product-hero-row > div { display: contents; }
+  .product-hero-row .product-badge.lg { width: 40px; height: 40px; font-size: 18px; border-radius: 11px; }
+  .product-hero-row .lead, .product-hero-row .hero-actions { grid-column: 1 / -1; }
+  .product-hero-row .lead { margin-top: 10px; }
+}
