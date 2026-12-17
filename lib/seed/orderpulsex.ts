@@ -3,6 +3,10 @@ import type { SeedProduct } from '../seed'
 const P = '/orderpulsex'
 const FORUM = 'https://wordpress.org/support/plugin/orderpulsex/'
 
+/** A screenshot from the plugin, shown full width with an optional caption. Click opens the full-size image. */
+const fig = (file: string, alt: string, w: number, h: number, caption = '') =>
+  `<figure><a href="/guides/orderpulsex/${file}"><img src="/guides/orderpulsex/${file}" alt="${alt}" width="${w}" height="${h}"></a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`
+
 /**
  * Written from the OrderPulseX plugin readme (version 1.0.85), which is the source of truth.
  * Menu names and settings paths match the plugin exactly.
@@ -92,25 +96,53 @@ export const orderpulsex: SeedProduct = {
         {
           slug: 'summary-dashboard',
           title: 'A tour of the Dashboard',
-          excerpt: 'Money at risk this month, why payments failed, payment gateway health and site upkeep on one screen.',
+          excerpt: 'A section-by-section walk through the Dashboard, with screenshots: what needs your attention, safeguards, trends and store health.',
           html: `
-<p>Open <strong>OrderPulseX</strong> in the WordPress admin menu to see the Dashboard. Every screen has plain-language explanations, so you don’t need to know payment codes to use it.</p>
-<h2>What you see</h2>
+<p>Open <strong>OrderPulseX</strong> in the WordPress admin menu to see the Dashboard. It answers one question first: <em>is anything costing me sales right now?</em> Everything below that is detail you can read when you have time.</p>
+${fig('dashboard-attention.webp', 'The top of the OrderPulseX Dashboard: the attention box with four figures, a To do list and the Your safeguards row', 1600, 813, 'The top of the Dashboard: what needs your attention, and your safeguards.')}
+<h2>1. The menu along the top</h2>
+<p>Every OrderPulseX screen has the same tabs: <strong>Dashboard</strong>, <strong>Failed orders</strong>, <strong>Reports</strong>, <strong>Errors</strong>, <strong>Settings</strong>, <strong>My account</strong> and <strong>Help &amp; support</strong>. The badge on the right shows your plan, for example <strong>Free</strong>.</p>
+<p>The green line under the menu is a reminder that your customer data stays on your own server. Click <strong>How we protect it</strong> for the details, or see <a href="${P}/privacy-and-data">Privacy and your data</a>.</p>
+<h2>2. “Things that need your attention”</h2>
+<p>The dark box sums up the <strong>last 30 days</strong>, compared with the 30 days before. The heading counts how many things need you, and the four figures tell the story in money:</p>
+<table><thead><tr><th>Figure</th><th>What it means</th></tr></thead><tbody>
+<tr><td><strong>Not collected</strong></td><td>Money from failed payments that has not been paid yet, and how many payments that is.</td></tr>
+<tr><td><strong>Recovered</strong></td><td>Money from failed orders that customers paid later, and how many orders you won back.</td></tr>
+<tr><td><strong>Recovery rate</strong></td><td>The share of failed payments that were paid later.</td></tr>
+<tr><td><strong>Sales</strong></td><td>Your paid sales and the number of paid orders, so you can see the failures in proportion.</td></tr>
+</tbody></table>
+<p>Under <strong>To do</strong> you get one line per job, with a button that takes you straight to it. For example, “4 customers left the payment page without paying” with <strong>See who</strong>, which opens the <a href="${P}/not-completed-payments">Not completed</a> list.</p>
+<aside data-callout="tip"><p>Work through the To do list from top to bottom. When it is empty, there is nothing urgent.</p></aside>
+<h2>3. Your safeguards</h2>
+<p>Four small cards show whether your protections are switched on. A green dot means it is working.</p>
 <ul>
-<li><strong>Money at risk this month</strong>: the value of payments that failed or were not completed. See <a href="${P}/revenue-at-risk">Money at risk this month</a>.</li>
-<li><strong>Why payments failed</strong>: the most common reasons, so you can tell a customer problem from a store problem. See <a href="${P}/why-payments-fail">Why payments fail</a>.</li>
-<li><strong>Payment gateway health</strong>: how each payment method is doing. See <a href="${P}/payment-gateway-health">Payment gateway health</a>.</li>
-<li><strong>Site upkeep</strong> and the <strong>store health check</strong>: WordPress, WooCommerce, PHP and background-job status. See <a href="${P}/store-health-check">Run the store health check</a>.</li>
+<li><strong>Sales alarm</strong>: when it alerts you, for example “after 3 h with no sale, 9:00 to 21:00”. See <a href="${P}/sales-alarm">Set up the sales alarm</a>.</li>
+<li><strong>Error log</strong>: whether it is on and how many errors are saved. See <a href="${P}/error-log">The error log</a>.</li>
+<li><strong>Recovery emails</strong>: how recovery emails go out on your store, for example “Automatic, 1 hour after a failure”. See <a href="${P}/send-a-recovery-email">Send a recovery email</a>.</li>
+<li><strong>Email delivery</strong>: how your emails are sent, for example “Your SMTP server”. See <a href="${P}/set-up-email-sending">Set up email sending</a>.</li>
 </ul>
-<h2>Other screens in the menu</h2>
+<p>The line below the cards tells you whether anything leaves your server. Only OrderPulseX’s own errors are ever sent, and only if you turned that on. See <a href="${P}/error-reports">OrderPulseX error reports</a>.</p>
+<h2>4. Revenue at risk, why payments failed, site upkeep</h2>
+${fig('dashboard-overview-cards.webp', 'Three Dashboard cards: Revenue at risk this month, Why payments failed in the last 30 days, and Site upkeep', 1600, 309)}
 <ul>
-<li><strong>Failed orders</strong>, including the <strong>Not completed</strong> list</li>
-<li><strong>Recovered</strong>: sales won back after a recovery email</li>
-<li><strong>Errors</strong>: the error log and error reports</li>
-<li><strong>Reports</strong></li>
-<li><strong>Settings</strong> (administrators only)</li>
-<li><strong>Help &amp; support</strong>: checks and system info for support requests</li>
+<li><strong>Revenue at risk — this month</strong>: money from failed or unpaid orders that you can still win back. “Nothing at risk” means you are all clear. See <a href="${P}/revenue-at-risk">Revenue at risk this month</a>.</li>
+<li><strong>Why payments failed — last 30 days</strong>: the reasons, with how many orders and how much money each one cost. See <a href="${P}/why-payments-fail">Why payments fail</a>.</li>
+<li><strong>Site upkeep</strong>: whether WordPress is up to date, how many plugin or theme updates are waiting, and how many plugins are inactive. Updates fix security holes, so test them on a staging copy first if you can. Inactive plugins you no longer need are safer deleted.</li>
 </ul>
+<h2>5. Payment gateway health</h2>
+<p>A table of each payment method with its paid and failed payments, failure rate and a status such as <strong>Watch</strong>. See <a href="${P}/payment-gateway-health">Payment gateway health</a>.</p>
+<h2>6. Trends</h2>
+${fig('dashboard-trends.webp', 'The Trends section: sales vs failed payments for the last 7 days, checkout success donut chart, and recovery for the last 30 days', 1600, 564)}
+<ul>
+<li><strong>Sales vs. failed payments — last 7 days</strong>: green bars are sales, red bars are money not collected. A day with a tall red bar is worth a closer look.</li>
+<li><strong>Checkout success, last 30 days</strong>: the share of checkouts that ended in a paid order, with the number paid and failed.</li>
+<li><strong>Recovery, last 30 days</strong>: failed payments, recovery emails sent and orders recovered, side by side.</li>
+<li><strong>Failed payments by payment gateway — this month</strong>: which gateway the failures came from.</li>
+</ul>
+<h2>7. Store setup</h2>
+${fig('dashboard-store-setup.webp', 'The Store setup card showing the store health check: Everything OrderPulseX needs is working', 1600, 139)}
+<p>The <strong>Store health check</strong> at the bottom confirms that everything OrderPulseX needs is working. If something is wrong, it tells you what to fix. See <a href="${P}/store-health-check">Run the store health check</a>.</p>
+<aside data-callout="note"><p>Not sure what a card means? Hover over or click the small <strong>?</strong> next to its title for a short explanation. The cards marked “From Kelvora Enterprises” are other tools from the makers of OrderPulseX. Click <strong>Hide</strong> to remove them.</p></aside>
 `,
         },
         {
@@ -135,25 +167,43 @@ export const orderpulsex: SeedProduct = {
         {
           slug: 'failed-orders-list',
           title: 'The Failed orders list',
-          excerpt: 'Every order that failed to pay, with the order number, reason, amount, time, gateway and customer ID.',
+          excerpt: 'A screen-by-screen guide to Failed orders: the tabs, the four figures, the filters and how to read each order card.',
           featured: true,
           html: `
-<p>Go to <strong>OrderPulseX → Failed orders</strong> to see every order that failed to pay, in one place.</p>
-<h2>What each row shows</h2>
+<p>Go to <strong>OrderPulseX → Failed orders</strong> to see every order that did not get paid, what went wrong, and what to do next.</p>
+${fig('failed-orders.webp', 'The Failed orders screen with the Failed tab open, four summary figures, date filters and two failed order cards', 1600, 1121, 'The Failed orders screen, Failed tab.')}
+<h2>1. Pick a tab</h2>
+<p>The tabs across the top sort your orders by what happened. The number on each tab is the count for the last 30 days, and the line under the tabs explains the tab you are on.</p>
+<table><thead><tr><th>Tab</th><th>What it lists</th></tr></thead><tbody>
+<tr><td><strong>Failed</strong></td><td>Orders where the bank or payment gateway refused the payment. Send a reminder so the customer can try again.</td></tr>
+<tr><td><strong>Not completed</strong></td><td>Orders where the customer left the payment page without paying. See <a href="${P}/not-completed-payments">Payments not completed</a>.</td></tr>
+<tr><td><strong>Recovered</strong></td><td>Sales that failed first and were paid later. See <a href="${P}/recovered-order-notices">Recovered orders</a>.</td></tr>
+<tr><td><strong>Cash on delivery</strong></td><td>Your COD orders. See <a href="${P}/cash-on-delivery-report">Cash on delivery orders</a>.</td></tr>
+<tr><td><strong>Notifications</strong></td><td>Every failed-order notification in one place: the reminders sent to your customers, and the alerts sent to you, the seller, when an order failed. See <a href="${P}/send-a-recovery-email">Send a recovery email</a> and <a href="${P}/payment-failed-alerts">Payment-failed alerts</a>.</td></tr>
+</tbody></table>
+<h2>2. Read the four figures</h2>
 <ul>
-<li><strong>Order number</strong></li>
-<li><strong>Failure reason</strong>: a plain-language reason and the payment gateway’s exact message. See <a href="${P}/why-payments-fail">Why payments fail</a>.</li>
-<li><strong>Amount</strong></li>
-<li><strong>Time</strong></li>
-<li><strong>Payment gateway</strong></li>
-<li><strong>Customer ID</strong></li>
+<li><strong>Failed payments</strong>: how many orders failed.</li>
+<li><strong>Not collected</strong>: the money those orders are worth.</li>
+<li><strong>No reminder yet</strong>: failed orders whose customer has not had a recovery email. If this is above 0, start here.</li>
+<li><strong>Reminder sent</strong>: how many customers already got a reminder, for example “2 of 2”.</li>
 </ul>
-<p>Each failed payment comes with one clear recovery step, such as sending a <a href="${P}/send-a-recovery-email">recovery email</a>.</p>
+<h2>3. Filter the list</h2>
+<p>Choose <strong>Today</strong>, <strong>Last 7 days</strong> or <strong>Last 30 days</strong>. Click <strong>No reminder yet</strong> to see only the orders still waiting for a reminder. To find one customer, type their ID in the <strong>Customer ID</strong> box and click <strong>Find</strong>. See <a href="${P}/customer-lookup">Look up one customer’s failed orders</a>.</p>
+<aside data-callout="note"><p>Orders older than 30 days, custom dates, and filters by payment gateway or customer come with OrderPulseX Pro. The free plugin always shows the last 30 days.</p></aside>
+<h2>4. Read an order card</h2>
+${fig('failed-order-card.webp', 'One failed order card: order number, amount, Payment failed badge, reason, the gateway message, a suggested next step, a progress line and the recovery email status', 1600, 250)}
+<p>Each failed order is one card. Read it from left to right:</p>
+<ol>
+<li><strong>Order number, amount and badge</strong>: for example <strong>#224 ₹44.99 Payment failed</strong>, and how long ago it happened.</li>
+<li><strong>Customer and payment method</strong>: a guest or a registered customer, and the gateway they used, such as UPI, Cards, NetBanking.</li>
+<li><strong>The reason</strong> in plain words, for example <strong>Customer cancelled the payment</strong>, and below it the <strong>payment gateway’s exact message</strong>. See <a href="${P}/why-payments-fail">Why payments fail</a>.</li>
+<li><strong>The next step</strong>, after the arrow. For example, “A short reminder with the payment link can bring them back.”</li>
+<li><strong>The progress line</strong>: <strong>Failed → Reminder sent → Paid</strong>. The coloured dots show how far the order has got.</li>
+<li><strong>Recovery email status</strong> on the right: whether a recovery email was sent, when, and from which address. The <strong>⋮</strong> button opens more actions for the order.</li>
+</ol>
 <aside data-callout="note"><p>Customer contact details are shown only to administrators. Store managers see the customer ID. See <a href="${P}/team-roles">Who can do what</a>.</p></aside>
-<h2>Not completed</h2>
-<p>Orders where the customer closed the payment window without paying are listed under <strong>Failed orders → Not completed</strong>. See <a href="${P}/not-completed-payments">Payments not completed</a>.</p>
-<h2>Recovered</h2>
-<p>When a failed order is paid, it moves to <strong>Recovered</strong>, which lists the sales won back after a recovery email.</p>
+<aside data-callout="tip"><p>Recovery emails only go to customers whose payment failed, with a link to finish the same order. Only send them where your store’s privacy policy allows order-related emails.</p></aside>
 `,
         },
         {
@@ -194,11 +244,17 @@ export const orderpulsex: SeedProduct = {
         },
         {
           slug: 'revenue-at-risk',
-          title: 'Money at risk this month',
-          excerpt: 'The Dashboard total of payments that failed or were not completed this month.',
+          title: 'Revenue at risk this month',
+          excerpt: 'The Dashboard card that shows the value of this month’s failed or unpaid orders you can still win back.',
           html: `
-<p>The <strong>Money at risk this month</strong> figure on the <a href="${P}/summary-dashboard">Dashboard</a> is the value of this month’s orders that failed to pay or were <a href="${P}/not-completed-payments">not completed</a>. It is money customers wanted to spend with you and didn’t.</p>
-<p>It comes from your own orders. Nothing is estimated.</p>
+<p>The <strong>Revenue at risk — this month</strong> card on the <a href="${P}/summary-dashboard">Dashboard</a> shows the value of this month’s orders that failed to pay or were <a href="${P}/not-completed-payments">not completed</a> and can still be won back. It is money customers wanted to spend with you and didn’t.</p>
+${fig('dashboard-overview-cards.webp', 'The Revenue at risk card beside Why payments failed and Site upkeep on the Dashboard', 1600, 309)}
+<p>It comes from your own orders. <strong>Nothing at risk</strong> means there are no failed or unpaid orders this month.</p>
+<h2>How it is counted</h2>
+<ul>
+<li>Each order is counted <strong>once</strong>, even if the customer tried to pay several times.</li>
+<li><strong>Estimated lost</strong> means the order is past the <strong>7-day recovery window</strong>. Some of those customers may still come back.</li>
+</ul>
 <h2>Using it day to day</h2>
 <ul>
 <li>Open <strong>Failed orders</strong> and send a <a href="${P}/send-a-recovery-email">recovery email</a> to the most recent failures first.</li>
@@ -238,19 +294,26 @@ export const orderpulsex: SeedProduct = {
           excerpt: 'One email per failed order, signed with your store name, with a “Complete my order” button.',
           featured: true,
           html: `
-<p>A recovery email gives the customer an easy way to finish the order that failed. You can send <strong>one recovery email per failed order</strong>, from <strong>Failed orders</strong> or <strong>Failed orders → Not completed</strong>.</p>
+<p>A recovery email gives the customer an easy way to finish the order that failed. Each failed order gets <strong>one recovery email</strong>. You can see how recovery emails go out on your store in the <strong>Your safeguards</strong> row on the <a href="${P}/summary-dashboard">Dashboard</a>, for example “Automatic, 1 hour after a failure”.</p>
 <h2>What the customer receives</h2>
+${fig('recovery-email.webp', 'A sample recovery email: the store logo, a note that the payment for the order did not go through, the saved items and total, and a Complete my order button', 487, 620, 'A recovery email, with your store’s logo and name.')}
 <ul>
-<li>An email <strong>signed with your store name</strong>.</li>
+<li>Your <strong>store logo and name</strong> at the top, and signed with your store name at the bottom.</li>
+<li>A short, friendly note: the payment for their order didn’t go through, so the order isn’t complete yet.</li>
+<li>The <strong>items in the order</strong> and the <strong>total</strong>, so they know exactly what they are paying for.</li>
 <li>A <strong>Complete my order</strong> button that finishes that same order. See <a href="${P}/payment-link">How the recovery link works</a>.</li>
+<li>A safety line: if their bank shows money taken for this order, they reply to the email before paying again. This stops double payments.</li>
 </ul>
+<p>Customers can simply reply to the email with questions, and the reply comes to you.</p>
+<h2>See that it was sent</h2>
+<p>On the <a href="${P}/failed-orders-list">Failed orders</a> screen, each order card shows <strong>Recovery email sent</strong> on the right, with when it went and from which address. The progress line under the order moves from <strong>Failed</strong> to <strong>Reminder sent</strong>.</p>
 <h2>How it is sent</h2>
 <p>The email is sent through your own SMTP server, set under <strong>Settings → Email</strong>, so it reaches the inbox. See <a href="${P}/set-up-email-sending">Set up email sending</a>.</p>
 <h2>“Powered by OrderPulseX” line</h2>
 <p>You can add a small “Powered by OrderPulseX” line to the email. It is <strong>off</strong> unless you turn it on.</p>
 <h2>After the customer pays</h2>
-<p>The order counts as recovered and appears under <strong>Recovered</strong>, and the store owner is told. See <a href="${P}/recovered-order-notices">Recovered-order notices</a>.</p>
-<aside data-callout="tip"><p>Send it soon. A customer who failed in the last hour is far more likely to pay than one who failed last week.</p></aside>
+<p>The order counts as recovered and appears under <strong>Failed orders → Recovered</strong>, and the store owner is told. See <a href="${P}/recovered-order-notices">Recovered orders</a>.</p>
+<aside data-callout="note"><p>A second <strong>follow-up email</strong> is part of OrderPulseX Pro. You’ll see it with a lock on the order card in the free plugin.</p></aside>
 `,
         },
         {
@@ -297,7 +360,7 @@ export const orderpulsex: SeedProduct = {
 <p>When a customer contacts you about a payment that failed, you can see all of their failed orders together.</p>
 <ol>
 <li>Go to <strong>Failed orders</strong>.</li>
-<li>Look up the customer by their <strong>customer ID</strong>.</li>
+<li>Type their <strong>customer ID</strong> in the <strong>Customer ID</strong> box at the top right of the list, then click <strong>Find</strong>.</li>
 <li>Review their failed orders, then <strong>create an order</strong> for them.</li>
 </ol>
 <aside data-callout="note"><p>Customer contact details are shown only to administrators.</p></aside>
@@ -379,11 +442,31 @@ export const orderpulsex: SeedProduct = {
         {
           slug: 'error-log',
           title: 'The error log',
-          excerpt: 'Save every error on your site, see where each came from, and see the cart lines for checkout errors.',
+          excerpt: 'A guide to the Errors screen: the 24-hour summary, where errors come from, saved errors and capture settings.',
           featured: true,
           html: `
-<h2>Turn it on</h2>
-<p>Go to <strong>OrderPulseX → Errors</strong> and tick <strong>Save every error on this site</strong>. When it is off, nothing is saved.</p>
+<p>Go to <strong>OrderPulseX → Errors</strong>. This screen shows what went wrong on your site, starting with the errors that can cost you sales.</p>
+${fig('errors.webp', 'The Errors screen: a summary of errors in the last 24 hours, where errors come from, and the list of saved errors', 1600, 1121, 'OrderPulseX → Errors.')}
+<h2>1. The summary at the top</h2>
+<p>The dark box counts errors from the <strong>last 24 hours</strong> and says in one line whether anything is stopping pages from loading. The four figures:</p>
+<table><thead><tr><th>Figure</th><th>What it means</th><th>How urgent</th></tr></thead><tbody>
+<tr><td><strong>Critical</strong></td><td>Errors that stopped a page loading.</td><td>Fix now</td></tr>
+<tr><td><strong>Errors &amp; warnings</strong></td><td>Problems from plugins, your theme or WordPress.</td><td>Check soon</td></tr>
+<tr><td><strong>Checkout errors</strong></td><td>Error messages your customers saw at checkout.</td><td>Check first</td></tr>
+<tr><td><strong>Failed emails</strong></td><td>OrderPulseX emails that could not be sent.</td><td>Check your <a href="${P}/set-up-email-sending">email setup</a></td></tr>
+</tbody></table>
+<h2>2. Where errors come from</h2>
+<p>A bar for each source, such as <strong>WooCommerce checkout</strong> or <strong>Plugin: woo-razorpay</strong>, with how many times it caused an error. <strong>Click a source</strong> to show only its errors. If one plugin is behind most of the errors, that is where to look.</p>
+<h2>3. Saved errors</h2>
+<ul>
+<li>Use the buttons <strong>All</strong>, <strong>Warnings</strong> and <strong>Checkout</strong> to filter, or type in <strong>Search message or plugin</strong>.</li>
+<li>Each error shows its level (for example <strong>Warning</strong>), the message, where it came from, when it was last seen and how many times.</li>
+<li>Click the arrow on the right to open an error and see the page it happened on and, for checkout errors, the cart lines.</li>
+<li><strong>Clear all</strong> empties the list once you have fixed things.</li>
+</ul>
+<aside data-callout="tip"><p>Some messages are normal. For example, “This order’s status is Cancelled, it cannot be paid for” only means a customer opened the payment link of an order WooCommerce had already cancelled. The <a href="${P}/payment-link">recovery link</a> handles that by refilling the cart.</p></aside>
+<h2>4. Error capture settings</h2>
+<p>Click <strong>Error capture settings</strong> at the bottom to turn the log on or off (<strong>Save every error on this site</strong>) and to choose whether OrderPulseX’s own errors are sent to the developer. Sending is separate and off unless you allow it. See <a href="${P}/error-reports">OrderPulseX error reports</a>.</p>
 <h2>What it saves</h2>
 <ul>
 <li>PHP warnings and errors</li>
@@ -391,22 +474,22 @@ export const orderpulsex: SeedProduct = {
 <li>Checkout errors</li>
 <li>Failed emails, with the mail server’s exact message</li>
 </ul>
-<h2>What each error shows</h2>
-<ul>
-<li><strong>Where it came from</strong>: a plugin, your theme, WordPress or WooCommerce.</li>
-<li><strong>The page</strong> it happened on.</li>
-<li>For checkout errors, <strong>the cart lines</strong>.</li>
-</ul>
-<p>You can <strong>clear the list</strong> at any time.</p>
-<aside data-callout="note"><p>The Errors tab is also where you can choose to send OrderPulseX’s own errors to the developer. That is separate and off by default. See <a href="${P}/error-reports">OrderPulseX error reports</a>.</p></aside>
 `,
         },
         {
           slug: 'payment-gateway-health',
           title: 'Payment gateway health',
-          excerpt: 'See on the Dashboard how each payment method is doing, and spot a broken gateway fast.',
+          excerpt: 'How to read the payment gateway health table: paid and failed, failure rate, and the Watch status.',
           html: `
-<p>The <a href="${P}/summary-dashboard">Dashboard</a> shows <strong>payment gateway health</strong> for the payment methods on your store, so you can see when one starts failing more than usual.</p>
+<p>The <a href="${P}/summary-dashboard">Dashboard</a> shows <strong>Payment gateway health</strong> for each payment method on your store, so you notice quickly when one starts failing more than usual.</p>
+${fig('dashboard-gateway-health.webp', 'The Payment gateway health table with payment method, paid and failed payments for the last 7 days, failure rate and status', 1600, 334)}
+<h2>How to read the table</h2>
+<ul>
+<li><strong>Payment method</strong>: the gateway as your customers see it, for example “UPI, Cards, NetBanking” or “Cash on delivery”.</li>
+<li><strong>Paid / failed</strong>: payments in the last 7 days. “8 / 2” means 8 paid and 2 failed.</li>
+<li><strong>Failure rate</strong>: the share of payments that failed.</li>
+<li><strong>Status</strong>: how that compares with “normal”, which is the same payment method over the previous 30 days. <strong>Watch</strong> means it is failing more than usual. <strong>Not enough data</strong> means there were fewer than 10 payments, which is too few to judge.</li>
+</ul>
 <h2>When a gateway looks unhealthy</h2>
 <ol>
 <li>Open <strong>Failed orders</strong> and read the gateway’s exact messages for the recent failures.</li>
@@ -420,16 +503,21 @@ export const orderpulsex: SeedProduct = {
         {
           slug: 'order-page-box',
           title: 'The OrderPulseX box on the order page',
-          excerpt: 'A box beside each WooCommerce order shows its payment status, the reason, reminders sent and linked orders.',
+          excerpt: 'A box beside each WooCommerce order shows its payment status, the reason, what to do, emails sent and its activity.',
           html: `
-<p>Open any order in <strong>WooCommerce → Orders</strong>. Beside it you’ll find an <strong>OrderPulseX</strong> box that shows:</p>
-<ul>
-<li>The order’s <strong>payment status</strong>.</li>
-<li>The <strong>reason</strong> a payment failed.</li>
-<li>The <strong>reminders sent</strong>.</li>
-<li>The <strong>link between a failed order and the order that replaced it</strong>, when the customer paid through a fresh checkout.</li>
-</ul>
-<p>OrderPulseX’s own order notes are highlighted, so you can tell them apart from other notes.</p>
+<p>Open any order in <strong>WooCommerce → Orders</strong>. On the right, beside the order, you’ll find an <strong>OrderPulseX</strong> box. It tells you what happened to the payment and what to do, without leaving the order.</p>
+${fig('order-page.webp', 'A WooCommerce Edit order screen with the OrderPulseX box in the right-hand column', 1600, 1133, 'The OrderPulseX box sits in the right-hand column of the order page.')}
+<h2>What the box shows</h2>
+${fig('order-page-box.webp', 'Close-up of the OrderPulseX box: Payment not completed badge, the reason, advice, recovery emails sent and the Activity list', 360, 530)}
+<ol>
+<li><strong>A status badge</strong>, for example <strong>Payment not completed</strong> or <strong>Payment failed</strong>.</li>
+<li><strong>The reason</strong> in plain words, for example “Not paid in time: WooCommerce cancelled the order”.</li>
+<li><strong>What to do</strong>. Here: contact the customer if the sale matters, and consider a longer <strong>Hold stock</strong> time (in WooCommerce → Settings → Products → Inventory) so customers get more time to finish paying.</li>
+<li><strong>Recovery emails sent</strong>, and when the last one went.</li>
+<li><strong>Activity</strong>: everything OrderPulseX did for this order, with dates. Click it to open or close the list.</li>
+</ol>
+<p>When a customer paid through a fresh checkout, the box also links the failed order to the order that replaced it.</p>
+<aside data-callout="note"><p>OrderPulseX’s activity also appears in <strong>Order notes</strong>, highlighted so you can tell it apart. Deleting a note there only removes the note. OrderPulseX keeps its own record of the order.</p></aside>
 `,
         },
         {
@@ -474,12 +562,22 @@ export const orderpulsex: SeedProduct = {
         },
         {
           slug: 'recovered-order-notices',
-          title: 'Recovered-order notices',
-          excerpt: 'The store owner is told when a failed order is paid, and it appears under Recovered.',
+          title: 'Recovered orders: sales you won back',
+          excerpt: 'The Recovered tab lists failed orders that were paid later, how much you won back and how soon after the email.',
           html: `
-<p>When a failed order is paid, the store owner is told, and the sale appears under <strong>Recovered</strong>, which lists the sales won back after a recovery email.</p>
-<p>A failed order also counts as recovered when the customer pays through a <a href="${P}/payment-link">fresh checkout</a> from the recovery link. The <a href="${P}/order-page-box">OrderPulseX box</a> on the order page shows the link between the two orders.</p>
-<p>See your recovery rate over time in <a href="${P}/reports">Reports</a>.</p>
+<p>When a customer pays for an order that failed, OrderPulseX counts it as <strong>recovered</strong>: money you would have lost. The store owner is told, and the sale is listed under <strong>Failed orders → Recovered</strong>.</p>
+${fig('recovered.webp', 'The Recovered tab: the amount recovered this month and a table of recovered orders with payment gateway, failure time, recovery time and status', 1600, 791, 'Failed orders → Recovered.')}
+<h2>What the Recovered tab shows</h2>
+<ul>
+<li><strong>Recovered for you this month</strong>: the total you won back, and from how many orders.</li>
+<li>A table of the recovered orders: <strong>order number</strong>, <strong>customer</strong>, <strong>total</strong>, <strong>payment gateway</strong>, when the <strong>payment failed</strong> and when it was <strong>recovered</strong>.</li>
+<li>Under the recovered date, how long after the recovery email the customer paid, for example “Paid 2 hours after the email”.</li>
+<li><strong>View order</strong> opens the order in WooCommerce.</li>
+</ul>
+<h2>Why the status can say “Cancelled” or “Failed”</h2>
+<p>The <strong>Status</strong> column shows the status of the <em>original</em> order. If WooCommerce had already cancelled it, the customer paid through a <a href="${P}/payment-link">fresh checkout</a> instead, so the original keeps its old status. The money was still collected, in the new order. The <a href="${P}/order-page-box">OrderPulseX box</a> on the order page shows the link between the two orders.</p>
+<aside data-callout="note"><p>The free plugin shows the current month. Recovered orders from earlier months, for up to 90 days with export, are planned for OrderPulseX Pro.</p></aside>
+<p>See your recovery rate over time on the <a href="${P}/summary-dashboard">Dashboard</a> and in <a href="${P}/reports">Reports</a>.</p>
 `,
         },
       ],
