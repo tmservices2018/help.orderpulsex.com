@@ -179,7 +179,7 @@ ${fig('failed-orders.webp', 'The Failed orders screen with the Failed tab open, 
 <tr><td><strong>Not completed</strong></td><td>Orders where the customer left the payment page without paying. See <a href="${P}/not-completed-payments">Payments not completed</a>.</td></tr>
 <tr><td><strong>Recovered</strong></td><td>Sales that failed first and were paid later. See <a href="${P}/recovered-order-notices">Recovered orders</a>.</td></tr>
 <tr><td><strong>Cash on delivery</strong></td><td>Your COD orders. See <a href="${P}/cash-on-delivery-report">Cash on delivery orders</a>.</td></tr>
-<tr><td><strong>Notifications</strong></td><td>The alerts OrderPulseX sent you. See <a href="${P}/payment-failed-alerts">Payment-failed alerts</a>.</td></tr>
+<tr><td><strong>Notifications</strong></td><td>Every failed-order notification in one place: the reminders sent to your customers, and the alerts sent to you, the seller, when an order failed. See <a href="${P}/send-a-recovery-email">Send a recovery email</a> and <a href="${P}/payment-failed-alerts">Payment-failed alerts</a>.</td></tr>
 </tbody></table>
 <h2>2. Read the four figures</h2>
 <ul>
