@@ -66,8 +66,8 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
     'install OrderPulseX, OrderPulseX setup guide, WooCommerce plugin install',
   ],
   'orderpulsex/summary-dashboard': [
-    'OrderPulseX Dashboard: Money at Risk and Gateway Health',
-    'A tour of the OrderPulseX Dashboard: money at risk this month, why payments failed, payment gateway health, site upkeep and the store health check.',
+    'OrderPulseX Dashboard Explained, Section by Section',
+    'A section-by-section tour of the OrderPulseX Dashboard with screenshots: what needs attention, safeguards, revenue at risk, gateway health and trends.',
     'OrderPulseX dashboard, WooCommerce money at risk, payment gateway health',
   ],
   'orderpulsex/free-and-pro': [
@@ -91,7 +91,7 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
     'why WooCommerce payment failed, payment failure reason, gateway error message, card declined',
   ],
   'orderpulsex/revenue-at-risk': [
-    'Money at Risk This Month | OrderPulseX Dashboard',
+    'Revenue at Risk This Month | OrderPulseX Dashboard',
     'The OrderPulseX Dashboard shows the value of this month’s WooCommerce orders that failed or weren’t completed, from your own orders, nothing estimated.',
     'WooCommerce revenue at risk, failed payment value, lost sales WooCommerce',
   ],
@@ -161,8 +161,8 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
     'WooCommerce recovery report, failed payments report, recovery rate',
   ],
   'orderpulsex/recovered-order-notices': [
-    'Recovered Order Notices | OrderPulseX',
-    'The store owner is told when a failed WooCommerce order is paid, and the sale appears under Recovered, including payments made through a fresh checkout.',
+    'Recovered Orders: Sales You Won Back | OrderPulseX',
+    'See failed WooCommerce orders that were paid later under Recovered: how much you won back, from which gateway, and how soon after the recovery email.',
     'recovered order notification, WooCommerce recovered sales, recovered orders',
   ],
   'orderpulsex/team-roles': [
