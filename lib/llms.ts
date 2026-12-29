@@ -1,16 +1,18 @@
 import 'server-only'
 import { q } from './db'
+import { withPrices } from './prices'
 import { SITE } from './site'
 import { HOME_DESCRIPTION } from './seo'
 
 type Row = { product: string; product_slug: string; tagline: string; category: string | null; title: string; slug: string; excerpt: string; body_text: string }
 
 async function rows() {
-  return q<Row>(
+  const list = await q<Row>(
     `SELECT p.name AS product, p.slug AS product_slug, p.tagline, c.name AS category, a.title, a.slug, a.excerpt, a.body_text
      FROM articles a JOIN products p ON p.id = a.product_id LEFT JOIN categories c ON c.id = a.category_id
      WHERE a.status = 'published' AND p.status != 'hidden' ORDER BY p.sort, c.sort, a.sort, a.title`,
   )
+  return withPrices(list, 'USD')
 }
 
 /** llms.txt (llmstxt.org): a short map of the help centre for AI assistants, built from the published articles. */

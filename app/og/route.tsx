@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { one } from '@/lib/db'
 import { SITE } from '@/lib/site'
+import { withPrices } from '@/lib/prices'
 
 /**
  * Branded 1200×630 share image, made on the fly for any page without its own.
@@ -27,11 +28,11 @@ export async function GET(req: Request) {
   const p = sp.get('p')
   const c = sp.get('c')
   if (a && /^\d+$/.test(a)) {
-    const row = await one<{ title: string; excerpt: string; product: string; accent: string; category: string | null }>(
+    const row = await withPrices(await one<{ title: string; excerpt: string; product: string; accent: string; category: string | null }>(
       `SELECT a.title, a.excerpt, p.name AS product, p.accent, c.name AS category FROM articles a JOIN products p ON p.id = a.product_id
        LEFT JOIN categories c ON c.id = a.category_id WHERE a.id = ? AND a.status = 'published'`,
       [Number(a)],
-    )
+    ), 'USD')
     if (row) {
       title = row.title
       sub = row.excerpt
