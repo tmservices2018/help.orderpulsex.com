@@ -1,5 +1,6 @@
 import 'server-only'
 import { exec, one, q } from './db'
+import { withPrices } from './prices'
 
 export type Product = {
   id: number
@@ -95,11 +96,11 @@ export function articlesInCategory(categoryId: number, limit = 500): Promise<Art
   return q<ArticleLink>(
     `SELECT ${LINK_COLS} ${LINK_FROM} WHERE a.category_id = ? AND a.status = 'published' ORDER BY a.sort, a.title LIMIT ?`,
     [categoryId, limit],
-  )
+  ).then((rows) => withPrices(rows))
 }
 
 export function getArticle(productId: number, slug: string): Promise<Article | undefined> {
-  return one<Article>(`SELECT * FROM articles WHERE product_id = ? AND slug = ? AND status = 'published'`, [productId, slug])
+  return one<Article>(`SELECT * FROM articles WHERE product_id = ? AND slug = ? AND status = 'published'`, [productId, slug]).then((a) => withPrices(a))
 }
 
 export function featuredArticles(productId?: number, limit = 6): Promise<ArticleLink[]> {
@@ -109,7 +110,7 @@ export function featuredArticles(productId?: number, limit = 6): Promise<Article
     `SELECT ${LINK_COLS} ${LINK_FROM} WHERE a.status = 'published' AND p.status != 'hidden' ${where}
      ORDER BY a.featured DESC, a.views DESC, p.sort, c.sort, a.sort LIMIT ?`,
     args,
-  )
+  ).then((rows) => withPrices(rows))
 }
 
 export function relatedArticles(article: Article, limit = 4): Promise<ArticleLink[]> {
@@ -117,7 +118,7 @@ export function relatedArticles(article: Article, limit = 4): Promise<ArticleLin
     `SELECT ${LINK_COLS} ${LINK_FROM} WHERE a.status = 'published' AND a.id != ? AND a.product_id = ?
      ORDER BY (a.category_id <=> ?) DESC, a.featured DESC, a.views DESC, a.sort LIMIT ?`,
     [article.id, article.product_id, article.category_id, limit],
-  )
+  ).then((rows) => withPrices(rows))
 }
 
 export async function recordView(id: number) {
@@ -194,7 +195,7 @@ export async function search(input: string, opts: { productId?: number; limit?: 
     )
   }
 
-  return rows.map(({ body_text, ...r }) => ({ ...r, snippet: makeSnippet(body_text || r.excerpt, words) }) as SearchHit)
+  return (await withPrices(rows)).map(({ body_text, ...r }) => ({ ...r, snippet: makeSnippet(body_text || r.excerpt, words) }) as SearchHit)
 }
 
 /** A short excerpt around the first match, HTML-escaped, with the matching words in <mark>. */

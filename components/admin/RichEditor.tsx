@@ -12,6 +12,20 @@ import { Icon } from '../Icon'
 
 const I = (name: string) => <Icon name={name} size={17} />
 
+/** Placeholders filled by lib/prices.ts when the article is shown. */
+const PLAN_PLACEHOLDERS: [string, [string, string][]][] = (
+  [['pro', 'Pro, 1 website'], ['pro3', 'Pro, 3 websites'], ['agency', 'Agency']] as const
+).map(([code, name]) => [
+  name,
+  [
+    [`{{${code}.yearly}}`, 'Price per year'],
+    [`{{${code}.monthly}}`, 'Price per month'],
+    [`{{${code}.first_year}}`, 'First-year price for new customers'],
+    [`{{${code}.sites}}`, 'Number of websites'],
+    [`{{${code}.trial}}`, 'Free trial days'],
+  ],
+])
+
 /** A coloured tip / note / warning box, stored as <aside data-callout="...">. */
 const Callout = Node.create({
   name: 'callout',
@@ -223,6 +237,21 @@ function Toolbar({ editor, onImage }: { editor: Editor; onImage: () => void }) {
       </select>
       {s.callout && <Btn title="Remove callout" onClick={() => c().lift('callout').run()}>✕ box</Btn>}
       <Btn title="Insert image" onClick={onImage}>{I('image')}</Btn>
+      <select
+        aria-label="Insert a plan price"
+        title="Inserts a placeholder that always shows the current price from Plans and prices, in rupees for readers in India and US dollars elsewhere. Use Preview to see it."
+        value=""
+        onChange={(e) => {
+          if (e.target.value) c().insertContent(e.target.value).run()
+        }}
+      >
+        <option value="">Plan price…</option>
+        {PLAN_PLACEHOLDERS.map(([group, items]) => (
+          <optgroup key={group} label={group}>
+            {items.map(([token, label]) => <option key={token} value={token}>{label}</option>)}
+          </optgroup>
+        ))}
+      </select>
       <Btn title="Insert table" onClick={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}>{I('table')}</Btn>
       {s.table && (
         <>

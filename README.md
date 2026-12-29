@@ -34,6 +34,10 @@ See [DEPLOY.md](DEPLOY.md) for the CloudPanel VPS set-up with PM2 and MySQL.
 | Editor | Write, edit, publish and delete articles; manage categories |
 | Admin | Everything an editor can, plus add and edit products and manage the team |
 
+## Prices in articles
+
+Never type a plan price in an article. Pick **Plan price…** in the editor toolbar instead: it inserts a placeholder such as `{{pro.yearly}}` that always shows the current price from the admin panel (Plans and prices), in rupees for readers in India and US dollars elsewhere. A changed price shows within a minute. The code is in `lib/prices.ts`.
+
 ## Project layout
 
 ```

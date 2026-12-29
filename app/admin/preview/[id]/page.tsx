@@ -5,6 +5,7 @@ import { withHeadingIds } from '@/lib/html'
 import { SiteHeader } from '@/components/SiteHeader'
 import { Toc } from '@/components/Toc'
 import { listProducts } from '@/lib/content'
+import { withPrices } from '@/lib/prices'
 
 export const metadata = { title: 'Preview' }
 
@@ -12,10 +13,10 @@ export default async function Preview({ params }: { params: Promise<{ id: string
   await requireUser()
   const id = Number((await params).id)
   if (!Number.isInteger(id)) notFound()
-  const a = await one<{ title: string; excerpt: string; body_html: string; status: string }>(
+  const a = await withPrices(await one<{ title: string; excerpt: string; body_html: string; status: string }>(
     'SELECT title, excerpt, body_html, status FROM articles WHERE id = ?',
     [id],
-  )
+  ))
   if (!a) notFound()
   const { html, toc } = withHeadingIds(a.body_html)
   return (
