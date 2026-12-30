@@ -414,7 +414,7 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
   ],
   'orderpulsex-pro/category/getting-started': [
     'Get Started with OrderPulseX Pro',
-    'See what OrderPulseX Pro adds for WooCommerce, install it, connect your license and move over from the free plugin with all your settings and history.',
+    'See what OrderPulseX Pro adds for WooCommerce, install it, activate your license and move over from the free plugin with all your settings and history.',
     'install OrderPulseX Pro, OrderPulseX Pro setup, connect license',
   ],
   'orderpulsex-pro/category/recover-orders': [
@@ -453,9 +453,9 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
     'OrderPulseX Pro, WooCommerce payment recovery plugin, OrderPulseX free vs Pro',
   ],
   'orderpulsex-pro/install-and-connect': [
-    'Install OrderPulseX Pro and Connect Your License',
-    'Step by step: download OrderPulseX Pro and the Activator from your account, upload both in WordPress, connect your license and check the first settings.',
-    'install OrderPulseX Pro, OrderPulseX Activator, connect license',
+    'Install OrderPulseX Pro and Activate Your License',
+    'Step by step: download OrderPulseX Pro from your account, upload it in WordPress, enter your license key to activate it and check the first settings.',
+    'install OrderPulseX Pro, activate license, OrderPulseX Activator',
   ],
   'orderpulsex-pro/move-from-free': [
     'Move from Free OrderPulseX to Pro',
@@ -534,12 +534,12 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
   ],
   'orderpulsex-pro/license-keys': [
     'OrderPulseX Pro License Keys and Websites',
-    'Connect another store, use a free key for a staging copy, move your license to a new website and fix a license that does not connect in WordPress.',
+    'Find your license key, add another store, use a free key for a staging copy, move your license to a new website and fix a license that does not work.',
     'OrderPulseX license key, staging license, move license',
   ],
   'orderpulsex-pro/renewal-and-expiry': [
     'OrderPulseX Pro Renewal and License End',
-    'How automatic renewal works, how to cancel or change your card, and what pauses or stays when an OrderPulseX Pro license ends. Your data is not deleted.',
+    'How automatic renewal works, how to cancel or change your card, and what stops or stays when an OrderPulseX Pro license ends. Your data is not deleted.',
     'OrderPulseX Pro renewal, license expired, cancel auto renewal',
   ],
   'orderpulsex-pro/update-pro': [
