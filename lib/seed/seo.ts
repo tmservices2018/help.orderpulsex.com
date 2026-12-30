@@ -405,4 +405,161 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
     'Help articles for ReachX, a WordPress plugin by Kelvora Enterprises, will be published here when it launches. Contact support with any questions.',
     'ReachX, ReachX help',
   ],
+
+  /* ---------------- OrderPulseX Pro ---------------- */
+  'orderpulsex-pro': [
+    'OrderPulseX Pro Help: WhatsApp, SMS and Recovery',
+    'Guides for OrderPulseX Pro, the WooCommerce plugin that wins back failed payments with WhatsApp, SMS, email reminders, a customer help box and Pay again.',
+    'OrderPulseX Pro help, WooCommerce WhatsApp recovery, WooCommerce SMS reminders',
+  ],
+  'orderpulsex-pro/category/getting-started': [
+    'Get Started with OrderPulseX Pro',
+    'See what OrderPulseX Pro adds for WooCommerce, install it, connect your license and move over from the free plugin with all your settings and history.',
+    'install OrderPulseX Pro, OrderPulseX Pro setup, connect license',
+  ],
+  'orderpulsex-pro/category/recover-orders': [
+    'Recover WooCommerce Orders with OrderPulseX Pro',
+    'Win back failed WooCommerce orders with automatic recovery emails, a 2nd and 3rd reminder, a customer help box and a Pay again button for cancelled orders.',
+    'recover WooCommerce orders, automatic recovery email, pay again button',
+  ],
+  'orderpulsex-pro/category/messages-alerts': [
+    'WhatsApp, SMS and Alerts in OrderPulseX Pro',
+    'Set up WhatsApp, SMS and email for WooCommerce payment recovery, ask customers for consent at checkout, choose your own alerts and check what was sent.',
+    'WooCommerce WhatsApp, WooCommerce SMS, payment failed alerts',
+  ],
+  'orderpulsex-pro/category/orders-reports': [
+    'Orders and Reports in OrderPulseX Pro',
+    'Work through failed WooCommerce orders, clear orders stuck on hold, compare payment methods and export your recovery reports as CSV or a printable PDF.',
+    'WooCommerce failed orders, stuck orders, recovery reports, export CSV',
+  ],
+  'orderpulsex-pro/category/your-store': [
+    'Store Holiday and Style in OrderPulseX Pro',
+    'Pause WooCommerce orders during a break while customers can still browse, and match the OrderPulseX Pro help box and admin screens to your own brand.',
+    'WooCommerce holiday mode, pause orders, help box style',
+  ],
+  'orderpulsex-pro/category/license-billing': [
+    'OrderPulseX Pro License, Renewal and Updates',
+    'Plans by number of websites, license keys, staging copies, automatic renewal, what happens when a license ends, and how to update OrderPulseX Pro.',
+    'OrderPulseX Pro license, renewal, license key, plugin update',
+  ],
+  'orderpulsex-pro/category/help': [
+    'OrderPulseX Pro Privacy, Support and FAQ',
+    'See which data stays on your WooCommerce store, how to write to the OrderPulseX team from WordPress, and quick answers to common questions about Pro.',
+    'OrderPulseX Pro support, privacy, FAQ',
+  ],
+  'orderpulsex-pro/what-is-orderpulsex-pro': [
+    'What Is OrderPulseX Pro for WooCommerce?',
+    'OrderPulseX Pro has everything in the free plugin plus WhatsApp, SMS, reminders in your own words, a customer help box, Pay again and longer reports.',
+    'OrderPulseX Pro, WooCommerce payment recovery plugin, OrderPulseX free vs Pro',
+  ],
+  'orderpulsex-pro/install-and-connect': [
+    'Install OrderPulseX Pro and Connect Your License',
+    'Step by step: download OrderPulseX Pro and the Activator from your account, upload both in WordPress, connect your license and check the first settings.',
+    'install OrderPulseX Pro, OrderPulseX Activator, connect license',
+  ],
+  'orderpulsex-pro/move-from-free': [
+    'Move from Free OrderPulseX to Pro',
+    'Upgrade from the free OrderPulseX plugin to Pro without losing settings, reports or history. See what happens to the free plugin and how to go back.',
+    'upgrade OrderPulseX to Pro, OrderPulseX free to Pro',
+  ],
+  'orderpulsex-pro/recovery-emails': [
+    'Automatic WooCommerce Recovery Emails and Reminders',
+    'Send WooCommerce recovery emails automatically when a payment fails. Choose the time, write your own text, and add a 2nd and 3rd reminder in OrderPulseX Pro.',
+    'WooCommerce recovery email, automatic payment reminder, failed payment email',
+  ],
+  'orderpulsex-pro/customer-help-box': [
+    'Failed Payment Help Box for WooCommerce Customers',
+    'Show customers a friendly note when a WooCommerce payment fails, with a link to try again and buttons for WhatsApp, phone and email. How to set it up.',
+    'WooCommerce failed payment message, customer help box, WhatsApp button',
+  ],
+  'orderpulsex-pro/pay-again': [
+    'Pay Again for Cancelled WooCommerce Orders',
+    'Let customers pay again for a cancelled, unpaid WooCommerce order from My account. One click refills the cart at today’s prices and opens the checkout.',
+    'WooCommerce pay again cancelled order, pay for cancelled order, order again',
+  ],
+  'orderpulsex-pro/whatsapp-and-sms': [
+    'WooCommerce WhatsApp and SMS for Failed Payments',
+    'Connect Meta, Twilio, MSG91 or another provider and send WhatsApp or SMS when a WooCommerce payment fails. Choose who gets it and when, then send a test.',
+    'WooCommerce WhatsApp notification, WooCommerce SMS, failed payment WhatsApp',
+  ],
+  'orderpulsex-pro/customer-consent': [
+    'WhatsApp and SMS Consent at WooCommerce Checkout',
+    'Add an unticked consent box to the WooCommerce checkout, so only customers who agree get WhatsApp and SMS. Their answer and the time are saved on the order.',
+    'WooCommerce WhatsApp consent, SMS opt-in checkout',
+  ],
+  'orderpulsex-pro/owner-alerts': [
+    'Failed Payment Alerts and the Sales Alarm',
+    'Get an email or a pop-up when a WooCommerce payment fails, and a sales alarm when your store stops selling during its normal hours. How to set each one.',
+    'WooCommerce failed payment alert, sales alarm, store owner notification',
+  ],
+  'orderpulsex-pro/email-delivery': [
+    'Email Delivery Setup in OrderPulseX Pro',
+    'Keep recovery emails out of spam. Connect SendGrid, Brevo, Postmark, Mailgun or an SMTP server to OrderPulseX Pro, send a test and see why one failed.',
+    'WooCommerce emails spam, SMTP setup, SendGrid WooCommerce, Brevo',
+  ],
+  'orderpulsex-pro/messages-sent': [
+    'See Every Recovery Message That Was Sent',
+    'The Messages sent screen lists each recovery email, WhatsApp, SMS and alert with its result. View the email, send it again or retry a failed message.',
+    'recovery message log, WooCommerce WhatsApp log, email log',
+  ],
+  'orderpulsex-pro/orders-screen': [
+    'The Orders Screens in OrderPulseX Pro',
+    'What the Failed, Not completed, Recovered, Cash on delivery and Stuck orders tabs show, how priority sorting works and how to find a WooCommerce order.',
+    'WooCommerce failed orders list, not completed orders, COD orders',
+  ],
+  'orderpulsex-pro/stuck-orders': [
+    'Clear WooCommerce Orders Stuck On Hold',
+    'Find WooCommerce orders left On hold too long, such as bank transfer and cheque. Mark them as Processing, email the customer or cancel several at once.',
+    'WooCommerce on hold orders, stuck orders, bulk update orders',
+  ],
+  'orderpulsex-pro/reports-and-export': [
+    'WooCommerce Recovery Reports, CSV and PDF Export',
+    'Compare sales, failed payments and recovered orders for up to 90 days, see which payment method recovers best and export the figures as CSV or PDF.',
+    'WooCommerce recovery report, export orders CSV, payment method report',
+  ],
+  'orderpulsex-pro/store-holiday': [
+    'WooCommerce Store Holiday: Pause New Orders',
+    'Pause WooCommerce orders while you are away. Let customers browse, show your own message, plan the start date and reopen by itself on the date you set.',
+    'WooCommerce holiday mode, pause WooCommerce orders, close store',
+  ],
+  'orderpulsex-pro/colours-and-style': [
+    'Change Colors and Style in OrderPulseX Pro',
+    'Match the customer help box to your theme or brand color, see a live preview for desktop and mobile, and choose how your own admin screens look.',
+    'OrderPulseX Pro colors, help box style, admin look',
+  ],
+  'orderpulsex-pro/plans-and-prices': [
+    'OrderPulseX Pro Plans and Prices',
+    'Every OrderPulseX Pro plan has every feature. You choose by the number of websites. See the first-year price, the yearly price and how free compares.',
+    'OrderPulseX Pro price, OrderPulseX plans, free trial',
+  ],
+  'orderpulsex-pro/license-keys': [
+    'OrderPulseX Pro License Keys and Websites',
+    'Connect another store, use a free key for a staging copy, move your license to a new website and fix a license that does not connect in WordPress.',
+    'OrderPulseX license key, staging license, move license',
+  ],
+  'orderpulsex-pro/renewal-and-expiry': [
+    'OrderPulseX Pro Renewal and License End',
+    'How automatic renewal works, how to cancel or change your card, and what pauses or stays when an OrderPulseX Pro license ends. Your data is not deleted.',
+    'OrderPulseX Pro renewal, license expired, cancel auto renewal',
+  ],
+  'orderpulsex-pro/update-pro': [
+    'How to Update OrderPulseX Pro in WordPress',
+    'Update OrderPulseX Pro from the WordPress Updates screen, turn on automatic updates, or upload the ZIP from your account without losing settings.',
+    'update OrderPulseX Pro, plugin update, replace current with uploaded',
+  ],
+  'orderpulsex-pro/privacy': [
+    'OrderPulseX Pro Privacy: Data Stays on Your Store',
+    'Customer names, emails, phones and orders are never sent to OrderPulseX. See what is stored on your store, what is encrypted and what goes to which service.',
+    'OrderPulseX Pro privacy, customer data, encrypted settings',
+  ],
+  'orderpulsex-pro/get-support': [
+    'Get Support for OrderPulseX Pro',
+    'Write to the OrderPulseX team from Help & support in WordPress and follow the answer under My tickets. See reply times and quick fixes to try first.',
+    'OrderPulseX Pro support, contact support, ticket',
+  ],
+  'orderpulsex-pro/faq': [
+    'OrderPulseX Pro FAQ',
+    'Answers about a free trial of OrderPulseX Pro, the free plugin, WhatsApp and SMS costs, double payments, licenses on several websites and your data.',
+    'OrderPulseX Pro FAQ, OrderPulseX Pro free trial',
+  ],
 }
