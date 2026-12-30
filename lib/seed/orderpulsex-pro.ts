@@ -9,7 +9,7 @@ const fig = (file: string, alt: string, w: number, h: number, caption = '') =>
   `<figure><a href="/guides/orderpulsex-pro/${file}"><img src="/guides/orderpulsex-pro/${file}" alt="${alt}" width="${w}" height="${h}"></a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`
 
 /**
- * Written from the OrderPulseX Pro plugin (version 1.0.1), which is the source of truth. Menu names match the plugin exactly.
+ * Written from the OrderPulseX Pro plugin (version 1.0.2), which is the source of truth. Menu names match the plugin exactly.
  * Prices are placeholders filled by lib/prices.ts: never type one here. Pro is "coming soon" until the owner puts it on sale.
  */
 export const orderpulsexPro: SeedProduct = {
@@ -26,7 +26,7 @@ export const orderpulsexPro: SeedProduct = {
     {
       slug: 'getting-started',
       name: 'Getting started',
-      description: 'What Pro adds, how to install it and how to connect your license.',
+      description: 'What Pro adds, how to install it and how to activate your license.',
       icon: 'rocket',
       articles: [
         {
@@ -50,15 +50,15 @@ ${fig('dashboard.webp', 'The OrderPulseX Pro Dashboard with the side menu, four 
 <tr><td><a href="${P}/get-support">Email support</a></td><td>Write to us from inside WordPress and follow the answer there.</td></tr>
 </tbody></table>
 <h2>Nothing is locked</h2>
-<p>Every paid plan has every Pro feature. Plans differ only in how many websites they cover. See <a href="${P}/plans-and-prices">Plans and prices</a>.</p>
+<p>OrderPulseX Pro needs an active license. Every paid plan has every Pro feature. Plans differ only in how many websites they cover. See <a href="${P}/plans-and-prices">Plans and prices</a>.</p>
 <h2>Your data stays with you</h2>
 <p>Customer names, emails, phone numbers and orders stay on your own store. See <a href="${P}/privacy">Privacy</a>.</p>
 `,
         },
         {
           slug: 'install-and-connect',
-          title: 'Install OrderPulseX Pro and connect your license',
-          excerpt: 'Download two plugins from your account, install them, then press Connect license. It takes about five minutes.',
+          title: 'Install OrderPulseX Pro and activate your license',
+          excerpt: 'Download the plugin from your account, install it and enter your license key. It takes about five minutes.',
           featured: true,
           html: `
 <h2>What you need</h2>
@@ -67,29 +67,24 @@ ${fig('dashboard.webp', 'The OrderPulseX Pro Dashboard with the side menu, four 
 <li>An active OrderPulseX plan</li>
 <li>A WordPress administrator account on the store</li>
 </ul>
-<h2>1. Download the plugins</h2>
-<p>Sign in on orderpulsex.com and open <a href="${ACCOUNT}/plugins">Plugins</a>. You need two ZIP files:</p>
-<ul>
-<li><strong>OrderPulseX Pro</strong>, the plugin itself</li>
-<li><strong>OrderPulseX Activator</strong>, a small plugin that connects your store to your license</li>
-</ul>
-<p>Don’t unzip them.</p>
-<aside data-callout="tip"><p>Can’t find one of the two files in your account? Write to <a href="mailto:support@orderpulsex.com">support@orderpulsex.com</a> and we will help.</p></aside>
-<h2>2. Install both</h2>
+<h2>1. Download the plugin</h2>
+<p>Sign in on orderpulsex.com, open <a href="${ACCOUNT}/plugins">Plugins</a> and download the <strong>OrderPulseX Pro</strong> ZIP file. Don’t unzip it.</p>
+<h2>2. Install it</h2>
 <ol>
 <li>In WordPress, go to <strong>Plugins → Add New → Upload Plugin</strong>.</li>
 <li>Choose the ZIP file, then click <strong>Install Now</strong> and <strong>Activate</strong>.</li>
-<li>Do the same with the second file.</li>
 </ol>
-<p>Already using the free plugin? Keep it. Pro takes over your settings and data. See <a href="${P}/move-from-free">Move from free to Pro</a>.</p>
-<h2>3. Connect your license</h2>
-${fig('connect-license.webp', 'The OrderPulseX License screen with three steps and a Connect license button', 1500, 970, 'OrderPulseX → License.')}
+<p>Already using the free plugin? Keep it. See <a href="${P}/move-from-free">Move from free to Pro</a>.</p>
+<h2>3. Activate your license</h2>
+<p>Until a license is active, OrderPulseX Pro shows only this screen.</p>
+${fig('connect-license.webp', 'The license screen: a field for the license key on the left, and the steps to get a license on the right', 1512, 749, 'OrderPulseX Pro in the WordPress menu, before a license is active.')}
 <ol>
-<li>Open <strong>License</strong> under OrderPulseX in the WordPress menu.</li>
-<li>Click <strong>Connect license</strong> and sign in on orderpulsex.com.</li>
-<li>Click <strong>Allow and go back</strong>. You return to your store and the license is active.</li>
+<li>Copy your license key from <a href="${ACCOUNT}/stores">Stores &amp; licenses</a> in your account.</li>
+<li>In WordPress, open <strong>OrderPulseX Pro</strong> and paste it under <strong>I have a license key</strong>.</li>
+<li>Click <strong>Activate license</strong>. The full plugin opens.</li>
 </ol>
-<p>You do this once. It covers OrderPulseX Pro and every other paid plugin in your plan. If you have a key instead, open <strong>I have a license key</strong> and paste it there. See <a href="${P}/license-keys">License keys and websites</a>.</p>
+<p>No license yet? Click <strong>Get a license</strong> and follow the steps: sign up, choose a plan, pay and copy your key.</p>
+<aside data-callout="tip"><p>Do you use several OrderPulseX plugins on one website? The <strong>OrderPulseX Activator</strong>, in the same list of downloads, activates them all at once. You sign in and don’t need to type a key.</p></aside>
 <h2>4. First settings to check</h2>
 <ol>
 <li><a href="${P}/email-delivery">Email delivery</a>: choose how emails are sent, and send yourself a test.</li>
@@ -103,15 +98,16 @@ ${fig('connect-license.webp', 'The OrderPulseX License screen with three steps a
           title: 'Move from the free plugin to Pro',
           excerpt: 'Pro takes over your free settings and history. The free plugin steps aside by itself, so don’t delete it.',
           html: `
-<p>Install and activate Pro while the free plugin is still there. You don’t need to export anything.</p>
-<h2>What happens</h2>
+<p>Install Pro while the free plugin is still there, then <a href="${P}/install-and-connect">activate your license</a>. You don’t need to export anything.</p>
+<aside data-callout="note"><p>Until your license is active, the free plugin keeps looking after your store.</p></aside>
+<h2>What happens when the license is active</h2>
 <ul>
 <li>Pro uses the <strong>same settings, reports and order history</strong>, so everything you set up is already there.</li>
 <li>The free plugin is <strong>switched off and hidden</strong> from the Plugins list. This stops customers from getting the same email twice.</li>
 <li>The OrderPulseX menu now opens Pro.</li>
 </ul>
 <h2>Going back to free</h2>
-<p>Deactivate Pro. If the free plugin is still installed, it switches on again by itself and looks after your store.</p>
+<p>Deactivate Pro in the Plugins list. If the free plugin is still installed, it switches on again by itself and looks after your store.</p>
 <aside data-callout="warning"><p>Don’t delete the free plugin’s files to “clean up”. Both plugins share the same data, and deleting the free plugin can remove your OrderPulseX settings and reports.</p></aside>
 `,
         },
@@ -518,37 +514,41 @@ ${fig('store-holiday.webp', 'The Store holiday settings: what customers can do, 
         {
           slug: 'license-keys',
           title: 'License keys and websites',
-          excerpt: 'Add a second store or a staging copy, move your license to another website, and fix “Not connected”.',
+          excerpt: 'Add a second store or a staging copy, change the key, or move your license to another website.',
           html: `
+<h2>Where to find your key</h2>
+<p>The license key of your plan is under <a href="${ACCOUNT}/stores">Stores &amp; licenses</a> in your account. It starts with <code>rg_lic_</code> and is for your main store.</p>
 <h2>Add another store</h2>
 <ol>
-<li>Install OrderPulseX Pro and the Activator on that store.</li>
-<li>Open <strong>License</strong> under OrderPulseX and click <strong>Connect license</strong>.</li>
+<li>Create a key for that store under <a href="${ACCOUNT}/keys">License keys</a> in your account. It starts with <code>rg_act_</code>.</li>
+<li>Install OrderPulseX Pro on the store, paste the key and click <strong>Activate license</strong>.</li>
 </ol>
-<p>Or create a key under <a href="${ACCOUNT}/keys">License keys</a> in your account and paste it under <strong>I have a license key</strong>. A key is useful when somebody else sets up the store, because they don’t need your password.</p>
 <h2>Staging and development copies</h2>
 <p>Create a staging or development key in your account. These keys are free. They work on localhost or on a subdomain of a store that is already on your plan.</p>
+<h2>Change the key</h2>
+<p>Open <strong>OrderPulseX → My account</strong> and click <strong>Update license key</strong>. The old key is replaced only when the new one works.</p>
 <h2>Move your license to another website</h2>
 <ol>
-<li>On the old website, open <strong>License</strong> and click <strong>Disconnect</strong>. Your orders and settings stay.</li>
-<li>Connect the new website.</li>
+<li>On the old website, open <strong>OrderPulseX → My account</strong> and click <strong>Remove license</strong>. Pro stops working there, and your settings and data stay.</li>
+<li>Activate the license on the new website.</li>
 </ol>
 <p>Can’t open the old website any more? Disconnect it under <a href="${ACCOUNT}/stores">Stores &amp; licenses</a> in your account.</p>
-<h2>When it doesn’t connect</h2>
+<h2>What the license screen tells you</h2>
 <table><thead><tr><th>You see</th><th>What to do</th></tr></thead><tbody>
-<tr><td>Your plan covers fewer sites than you have connected</td><td>Disconnect a website, or choose a bigger plan.</td></tr>
-<tr><td>This site could not reach the license server</td><td>Try again in a minute. If it continues, ask your host to allow connections to api.orderpulsex.com.</td></tr>
-<tr><td>The key of this site is turned off</td><td>Turn it on under License keys in your account, then click <strong>Check license now</strong>.</td></tr>
-<tr><td>This site was copied or moved</td><td>A license belongs to one address. Connect the new address too.</td></tr>
-<tr><td>The license answer is out of date for this site</td><td>Ask your host to correct the server’s clock.</td></tr>
+<tr><td>Your license has ended</td><td>Click <strong>Renew</strong>. See <a href="${P}/renewal-and-expiry">Renewal, and what happens when a license ends</a>.</td></tr>
+<tr><td>This license does not cover this store</td><td>All your websites are in use, or there is no paid plan. Remove a website or choose a bigger plan, then click <strong>Check again</strong>.</td></tr>
+<tr><td>We could not check your license yet</td><td>Click <strong>Check again</strong> in a minute. If it continues, ask your host to allow connections to api.orderpulsex.com.</td></tr>
+<tr><td>The address of this store has changed</td><td>A license belongs to one address. Enter the key once more.</td></tr>
+<tr><td>The OrderPulseX Activator is switched off</td><td>Switch it on in the Plugins list, or enter your key.</td></tr>
 </tbody></table>
+<aside data-callout="note"><p>Did you use the Activator? Then you change or disconnect the license there: <strong>OrderPulseX → License</strong>.</p></aside>
 <aside data-callout="warning"><p>Never post a license key in a forum or a screenshot.</p></aside>
 `,
         },
         {
           slug: 'renewal-and-expiry',
           title: 'Renewal, and what happens when a license ends',
-          excerpt: 'Plans renew automatically unless you turn that off. If a license ends, Pro pauses after 14 days but deletes nothing.',
+          excerpt: 'Plans renew automatically unless you turn that off. If a license ends, Pro switches off after 14 days but deletes nothing.',
           html: `
 <h2>Automatic renewal</h2>
 <p>When you buy a plan, <strong>Renew automatically</strong> is already selected. You can choose <strong>Pay once</strong> instead. With automatic renewal you get an email 15 days before, with the exact amount and date.</p>
@@ -558,21 +558,22 @@ ${fig('store-holiday.webp', 'The Store holiday settings: what customers can do, 
 <ol>
 <li><strong>Before the end</strong>: Pro reminds you in WordPress during the last 14 days.</li>
 <li><strong>The first 14 days after the end</strong>: everything keeps working, so you have time to renew.</li>
-<li><strong>After that, Pro pauses.</strong></li>
+<li><strong>After that, Pro switches off.</strong> Only the license screen is left until you renew.</li>
 </ol>
-<h2>What “paused” means</h2>
+<h2>What stops and what stays</h2>
 <table><thead><tr><th>Stops</th><th>Stays</th></tr></thead><tbody>
-<tr><td>Recovery emails, WhatsApp, SMS and alerts</td><td>Your settings, reports, history and exports</td></tr>
-<tr><td>Customer help box, saved cart and consent box</td><td>Payment links in emails you already sent</td></tr>
-<tr><td>Plugin updates</td><td>A store holiday that is running</td></tr>
+<tr><td>Recovery emails, WhatsApp, SMS and alerts</td><td>Your settings, reports and history, saved on your store</td></tr>
+<tr><td>Customer help box, Pay again, saved cart and consent box</td><td>Payment links in emails you already sent</td></tr>
+<tr><td>All Pro screens and plugin updates</td><td>A store holiday that is running. You can end it at any time</td></tr>
 </tbody></table>
 <p>Nothing is deleted. If the free OrderPulseX plugin is installed, it looks after your store until you renew.</p>
+<aside data-callout="note"><p>If our license server can’t be reached for a while, a store with an active license keeps working.</p></aside>
 <h2>Turn Pro on again</h2>
 <ol>
 <li>Renew under <a href="${ACCOUNT}/plans">Plans</a> in your account.</li>
-<li>In WordPress, click <strong>I have renewed, check now</strong> in the OrderPulseX message.</li>
+<li>In WordPress, open <strong>OrderPulseX Pro</strong> and click <strong>Check again</strong>.</li>
 </ol>
-<p>If it still shows as ended, wait a minute and click again.</p>
+<p>Everything comes back as you left it.</p>
 `,
         },
         {
@@ -594,7 +595,7 @@ ${fig('store-holiday.webp', 'The Store holiday settings: what customers can do, 
 </ol>
 <aside data-callout="warning"><p>Don’t delete the old version first. Deleting the plugin can remove its settings and reports.</p></aside>
 <h2>No updates offered?</h2>
-<p>Updates need a connected, active license. Open <strong>License</strong> under OrderPulseX and click <strong>Check license now</strong>.</p>
+<p>Updates need a connected, active license. Open <strong>OrderPulseX → My account</strong> and click <strong>Check license now</strong>.</p>
 `,
         },
       ],
@@ -620,12 +621,12 @@ ${fig('store-holiday.webp', 'The Store holiday settings: what customers can do, 
 <h2>What goes where</h2>
 <table><thead><tr><th>Goes to</th><th>What</th><th>When</th></tr></thead><tbody>
 <tr><td>Your own email, WhatsApp or SMS provider</td><td>The messages you choose to send</td><td>Only if you set one up</td></tr>
-<tr><td>Our license server, through the Activator</td><td>Your site’s address and language, and the store’s country and currency</td><td>When you connect. After that it checks twice a day whether the license is valid</td></tr>
+<tr><td>Our license server</td><td>Your store’s address, language, country and currency, and the plugin version</td><td>When you activate the license. After that it checks twice a day whether the license is valid</td></tr>
 <tr><td>Our support team</td><td>What you write to us, and version details if you attach them</td><td>Only when you click Send</td></tr>
 <tr><td>Our developers</td><td>Errors inside OrderPulseX itself, without customer details</td><td>Only if you allow it, and only when you click</td></tr>
 </tbody></table>
 <h2>Who can open the screens</h2>
-<p>Administrators can open everything. Shop managers can work with orders, reports and errors, but can’t open Settings or Account.</p>
+<p>Administrators can open everything. Shop managers can work with orders, reports and errors, but can’t open Settings or My account.</p>
 <h2>Deleting the plugin</h2>
 <p>Deleting OrderPulseX Pro removes what it stored. If the free plugin is still installed, the shared settings and reports stay for it. Your WooCommerce orders are never deleted.</p>
 `,
@@ -647,7 +648,7 @@ ${fig('store-holiday.webp', 'The Store holiday settings: what customers can do, 
 <h2>Quick fixes first</h2>
 <ul>
 <li><a href="${P}/email-delivery">Emails don’t arrive</a></li>
-<li><a href="${P}/license-keys">The license doesn’t connect</a></li>
+<li><a href="${P}/license-keys">The license doesn’t work</a></li>
 <li><a href="${FREE}/customer-cannot-pay">A customer can’t pay from the recovery email</a></li>
 <li><a href="${FREE}/background-jobs-run-late">Alerts or emails run late</a></li>
 </ul>
@@ -671,7 +672,7 @@ ${fig('store-holiday.webp', 'The Store holiday settings: what customers can do, 
 <h2>Does Pro change my orders?</h2>
 <p>In two cases. You use a bulk action on the Stuck orders screen, or WooCommerce has recorded a payment for an order that is still marked cancelled, failed or pending. Pro then marks that order as paid and adds a note to it. It never charges anyone.</p>
 <h2>What happens to my data if I stop paying?</h2>
-<p>Nothing is deleted. Pro pauses 14 days after the license ends, and your settings and reports stay. See <a href="${P}/renewal-and-expiry">Renewal, and what happens when a license ends</a>.</p>
+<p>Nothing is deleted. Pro switches off 14 days after the license ends, and your settings and reports are kept for when you renew. See <a href="${P}/renewal-and-expiry">Renewal, and what happens when a license ends</a>.</p>
 <h2>Can I use one license on several websites?</h2>
 <p>Yes, as many as your plan covers. Staging and development copies are free. See <a href="${P}/license-keys">License keys and websites</a>.</p>
 `,
