@@ -1,6 +1,7 @@
 import type { PoolConnection, ResultSetHeader, RowDataPacket } from 'mysql2/promise'
 import { htmlToText } from './html'
 import { orderpulsex } from './seed/orderpulsex'
+import { orderpulsexPro } from './seed/orderpulsex-pro'
 import { nexorax } from './seed/nexorax'
 import { codshieldx } from './seed/codshieldx'
 import { reachx } from './seed/reachx'
@@ -29,7 +30,7 @@ export const seoFor = (key: string) => {
   return s ? { title: s[0], description: s[1], keywords: s[2] } : NO_SEO
 }
 
-export const SEED_PRODUCTS = [orderpulsex, nexorax, codshieldx, reachx]
+export const SEED_PRODUCTS = [orderpulsex, orderpulsexPro, nexorax, codshieldx, reachx]
 
 export type SyncResult = { added: number; updated: number; unchanged: number; skipped: string[]; retired: number }
 

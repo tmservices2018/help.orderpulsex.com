@@ -22,7 +22,6 @@ const PLAN_PLACEHOLDERS: [string, [string, string][]][] = (
     [`{{${code}.monthly}}`, 'Price per month'],
     [`{{${code}.first_year}}`, 'First-year price for new customers'],
     [`{{${code}.sites}}`, 'Number of websites'],
-    [`{{${code}.trial}}`, 'Free trial days'],
   ],
 ])
 

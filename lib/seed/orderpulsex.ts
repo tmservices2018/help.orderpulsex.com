@@ -152,8 +152,15 @@ ${fig('dashboard-store-setup.webp', 'The Store setup card showing the store heal
           html: `
 <p>No. Every feature in the free OrderPulseX plugin works in full, with no monthly cap, no trial period, no quotas and no sign-up.</p>
 <h2>What OrderPulseX Pro adds</h2>
-<p>OrderPulseX Pro is a <strong>separate plugin</strong> with extra features, such as WhatsApp and SMS alerts and follow-up emails. You don’t need it to use anything described in these help articles.</p>
-<aside data-callout="tip"><p>For Pro pricing and details, see <a href="https://orderpulsex.com/pricing">orderpulsex.com/pricing</a>.</p></aside>
+<p>OrderPulseX Pro is a <strong>separate plugin</strong> with extra features. You don’t need it for anything described in the free help articles. Pro is coming soon and adds:</p>
+<ul>
+<li>WhatsApp and SMS messages, for your customers and for you</li>
+<li>Recovery emails at the time you choose, in your own words, with a 2nd and 3rd reminder</li>
+<li>A help box for customers when their payment fails, and a <strong>Pay again</strong> button for cancelled orders</li>
+<li>Stuck orders, store holiday and reports for longer periods with CSV and PDF</li>
+</ul>
+<p>There is no free trial of Pro, because the free plugin has no time limit. Your settings and history come along when you move to Pro.</p>
+<aside data-callout="tip"><p>Read the <a href="/orderpulsex-pro">OrderPulseX Pro guides</a>, or see the plans on <a href="https://orderpulsex.com/pricing">orderpulsex.com/pricing</a>.</p></aside>
 `,
         },
       ],
@@ -739,7 +746,7 @@ ${fig('recovered.webp', 'The Recovered tab: the amount recovered this month and 
 <li>Open <strong>OrderPulseX → Help &amp; support</strong> and copy the <strong>system info</strong>.</li>
 <li>Post your question on the <a href="${FORUM}">WordPress.org support forum</a> and add the system info, so we can answer faster.</li>
 </ol>
-<aside data-callout="warning"><p>Never post passwords or licence keys.</p></aside>
+<aside data-callout="warning"><p>Never post passwords or license keys.</p></aside>
 <p>OrderPulseX is built and maintained by Kelvora Enterprises. Email: <a href="mailto:contact@orderpulsex.com">contact@orderpulsex.com</a></p>
 `,
         },
@@ -767,7 +774,7 @@ ${fig('recovered.webp', 'The Recovered tab: the amount recovered this month and 
 <h2>Background jobs or alarms run late</h2>
 <p>They run as WordPress background jobs, which start when someone visits the site. On quiet sites ask your host to call wp-cron.php every few minutes.</p>
 <h2>Where do I get help?</h2>
-<p>Use the <a href="${FORUM}">WordPress.org support forum</a>. Add the system info from <strong>OrderPulseX → Help &amp; support</strong> to your post so we can answer faster. Never post passwords or licence keys.</p>
+<p>Use the <a href="${FORUM}">WordPress.org support forum</a>. Add the system info from <strong>OrderPulseX → Help &amp; support</strong> to your post so we can answer faster. Never post passwords or license keys.</p>
 <h2>Who makes OrderPulseX?</h2>
 <p>OrderPulseX is built and maintained by Anwarul Haque at Kelvora Enterprises. Website: <a href="https://orderpulsex.com">orderpulsex.com</a> · Company: <a href="https://kelvoraofficial.com">kelvoraofficial.com</a> · Email: <a href="mailto:contact@orderpulsex.com">contact@orderpulsex.com</a></p>
 `,

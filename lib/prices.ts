@@ -5,7 +5,7 @@ import { headers } from 'next/headers'
  * Plan placeholders in articles, the same ones as on orderpulsex.com. Prices, plan names and website counts are set only
  * in the admin panel (Plans and prices); a placeholder always shows the current value, in the reader's currency.
  *
- *   {{pro.yearly}} {{pro.monthly}} {{pro.first_year}} {{pro.name}} {{pro.sites}} {{pro.websites}} {{pro.trial}}
+ *   {{pro.yearly}} {{pro.monthly}} {{pro.first_year}} {{pro.name}} {{pro.sites}} {{pro.websites}}
  *
  * Works for every plan code (free, pro, pro3, agency). An unknown plan code stays visible, so a typo is easy to spot.
  */
