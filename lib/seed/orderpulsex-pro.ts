@@ -9,7 +9,7 @@ const fig = (file: string, alt: string, w: number, h: number, caption = '') =>
   `<figure><a href="/guides/orderpulsex-pro/${file}"><img src="/guides/orderpulsex-pro/${file}" alt="${alt}" width="${w}" height="${h}"></a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`
 
 /**
- * Written from the OrderPulseX Pro plugin (version 1.0.2), which is the source of truth. Menu names match the plugin exactly.
+ * Written from the OrderPulseX Pro plugin (version 1.0, the first public release), which is the source of truth. Menu names match the plugin exactly.
  * Prices are placeholders filled by lib/prices.ts: never type one here. Pro is "coming soon" until the owner puts it on sale.
  */
 export const orderpulsexPro: SeedProduct = {
@@ -79,11 +79,11 @@ ${fig('dashboard.webp', 'The OrderPulseX Pro Dashboard with the side menu, four 
 <p>Until a license is active, OrderPulseX Pro shows only this screen.</p>
 ${fig('connect-license.webp', 'The license screen: a field for the license key on the left, and the steps to get a license on the right', 1512, 749, 'OrderPulseX Pro in the WordPress menu, before a license is active.')}
 <ol>
-<li>Copy your license key from <a href="${ACCOUNT}/stores">Stores &amp; licenses</a> in your account.</li>
+<li>Copy your license key from <a href="${ACCOUNT}/stores">Stores &amp; licenses</a> in your account. You also get it by email after payment.</li>
 <li>In WordPress, open <strong>OrderPulseX Pro</strong> and paste it under <strong>I have a license key</strong>.</li>
 <li>Click <strong>Activate license</strong>. The full plugin opens.</li>
 </ol>
-<p>No license yet? Click <strong>Get a license</strong> and follow the steps: sign up, choose a plan, pay and copy your key.</p>
+<p>No license yet? Click <strong>Get a license</strong>. The page <a href="${ACCOUNT}/get-license">Get your license</a> shows every step, from your account to the download, and where you are.</p>
 <aside data-callout="tip"><p>Do you use several OrderPulseX plugins on one website? The <strong>OrderPulseX Activator</strong>, in the same list of downloads, activates them all at once. You sign in and don’t need to type a key.</p></aside>
 <h2>4. First settings to check</h2>
 <ol>
@@ -234,6 +234,7 @@ ${fig('whatsapp.webp', 'The WhatsApp settings: a recommended service, four steps
 <li>Click <strong>Save and turn on</strong>.</li>
 <li>Under <strong>You (store owner)</strong>, enter your own number with country code and click <strong>Save</strong>. Then click <strong>Send a test to me</strong>.</li>
 </ol>
+<aside data-callout="note"><p>Right after you activate your license, the guide can take a few minutes to appear. Until then you see a link to the provider’s official page.</p></aside>
 <h2>Services you can use</h2>
 <table><thead><tr><th>WhatsApp</th><th>SMS</th></tr></thead><tbody>
 <tr><td>WhatsApp Cloud API (Meta), Twilio, Gupshup, Interakt, AiSensy, WATI</td><td>Twilio, MSG91, Vonage, Fast2SMS, Textlocal</td></tr>
@@ -381,7 +382,7 @@ ${fig('orders.webp', 'The Failed orders screen with tabs, four figures, date fil
 <tr><td><strong>Messages sent</strong></td><td>Every message and its result.</td><td>See <a href="${P}/messages-sent">Messages sent</a>.</td></tr>
 </tbody></table>
 <h2>Work on the best chances first</h2>
-<p><strong>Sort: Priority</strong> puts the orders you are most likely to win back at the top. It looks at the order value, whether the customer has bought before, how fresh the order is and whether a reminder was sent. Click it to sort by newest instead.</p>
+<p><strong>Sort: Priority</strong> puts the orders you are most likely to win back at the top. It looks at the order value, whether the customer has bought before, how fresh the order is and whether a reminder was sent. Click <strong>Sort: Newest</strong> to go back to the newest first.</p>
 <h2>Find an order</h2>
 <p>Choose a period from <strong>Today</strong> to <strong>All (2 years)</strong>, or open <strong>More filters</strong> for dates, payment gateway, order number, name, email or phone.</p>
 <h2>COD statuses</h2>
@@ -621,7 +622,7 @@ ${fig('store-holiday.webp', 'The Store holiday settings: what customers can do, 
 <h2>What goes where</h2>
 <table><thead><tr><th>Goes to</th><th>What</th><th>When</th></tr></thead><tbody>
 <tr><td>Your own email, WhatsApp or SMS provider</td><td>The messages you choose to send</td><td>Only if you set one up</td></tr>
-<tr><td>Our license server</td><td>Your store’s address, language, country and currency, and the plugin version</td><td>When you activate the license. After that it checks twice a day whether the license is valid</td></tr>
+<tr><td>Our license server</td><td>Your store’s address, language, country and currency, and which version and copy of the plugin you use</td><td>When you activate the license. After that Pro checks regularly whether the license is valid, and fetches the setup guides and tips shown in your settings</td></tr>
 <tr><td>Our support team</td><td>What you write to us, and version details if you attach them</td><td>Only when you click Send</td></tr>
 <tr><td>Our developers</td><td>Errors inside OrderPulseX itself, without customer details</td><td>Only if you allow it, and only when you click</td></tr>
 </tbody></table>

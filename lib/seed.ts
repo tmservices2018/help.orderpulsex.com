@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import type { PoolConnection, ResultSetHeader, RowDataPacket } from 'mysql2/promise'
 import { htmlToText } from './html'
 import { orderpulsex } from './seed/orderpulsex'
@@ -32,6 +33,9 @@ export const seoFor = (key: string) => {
 
 export const SEED_PRODUCTS = [orderpulsex, orderpulsexPro, nexorax, codshieldx, reachx]
 
+/** Changes whenever a built-in product, article or SEO text changes. */
+export const contentVersion = () => createHash('sha256').update(JSON.stringify([SEED_PRODUCTS, SEO])).digest('hex').slice(0, 32)
+
 export type SyncResult = { added: number; updated: number; unchanged: number; skipped: string[]; retired: number }
 
 type Row = RowDataPacket & Record<string, unknown>
@@ -46,19 +50,28 @@ export async function syncContent(conn: PoolConnection, { force = false } = {}):
   const [[maxSort]] = await conn.query<Row[]>('SELECT COALESCE(MAX(sort), -1) AS n FROM products')
   let nextSort = Number(maxSort.n) + 1
 
+  let before = -1 // position of the product before this one in our own order
   for (const p of SEED_PRODUCTS) {
-    const [[prod]] = await conn.query<Row[]>('SELECT id, edited_in_admin FROM products WHERE slug = ?', [p.slug])
+    const [[prod]] = await conn.query<Row[]>('SELECT id, edited_in_admin, sort FROM products WHERE slug = ?', [p.slug])
     const ps = seoFor(p.slug)
     let productId: number
     if (!prod) {
+      let sort = nextSort++
+      if (before >= 0 && before + 1 < sort) {
+        // a new product between existing ones: the ones after it move down
+        sort = before + 1
+        await conn.query('UPDATE products SET sort = sort + 1 WHERE sort >= ?', [sort])
+      }
+      before = sort
       const [res] = await conn.query<ResultSetHeader>(
         `INSERT INTO products (slug, name, tagline, description, platform, accent, status, website_url, sort, meta_title, meta_description, keywords)
          VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
-        [p.slug, p.name, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, nextSort++, ps.title, ps.description, ps.keywords],
+        [p.slug, p.name, p.tagline, p.description, p.platform, p.accent, p.status, p.website_url, sort, ps.title, ps.description, ps.keywords],
       )
       productId = res.insertId
     } else {
       productId = Number(prod.id)
+      before = Number(prod.sort)
       if (!prod.edited_in_admin || force) {
         await conn.query(
           'UPDATE products SET name=?, tagline=?, description=?, platform=?, accent=?, status=?, website_url=?, meta_title=?, meta_description=?, keywords=? WHERE id=?',
