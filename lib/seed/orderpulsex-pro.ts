@@ -280,15 +280,15 @@ ${fig('whatsapp.webp', 'The WhatsApp settings: a recommended service, four steps
           title: 'Ask for a mobile and WhatsApp number at checkout',
           excerpt: 'Choose which number customers must give, and reach them from an order with one click on WhatsApp or Call.',
           html: `
-<p>With a phone number you can reach a customer quickly when a payment fails or a delivery needs a question answered. This is part of OrderPulseX Pro from version 1.0.2. It is off until you turn it on.</p>
+<p>With a phone number you can reach a customer quickly when a payment fails or a delivery needs a question answered. OrderPulseX Pro asks for it together with the shipping details, right below the address. It is off until you turn it on. This article describes version 1.0.3 or newer.</p>
 <h2>Turn it on</h2>
 <ol>
 <li>Go to <strong>OrderPulseX → Settings → Your store → Phone &amp; WhatsApp at checkout</strong>.</li>
-<li>Tick <strong>Ask for these numbers at checkout</strong>.</li>
+<li>Tick <strong>Ask for these numbers with the shipping details</strong>.</li>
 <li>Under <strong>What must the customer give?</strong>, choose one card.</li>
 <li>Click <strong>Save</strong>, then place one test order in your store.</li>
 </ol>
-${fig('phone-whatsapp-settings.webp', 'Phone and WhatsApp at checkout settings with six choices', 1124, 996)}
+${fig('phone-whatsapp-settings.webp', 'Phone and WhatsApp at checkout settings with six choices', 1124, 1056)}
 <h2>The choices</h2>
 <table><thead><tr><th>Choice</th><th>What the customer sees</th></tr></thead><tbody>
 <tr><td>Mobile required</td><td>Both fields. Only the mobile number must be filled in. Recommended for most stores.</td></tr>
@@ -298,7 +298,11 @@ ${fig('phone-whatsapp-settings.webp', 'Phone and WhatsApp at checkout settings w
 <tr><td>Both optional</td><td>Both fields, and nobody is stopped from ordering.</td></tr>
 <tr><td>Mobile only, required</td><td>No WhatsApp field.</td></tr>
 </tbody></table>
-<p>Customers whose WhatsApp is on the same number tick <strong>My WhatsApp is on the same mobile number</strong> and don’t type it twice. You can change this text and the name of the WhatsApp field, or reset them to the default.</p>
+<p>Customers whose WhatsApp is on the same number tick <strong>WhatsApp is on the same mobile number</strong> and don’t type it twice. You can change this text and the name of the WhatsApp field, or reset them to the default.</p>
+${fig('shipping-details-numbers.webp', 'Shipping address form with a phone and a WhatsApp number', 1184, 1010)}
+<h2>When the order goes to someone else</h2>
+<p>If the customer ships to a different address, that form asks for the mobile and WhatsApp number of the person who receives the delivery. The same choice applies there. The order page then shows <strong>WhatsApp</strong> and <strong>Call</strong> for both people.</p>
+<p>Customers with an account can change their numbers under <strong>My account → Addresses</strong>.</p>
 <h2>Contact a customer from an order</h2>
 <p>Failed, not completed, stuck and cash on delivery orders show a <strong>WhatsApp</strong> and a <strong>Call</strong> button. They are also in the OrderPulseX box on the order page.</p>
 ${fig('order-contact-buttons.webp', 'A failed order with WhatsApp and Call buttons', 1656, 424)}
@@ -309,7 +313,7 @@ ${fig('order-contact-buttons.webp', 'A failed order with WhatsApp and Call butto
 <li>If another plugin already added a WhatsApp field to your checkout, it is used and not added twice. If you still see two, choose <strong>Mobile only, required</strong>.</li>
 <li>Automatic WhatsApp messages go to the WhatsApp number, and SMS to the mobile number. If the customer gave only one, it is used for both.</li>
 <li>Automatic messages still need the customer’s agreement. See <a href="${P}/customer-consent">Customer consent</a>.</li>
-<li>You can correct the WhatsApp number on the order page, next to the billing phone.</li>
+<li>You can correct the WhatsApp numbers on the order page, in the billing and the shipping details.</li>
 <li>Express buttons such as Apple Pay can skip checkout fields. Test them after you turn this on.</li>
 <li>It works with the classic checkout and, from WooCommerce 8.9, with the block checkout. The “same number” box in the block checkout needs WooCommerce 9.9.</li>
 </ul>
