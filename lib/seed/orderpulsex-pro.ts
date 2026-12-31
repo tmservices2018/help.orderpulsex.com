@@ -1,4 +1,6 @@
 import type { SeedProduct } from '../seed'
+import { allFeatures, checks, ordersExtra, recoverExtra, storeExtra } from './pro-features'
+import { proSetup } from './pro-setup'
 
 const P = '/orderpulsex-pro'
 const FREE = '/orderpulsex'
@@ -50,7 +52,7 @@ ${fig('dashboard.webp', 'The OrderPulseX Pro Dashboard with the side menu, four 
 <tr><td><a href="${P}/get-support">Email support</a></td><td>Write to us from inside WordPress and follow the answer there.</td></tr>
 </tbody></table>
 <h2>Nothing is locked</h2>
-<p>OrderPulseX Pro needs an active license. Every paid plan has every Pro feature. Plans differ only in how many websites they cover. See <a href="${P}/plans-and-prices">Plans and prices</a>.</p>
+<p>OrderPulseX Pro needs an active license. Every paid plan has every Pro feature. Plans differ only in how many websites they cover. See <a href="${P}/all-features">the full list of features</a> and <a href="${P}/plans-and-prices">Plans and prices</a>.</p>
 <h2>Your data stays with you</h2>
 <p>Customer names, emails, phone numbers and orders stay on your own store. See <a href="${P}/privacy">Privacy</a>.</p>
 `,
@@ -111,6 +113,7 @@ ${fig('connect-license.webp', 'The license screen: a field for the license key o
 <aside data-callout="warning"><p>Don’t delete the free plugin’s files to “clean up”. Both plugins share the same data, and deleting the free plugin can remove your OrderPulseX settings and reports.</p></aside>
 `,
         },
+        allFeatures,
       ],
     },
     {
@@ -210,6 +213,7 @@ ${fig('pay-again-settings.webp', 'The Pay again settings: which cancelled orders
 </ul>
 `,
         },
+        ...recoverExtra,
       ],
     },
     {
@@ -236,10 +240,23 @@ ${fig('whatsapp.webp', 'The WhatsApp settings: a recommended service, four steps
 </ol>
 <aside data-callout="note"><p>Right after you activate your license, the guide can take a few minutes to appear. Until then you see a link to the provider’s official page.</p></aside>
 <h2>Services you can use</h2>
-<table><thead><tr><th>WhatsApp</th><th>SMS</th></tr></thead><tbody>
-<tr><td>WhatsApp Cloud API (Meta), Twilio, Gupshup, Interakt, AiSensy, WATI</td><td>Twilio, MSG91, Vonage, Fast2SMS, Textlocal</td></tr>
-<tr><td colspan="2"><strong>Any provider (webhook)</strong>: connects other services, for example through Zapier, Make or n8n</td></tr>
+<table><thead><tr><th>WhatsApp</th><th>Good for</th></tr></thead><tbody>
+<tr><td><a href="${P}/setup-whatsapp-meta">WhatsApp Cloud API (Meta)</a></td><td>No monthly fee on top. More steps to set up.</td></tr>
+<tr><td><a href="${P}/setup-whatsapp-twilio">Twilio</a></td><td>Most countries. Quick to try with a test number.</td></tr>
+<tr><td><a href="${P}/setup-whatsapp-gupshup">Gupshup</a></td><td>India. Guides you through Meta’s approval.</td></tr>
+<tr><td><a href="${P}/setup-whatsapp-interakt">Interakt</a></td><td>Small shops in India, with a shared inbox.</td></tr>
+<tr><td><a href="${P}/setup-whatsapp-aisensy">AiSensy</a></td><td>India, if you also send campaigns.</td></tr>
+<tr><td><a href="${P}/setup-whatsapp-wati">WATI</a></td><td>Teams that answer customers together.</td></tr>
+<tr><td><a href="${P}/setup-whatsapp-webhook">Any other service (webhook)</a></td><td>Through Zapier, Make, n8n or your own script.</td></tr>
 </tbody></table>
+<table><thead><tr><th>SMS</th><th>Good for</th></tr></thead><tbody>
+<tr><td><a href="${P}/setup-sms-twilio">Twilio</a></td><td>Most countries.</td></tr>
+<tr><td><a href="${P}/setup-sms-vonage">Vonage</a></td><td>Many countries, with your store’s name as the sender where allowed.</td></tr>
+<tr><td><a href="${P}/setup-sms-msg91">MSG91</a></td><td>India.</td></tr>
+<tr><td><a href="${P}/setup-sms-fast2sms">Fast2SMS</a></td><td>India.</td></tr>
+<tr><td><a href="${P}/setup-sms-webhook">Any other service (webhook)</a></td><td>Through Zapier, Make, n8n or your own script.</td></tr>
+</tbody></table>
+<p>Textlocal ended its service in 2025. See <a href="${P}/textlocal-closed">what to use instead</a>.</p>
 <h2>Who receives it, and when</h2>
 <ul>
 <li><strong>Customer</strong>: a message with the link to finish paying, sent to the phone number on the order.</li>
@@ -249,6 +266,7 @@ ${fig('whatsapp.webp', 'The WhatsApp settings: a recommended service, four steps
 <aside data-callout="warning"><p>By default, WhatsApp and SMS go only to customers who ticked the box at checkout. See <a href="${P}/customer-consent">Customer consent</a>.</p></aside>
 <h2>Message templates</h2>
 <p>WhatsApp only allows <strong>approved templates</strong> for messages a business starts. In India, SMS also needs a DLT-registered sender and template. With Meta, MSG91, Gupshup, Interakt, AiSensy, WATI and Fast2SMS, enter the approved template name or ID in the <strong>Message / template</strong> box instead of a text.</p>
+<p>Copy our ready-made texts: <a href="${P}/message-templates">Message templates</a> for WhatsApp, and <a href="${P}/sms-dlt-india">SMS in India: DLT registration</a>.</p>
 <h2>A message didn’t arrive?</h2>
 <ul>
 <li>Open <a href="${P}/messages-sent">Orders → Messages sent</a>. A failed message can be retried there.</li>
@@ -306,7 +324,8 @@ ${fig('whatsapp.webp', 'The WhatsApp settings: a recommended service, four steps
 <li>whether you want to be reminded if it stays quiet,</li>
 <li>where it reaches you: email, WordPress dashboard, WhatsApp or SMS.</li>
 </ul>
-<aside data-callout="note"><p>For the sales alarm on WhatsApp or SMS you need a provider that can send plain text: Twilio, Vonage, Textlocal or a webhook.</p></aside>
+<aside data-callout="note"><p>For the sales alarm on WhatsApp or SMS you need a provider that can send plain text: Twilio, Vonage or a webhook.</p></aside>
+<p>Step by step: <a href="${P}/sales-alarm">Set up the sales alarm</a>.</p>
 <h2>WhatsApp and SMS alerts</h2>
 <p>You can also get failed-payment alerts on your phone. See <a href="${P}/whatsapp-and-sms">Set up WhatsApp and SMS</a>.</p>
 `,
@@ -325,11 +344,23 @@ ${fig('whatsapp.webp', 'The WhatsApp settings: a recommended service, four steps
 <li><strong>A provider’s API key</strong> (recommended): SendGrid, Brevo, Postmark or Mailgun.</li>
 <li><strong>An SMTP server</strong>: Amazon SES, Google, Microsoft 365, Zoho or your own host.</li>
 </ul></li>
-<li>Pick your service and follow the steps beside it, then paste your key or login.</li>
+<li>Pick your service and follow its guide from the table below, then paste your key or login.</li>
 <li>Enter a <strong>From email</strong> that is verified with that provider.</li>
 <li>Click <strong>Save</strong>, then <strong>Send test email</strong>.</li>
 </ol>
 <p>This is only for emails that OrderPulseX sends. Your store’s other emails are not changed.</p>
+<h2>Choose your email service</h2>
+<table><thead><tr><th>Service</th><th>Good for</th></tr></thead><tbody>
+<tr><td><a href="${P}/setup-email-brevo">Brevo</a></td><td>Small stores: 300 free emails a day</td></tr>
+<tr><td><a href="${P}/setup-email-sendgrid">SendGrid</a></td><td>Growing stores. Free for the first 60 days.</td></tr>
+<tr><td><a href="${P}/setup-email-postmark">Postmark</a></td><td>Fast delivery of alerts and reminders</td></tr>
+<tr><td><a href="${P}/setup-email-mailgun">Mailgun</a></td><td>Many emails. 100 free a day.</td></tr>
+<tr><td><a href="${P}/setup-email-amazon-ses">Amazon SES</a></td><td>Very many emails at a low price. The most technical one.</td></tr>
+<tr><td><a href="${P}/setup-email-gmail">Gmail or Google Workspace</a></td><td>A small store that already uses a Google mailbox</td></tr>
+<tr><td><a href="${P}/setup-email-microsoft-365">Microsoft 365</a></td><td>Only if you must. Microsoft is ending this sign-in.</td></tr>
+<tr><td><a href="${P}/setup-email-smtp">Zoho, your host or any SMTP server</a></td><td>A mailbox you already have</td></tr>
+</tbody></table>
+<p>The free limits are from December 2026 and are set by each service.</p>
 <h2>Signature</h2>
 <p>Under <strong>Email signature</strong> you choose how every email to your customers is signed. You can use bold text, a link or your phone number.</p>
 <h2>An email failed?</h2>
@@ -360,6 +391,7 @@ ${fig('messages-sent.webp', 'Messages sent: a chart of the last 14 days, filters
         },
       ],
     },
+    ...proSetup,
     {
       slug: 'orders-reports',
       name: 'Orders and reports',
@@ -433,8 +465,10 @@ ${fig('stuck-orders-setting.webp', 'The Stuck order alerts setting: flag an On h
 <p>They are brought up to date when you open the page. If you changed many orders at once, click <strong>Recount now</strong>. Your orders are not changed.</p>
 `,
         },
+        ...ordersExtra,
       ],
     },
+    checks,
     {
       slug: 'your-store',
       name: 'Your store',
@@ -484,6 +518,7 @@ ${fig('store-holiday.webp', 'The Store holiday settings: what customers can do, 
 <p>Not happy with the result? Click <strong>Reset to default</strong> on the page.</p>
 `,
         },
+        ...storeExtra,
       ],
     },
     {
