@@ -1,7 +1,11 @@
+import { proSetupSeo } from './pro-setup'
+import { proFeatureSeo } from './pro-features'
+
 /**
  * SEO title (under 60 characters), meta description (about 150 to 160) and focus keywords for every built-in page.
  * Keys: 'product', 'product/category/slug' or 'product/article-slug'. Titles are used as written, without a suffix.
  */
+
 export const SEO: Record<string, [title: string, description: string, keywords: string]> = {
   /* ---------------- OrderPulseX ---------------- */
   orderpulsex: [
@@ -562,4 +566,6 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
     'Answers about a free trial of OrderPulseX Pro, the free plugin, WhatsApp and SMS costs, double payments, licenses on several websites and your data.',
     'OrderPulseX Pro FAQ, OrderPulseX Pro free trial',
   ],
+  ...proFeatureSeo,
+  ...proSetupSeo,
 }
