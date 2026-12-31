@@ -50,6 +50,7 @@ export const allFeatures: Article = {
 <h2>Your store and your team</h2>
 <table><thead><tr><th>Feature</th><th>Where</th></tr></thead><tbody>
 <tr><td><a href="${P}/store-holiday">Store holiday</a></td><td>Settings → Your store</td></tr>
+<tr><td><a href="${P}/phone-and-whatsapp-at-checkout">Mobile and WhatsApp number at checkout, WhatsApp and Call buttons on orders</a></td><td>Settings → Your store → Phone &amp; WhatsApp at checkout</td></tr>
 <tr><td><a href="${P}/customer-consent">Customer consent at checkout</a></td><td>Settings → Your store → Customer consent</td></tr>
 <tr><td><a href="${P}/colours-and-style">Colors, help box design and admin look</a></td><td>Settings → Display</td></tr>
 <tr><td><a href="${P}/team-access">What store managers can see and do</a></td><td>WordPress → Users</td></tr>
