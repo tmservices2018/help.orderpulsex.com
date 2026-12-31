@@ -1,7 +1,7 @@
 import 'server-only'
 import mysql from 'mysql2/promise'
 import bcrypt from 'bcryptjs'
-import { syncContent } from './seed'
+import { syncContent, contentVersion } from './seed'
 
 /**
  * Tables are created on first start, so a fresh, empty MySQL database is all that is needed.
@@ -201,6 +201,31 @@ async function migrate() {
     } finally {
       conn.release()
     }
+  } else if (process.env.SEED_CONTENT !== 'false') await syncAfterUpdate(p)
+}
+
+/**
+ * First start after a deployment that brought other built-in articles: the same as pressing Admin → Built-in articles →
+ * "Update built-in articles", so anything edited in the admin is left alone. Runs once per set of articles. If it fails,
+ * the site opens with the articles it has, and the button is still there.
+ */
+async function syncAfterUpdate(p: mysql.Pool) {
+  const version = contentVersion()
+  let conn: mysql.PoolConnection | undefined
+  try {
+    conn = await p.getConnection()
+    const [[have]] = (await conn.query("SELECT value FROM settings WHERE name = 'seed_version'")) as unknown as [{ value: string }[]]
+    if (have?.value === version) return
+    await conn.beginTransaction()
+    const r = await syncContent(conn)
+    await conn.query("INSERT INTO settings (name, value) VALUES ('seed_version', ?) ON DUPLICATE KEY UPDATE value = VALUES(value)", [version])
+    await conn.commit()
+    console.log(`Built-in articles: ${r.added} added, ${r.updated} updated, ${r.skipped.length} edited in the admin and left alone`)
+  } catch (e) {
+    await conn?.rollback().catch(() => {})
+    console.error('Built-in articles not updated:', e instanceof Error ? e.message : e)
+  } finally {
+    conn?.release()
   }
 }
 

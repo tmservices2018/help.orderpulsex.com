@@ -42,7 +42,7 @@ export default async function BuiltInPage({ searchParams }: { searchParams: Prom
 
       <div className="panel panel-pad" style={{ marginBottom: 20 }}>
         <h2 style={{ marginTop: 0 }}>Update built-in articles</h2>
-        <p>After the help centre is updated, press this once to bring the built-in articles up to date. It:</p>
+        <p>This happens by itself after the help centre is updated. Press the button if you want to do it again. It:</p>
         <ul>
           <li>adds new articles and categories,</li>
           <li>updates built-in articles whose text has changed,</li>
