@@ -486,6 +486,11 @@ export const SEO: Record<string, [title: string, description: string, keywords: 
     'Connect Meta, Twilio, MSG91 or another provider and send WhatsApp or SMS when a WooCommerce payment fails. Choose who gets it and when, then send a test.',
     'WooCommerce WhatsApp notification, WooCommerce SMS, failed payment WhatsApp',
   ],
+  'orderpulsex-pro/phone-and-whatsapp-at-checkout': [
+    'Require a Phone or WhatsApp Number at WooCommerce Checkout',
+    'Ask for a mobile and WhatsApp number at the WooCommerce checkout, choose which one is required, and contact customers from an order with one click.',
+    'WooCommerce WhatsApp number field, require phone number checkout',
+  ],
   'orderpulsex-pro/customer-consent': [
     'WhatsApp and SMS Consent at WooCommerce Checkout',
     'Add an unticked consent box to the WooCommerce checkout, so only customers who agree get WhatsApp and SMS. Their answer and the time are saved on the order.',

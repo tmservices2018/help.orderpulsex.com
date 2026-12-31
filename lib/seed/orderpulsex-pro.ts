@@ -276,6 +276,46 @@ ${fig('whatsapp.webp', 'The WhatsApp settings: a recommended service, four steps
 `,
         },
         {
+          slug: 'phone-and-whatsapp-at-checkout',
+          title: 'Ask for a mobile and WhatsApp number at checkout',
+          excerpt: 'Choose which number customers must give, and reach them from an order with one click on WhatsApp or Call.',
+          html: `
+<p>With a phone number you can reach a customer quickly when a payment fails or a delivery needs a question answered. This is part of OrderPulseX Pro from version 1.0.2. It is off until you turn it on.</p>
+<h2>Turn it on</h2>
+<ol>
+<li>Go to <strong>OrderPulseX → Settings → Your store → Phone &amp; WhatsApp at checkout</strong>.</li>
+<li>Tick <strong>Ask for these numbers at checkout</strong>.</li>
+<li>Under <strong>What must the customer give?</strong>, choose one card.</li>
+<li>Click <strong>Save</strong>, then place one test order in your store.</li>
+</ol>
+${fig('phone-whatsapp-settings.webp', 'Phone and WhatsApp at checkout settings with six choices', 1124, 996)}
+<h2>The choices</h2>
+<table><thead><tr><th>Choice</th><th>What the customer sees</th></tr></thead><tbody>
+<tr><td>Mobile required</td><td>Both fields. Only the mobile number must be filled in. Recommended for most stores.</td></tr>
+<tr><td>WhatsApp required</td><td>Both fields. Only the WhatsApp number must be filled in.</td></tr>
+<tr><td>Both required</td><td>Both fields must be filled in.</td></tr>
+<tr><td>At least one of the two</td><td>The customer picks which number to give, but cannot order without one.</td></tr>
+<tr><td>Both optional</td><td>Both fields, and nobody is stopped from ordering.</td></tr>
+<tr><td>Mobile only, required</td><td>No WhatsApp field.</td></tr>
+</tbody></table>
+<p>Customers whose WhatsApp is on the same number tick <strong>My WhatsApp is on the same mobile number</strong> and don’t type it twice. You can change this text and the name of the WhatsApp field, or reset them to the default.</p>
+<h2>Contact a customer from an order</h2>
+<p>Failed, not completed, stuck and cash on delivery orders show a <strong>WhatsApp</strong> and a <strong>Call</strong> button. They are also in the OrderPulseX box on the order page.</p>
+${fig('order-contact-buttons.webp', 'A failed order with WhatsApp and Call buttons', 1656, 424)}
+<p>WhatsApp opens with your own message already typed. Nothing is sent until you press Send. Change the text under <strong>Your quick WhatsApp message</strong>. <code>{pay_link}</code> adds the link to finish an unpaid order.</p>
+<h2>Good to know</h2>
+<ul>
+<li>While this is on, your choice here decides whether the mobile field is required, instead of WooCommerce’s own setting. Switch it off and your checkout is as it was before.</li>
+<li>If another plugin already added a WhatsApp field to your checkout, it is used and not added twice. If you still see two, choose <strong>Mobile only, required</strong>.</li>
+<li>Automatic WhatsApp messages go to the WhatsApp number, and SMS to the mobile number. If the customer gave only one, it is used for both.</li>
+<li>Automatic messages still need the customer’s agreement. See <a href="${P}/customer-consent">Customer consent</a>.</li>
+<li>You can correct the WhatsApp number on the order page, next to the billing phone.</li>
+<li>Express buttons such as Apple Pay can skip checkout fields. Test them after you turn this on.</li>
+<li>It works with the classic checkout and, from WooCommerce 8.9, with the block checkout. The “same number” box in the block checkout needs WooCommerce 9.9.</li>
+</ul>
+`,
+        },
+        {
           slug: 'customer-consent',
           title: 'Customer consent for WhatsApp and SMS',
           excerpt: 'An unticked box at checkout asks customers whether they want messages. Only those who tick it get WhatsApp or SMS.',
