@@ -9,6 +9,7 @@ import { articlesInCategory, featuredArticles, getProduct, listCategories, produ
 import { ProductSlider } from '@/components/ProductSlider'
 import { DownloadButton } from '@/components/DownloadButton'
 import { breadcrumbs, ldJson, ORGANIZATION, pageMeta } from '@/lib/seo'
+import { relFor } from '@/lib/links'
 import { SITE } from '@/lib/site'
 
 type Props = { params: Promise<{ product: string }> }
@@ -53,10 +54,10 @@ export default async function ProductPage({ params }: Props) {
               <p className="lead">{product.description || product.tagline}</p>
               {product.download_url && (
                 <p className="hero-actions">
-                  <a className="btn btn-primary" href={product.download_url} {...(product.download_url.startsWith('/uploads/') ? { download: '' } : { target: '_blank', rel: 'noopener' })}>
+                  <a className="btn btn-primary" href={product.download_url} {...(product.download_url.startsWith('/uploads/') ? { download: '' } : { target: '_blank', rel: relFor(product.download_url, 'noopener') })}>
                     <Icon name="download" size={16} /> {product.download_label || `Download ${product.name}`}
                   </a>
-                  {product.website_url && <a className="btn" href={product.website_url}>About {product.name} <Icon name="external" size={14} /></a>}
+                  {product.website_url && <a className="btn" href={product.website_url} rel={relFor(product.website_url)}>About {product.name} <Icon name="external" size={14} /></a>}
                 </p>
               )}
             </div>
@@ -78,7 +79,7 @@ export default async function ProductPage({ params }: Props) {
             <h2>Guides for {product.name} are on the way</h2>
             <p className="muted">We are writing the documentation now. In the meantime, our support team is happy to help.</p>
             {product.website_url && (
-              <a className="btn" href={product.website_url}>About {product.name} <Icon name="external" size={14} /></a>
+              <a className="btn" href={product.website_url} rel={relFor(product.website_url)}>About {product.name} <Icon name="external" size={14} /></a>
             )}
           </div>
         ) : (

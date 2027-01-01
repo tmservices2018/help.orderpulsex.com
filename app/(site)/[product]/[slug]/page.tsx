@@ -7,6 +7,7 @@ import { Icon } from '@/components/Icon'
 import { DownloadButton } from '@/components/DownloadButton'
 import { articlesInCategory, getArticle, getProduct, listCategories, relatedArticles } from '@/lib/content'
 import { readingMinutes, withHeadingIds } from '@/lib/html'
+import { withNofollow } from '@/lib/links'
 import { formatDate, SITE } from '@/lib/site'
 import { breadcrumbs, faqFromHtml, iso, ldJson, ORGANIZATION, pageMeta } from '@/lib/seo'
 import { getSettings } from '@/lib/settings'
@@ -44,7 +45,7 @@ export default async function ArticlePage({ params }: Props) {
   const categories = (await listCategories(product.id)).filter((c) => c.article_count)
   const category = categories.find((c) => c.id === article.category_id)
   const [siblings, related, settings] = await Promise.all([category ? articlesInCategory(category.id) : [], relatedArticles(article), getSettings()])
-  const { html, toc } = withHeadingIds(article.body_html)
+  const { html, toc } = withHeadingIds(withNofollow(article.body_html))
   const url = `${SITE.url}/${product.slug}/${article.slug}`
 
   // Previous and next article across the whole product, in the order the side menu shows them.

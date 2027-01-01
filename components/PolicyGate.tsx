@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { relFor } from '@/lib/links'
 
 type Props = {
   version: string
@@ -95,7 +96,7 @@ export function PolicyGate({ version, title, text, links, button, headScripts, b
         {links.length > 0 && (
           <ul className="gate-links">
             {links.map((l) => (
-              <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a></li>
+              <li key={l.href}><a href={l.href} target="_blank" rel={relFor(l.href, 'noreferrer')}>{l.label} ↗</a></li>
             ))}
           </ul>
         )}
