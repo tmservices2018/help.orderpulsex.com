@@ -11,7 +11,7 @@ const fig = (file: string, alt: string, w: number, h: number, caption = '') =>
   `<figure><a href="/guides/orderpulsex-pro/${file}"><img src="/guides/orderpulsex-pro/${file}" alt="${alt}" width="${w}" height="${h}"></a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`
 
 /**
- * Written from the OrderPulseX Pro plugin (version 1.0, the first public release), which is the source of truth. Menu names match the plugin exactly.
+ * Written from the OrderPulseX Pro plugin (version 1.0.0, the first public release), which is the source of truth. Menu names match the plugin exactly.
  * Prices are placeholders filled by lib/prices.ts: never type one here. Pro is "coming soon" until the owner puts it on sale.
  */
 export const orderpulsexPro: SeedProduct = {
