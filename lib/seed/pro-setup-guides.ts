@@ -165,7 +165,7 @@ export const GUIDES: Guide[] = [
     intro: 'WATI adds a shared inbox for your team to WhatsApp.',
     time: 'About 20 minutes once your WhatsApp number is connected in WATI.',
     cost: 'You pay WATI’s plan plus the message fees.',
-    needs: ['A WATI account with a connected WhatsApp number', 'A plan with API access. Ask WATI if you don’t see “API Tokens”.', 'OrderPulseX Pro 1.0.1 or newer if your endpoint ends with a number'],
+    needs: ['A WATI account with a connected WhatsApp number', 'A plan with API access. Ask WATI if you don’t see “API Tokens”.'],
     steps: [
       ['Create the message templates', TWO + ' In WATI open “Campaign”, “Template Messages”, “Your Templates” and press “New Template Message”. Write the variables as numbers: {{1}}, {{2}}, {{3}} and {{4}}. Names such as {{name}} stay empty. Choose Utility and press “Save and submit”.', ['WATI: create a template', 'https://support.wati.io/en/articles/11462953-how-to-create-your-first-template-message']],
       ['Generate an API token', 'Open “Connectors” and then “API Tokens”. Press “Generate new token”, choose how long it is valid and select the permissions. Copy the token now, because WATI shows it only once. Note the expiry date: messages stop on that day until you paste a new token.', ['WATI: token and endpoint', 'https://support.wati.io/en/articles/11463227-how-to-generate-an-api-token-and-find-your-api-endpoint-url-in-wati']],
@@ -174,7 +174,7 @@ export const GUIDES: Guide[] = [
     ],
     paste: [['API endpoint', 'The address from step 3 with the number, for example live-mt-server.wati.io/12345'], ['Access token', 'The token from step 2'], ['Customer → Message / template', 'The name of your customer template'], ['You → Message / template', 'The name of your owner template']],
     test: 'Enter your own number under “You (store owner)”, press “Save” and then “Send a test to me”. The message also appears in WATI’s inbox.',
-    fix: [['“The endpoint must end in .wati.io”', 'Update OrderPulseX Pro to 1.0.1 or newer. Older versions refuse an endpoint with a number at the end.'], ['401 or 403', 'The token has expired or lacks a permission. Generate a new one.'], ['The message arrives with gaps', 'The template uses names as variables. Use {{1}} to {{4}}.'], ['Template not found', 'Create templates in WATI, not in WhatsApp Manager.']],
+    fix: [['“The endpoint must end in .wati.io”', 'Copy the endpoint exactly as WATI shows it, for example live-mt-server.wati.io/12345. If the message stays, update OrderPulseX Pro.'], ['401 or 403', 'The token has expired or lacks a permission. Generate a new one.'], ['The message arrives with gaps', 'The template uses names as variables. Use {{1}} to {{4}}.'], ['Template not found', 'Create templates in WATI, not in WhatsApp Manager.']],
     links: [['WATI: token and endpoint', 'https://support.wati.io/en/articles/11463227-how-to-generate-an-api-token-and-find-your-api-endpoint-url-in-wati'], ['WATI: create a template', 'https://support.wati.io/en/articles/11462953-how-to-create-your-first-template-message'], ['WATI: developer documentation', 'https://docs.wati.io/']],
   },
   {
